@@ -1,0 +1,15 @@
+PART 1;
+
+(Swap A):
+for each incomming input
+create a linked list (stack a).
+if the size of list is more than 1
+	swap the last two elements of the list
+		for each elements of the list locate the last two elements
+		and swap them
+else do nothing (return NULL).
+
+stack[a] -> 1-2-3-4-5-6
+	1- sa:1-2-3-4-6-5
+stack[b] -> [];
+	1- pb:5
