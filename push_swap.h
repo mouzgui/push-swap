@@ -3,41 +3,43 @@
 /*                                                        :::      ::::::::   */
 /*   push_swap.h                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: oumouzgu <oumouzgu@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: chel-bou <chel-bou@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 10:40:04 by oumouzgu          #+#    #+#             */
-/*   Updated: 2026/12/03 13:07:15 by oumouzgu         ###   ########.fr       */
+/*   Updated: 2026/12/03 13:49:25 by chel-bou         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #ifndef PUSH_SWAP_H
-#define PUSH_SWAP_H
+# define PUSH_SWAP_H
 
-#include <stdio.h>
-#include <stdlib.h>
-#include <unistd.h>
+# include <stdio.h>
+# include <stdlib.h>
+# include <unistd.h>
 
 typedef struct s_list
 {
-	int			content;
-	struct s_list *next;
-	struct s_list *prev;
-}	t_list;
+	int				content;
+	struct s_list	*next;
+	struct s_list	*prev;
+}					t_list;
 
-//operations utils
-void swap_stack(t_list *stack);
-void ss(t_list *a, t_list *b);
-void push_stack(t_list **to_push, t_list **receiver);
-void rotate_a(t_list **a);
+// operations utils
+void				swap_stack(t_list *stack);
+void				ss(t_list *a, t_list *b);
+void				push_stack(t_list **to_push, t_list **receiver);
+void				rotate(t_list **lst);
+void				rotate(t_list **lst);
+void				reverse_rotate(t_list **lst);
 
 //
-void ft_lstadd_back(t_list **lst, t_list *new);
-void ft_lstadd_front(t_list **lst, t_list *new);
-t_list	*ft_lstnew(int a);
-void print_list(t_list *lst);
-int ft_lst_szie(t_list *lst);
-t_list *ft_lst_last(t_list *lst);
+void				ft_lstadd_back(t_list **lst, t_list *new);
+void				ft_lstadd_front(t_list **lst, t_list *new);
+t_list				*ft_lstnew(int a);
+void				print_list(t_list *lst);
+int					ft_lst_size(t_list *lst);
+t_list				*ft_lst_last(t_list *lst);
 //
-int ft_atoi(char *s);
+int					ft_atoi(char *s);
 
 #endif

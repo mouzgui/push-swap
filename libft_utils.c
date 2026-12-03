@@ -3,20 +3,20 @@
 /*                                                        :::      ::::::::   */
 /*   libft_utils.c                                      :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: oumouzgu <oumouzgu@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: chel-bou <chel-bou@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 11:27:44 by oumouzgu          #+#    #+#             */
-/*   Updated: 2026/12/02 11:35:11 by oumouzgu         ###   ########.fr       */
+/*   Updated: 2026/12/03 13:52:40 by chel-bou         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-int ft_atoi(char *s)
+int	ft_atoi(char *s)
 {
-	int	i;
-	int	res;
-	int	sign;
+	int i;
+	int res;
+	int sign;
 
 	i = 0;
 	sign = 1;
