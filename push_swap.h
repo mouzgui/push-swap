@@ -6,7 +6,7 @@
 /*   By: chel-bou <chel-bou@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 10:40:04 by oumouzgu          #+#    #+#             */
-/*   Updated: 2026/12/03 13:49:25 by chel-bou         ###   ########.fr       */
+/*   Updated: 2026/12/03 16:50:00 by chel-bou         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -41,5 +41,7 @@ int					ft_lst_size(t_list *lst);
 t_list				*ft_lst_last(t_list *lst);
 //
 int					ft_atoi(char *s);
+
+float				disorder_calculator(t_list *a);
 
 #endif

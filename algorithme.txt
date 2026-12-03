@@ -13,3 +13,65 @@ stack[a] -> 1-2-3-4-5-6
 	1- sa:1-2-3-4-6-5
 stack[b] -> [];
 	1- pb:5
+
+
+
+6 4 5 1 8
+b = []
+sa
+
+4 6 5 1 8
+i     j
+
+b = 4
+
+6 5 1 8
+
+ra
+
+5 1 8 6
+
+ra 
+
+1 8 6 5
+
+push a
+
+4 1 8 6 5
+
+swap
+
+1 4 8 6 5
+i       j
+
+1 4 8 6 5
+  i     j
+
+pb
+
+4 8 6 5
+  i j
+
+pb
+
+8 6 5
+
+
+
+
+
+
+
+exchange sort
+  while (i < len - 1){
+	j = i+ 1
+	while (j < len){
+		if (tab[i] > tab[j])
+			swap;
+		j++;
+	}
+	i++:
+  }
+
+  swap
+

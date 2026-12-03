@@ -15,14 +15,17 @@ int	main(int ac, char **av)
 		ft_lstadd_back(&b, node);
 		i++;
 	}
-	// t_list *a = ft_lstnew(9);
-	// push_stack(&b, &a);
-	print_list(b);
-	printf("\n");
-	reverse_rotate(&b);
-	print_list(b);
+
+	double disorder = disorder_calculator(b);
+	printf("%f\n", disorder);
+	// print_list(b);
+	// printf("\n");
+	// reverse_rotate(&b);
+	// print_list(b);
 
 
 	return (0);
 }
+
+
 
