@@ -1,26 +1,23 @@
 #include "push_swap.h"
 
-
-
 int	main(int ac, char **av)
 {
-	t_list *head;
+	(void) ac;
+	t_list *b;
 	t_list *node;
 	int i;
 
-	head = NULL;
+	b = NULL;
 	i = 1;
 	while (av[i])
 	{
 		node = ft_lstnew(ft_atoi(av[i]));
-		ft_lstadd_back(&head, node);
+		ft_lstadd_back(&b, node);
 		i++;
 	}
-	t_list *new = ft_lstnew(100);
-	// t_list *curr;
-	// curr = head;
-	swap_a(head);
-	print_list(head);
-	
+	t_list *a = ft_lstnew(9);
+	push_stack(&b, &a);
+	print_list(b);
+
 	return (0);
 }

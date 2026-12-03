@@ -6,7 +6,7 @@
 /*   By: oumouzgu <oumouzgu@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 10:40:04 by oumouzgu          #+#    #+#             */
-/*   Updated: 2026/12/02 16:01:07 by oumouzgu         ###   ########.fr       */
+/*   Updated: 2026/12/03 13:07:15 by oumouzgu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,20 +17,22 @@
 #include <stdlib.h>
 #include <unistd.h>
 
-
-
 typedef struct s_list
 {
 	int			content;
 	struct s_list *next;
+	struct s_list *prev;
 }	t_list;
+
 //operations utils
-void swap_a(t_list *lst);
-void push_a(t_list *b, t_list *a);
-void push_b(t_list *a, t_list *b);
+void swap_stack(t_list *stack);
+void ss(t_list *a, t_list *b);
+void push_stack(t_list **to_push, t_list **receiver);
+void rotate_a(t_list **a);
 
 //
 void ft_lstadd_back(t_list **lst, t_list *new);
+void ft_lstadd_front(t_list **lst, t_list *new);
 t_list	*ft_lstnew(int a);
 void print_list(t_list *lst);
 int ft_lst_szie(t_list *lst);

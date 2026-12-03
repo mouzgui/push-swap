@@ -6,7 +6,7 @@
 /*   By: oumouzgu <oumouzgu@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 12:00:10 by oumouzgu          #+#    #+#             */
-/*   Updated: 2026/12/02 15:59:52 by oumouzgu         ###   ########.fr       */
+/*   Updated: 2026/12/03 13:06:32 by oumouzgu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,40 +21,61 @@ void	swap(int *a, int *b)
 	*b = temp;
 }
 
-void swap_a(t_list *lst)
+void swap_stack(t_list *stack)
 {
 	t_list *curr;
-	t_list *prev;
+	t_list *next_node;
 
-	if (!lst || !ft_lst_szie(lst))
+	if (!stack || !ft_lst_szie(stack))
 		return ;
-	curr = lst -> next;
-	prev = lst;
-	
-	while (curr -> next)
-	{
-		prev = prev -> next;
-		curr = curr -> next;
-	}
-	swap(&(curr -> content), &(prev -> content));
+	curr = stack;
+	next_node = stack -> next;
+	swap(&(curr -> content), &(next_node -> content));
 }
 
-void push_a(t_list *b, t_list *a)
+void ss(t_list *a, t_list *b)
 {
-	if (!b || !a)
-		return;
-	t_list *last;
-
-	last = ft_lst_last(b);
-	ft_lstadd_back(&a, b);
+	swap_stack(a);
+	swap_stack(b);
 }
+		
+// B:   NULL <- 1 <-> 2 <-> 3 <-> 4 -> NULL
 
-void push_b(t_list *a, t_list *b)
+// A:   NULL  <- 5 -> NULL
+
+void push_stack(t_list **to_push, t_list **receiver)
 {
-	if (!a || !b)	
+	t_list *tmp;
+	t_list *next_node;
+
+	if (!to_push || !*to_push)
 		return ;
-	t_list *last;
-
-	last = ft_lst_last(a);
-	ft_lstadd_back(&b, last);
+	tmp = (*to_push);
+	next_node = tmp -> next;
+	ft_lstadd_front(receiver, tmp);
+	(*to_push) = next_node;
+	(*to_push) -> prev = NULL;
 }
+
+
+
+
+
+// NULL <- A <-> B <-> C ->NULL
+
+// NULL <- 5 <-> 4 <-> 3 <-> 2 <-> 1 -> NULL
+
+
+// 1
+// 2
+// 3
+// 4
+// 5
+
+// 1 2 3 4 5
+
+// 5
+// 1
+// 2
+// 3
+// 4
