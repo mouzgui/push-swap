@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   list_utils.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: oumouzgu <oumouzgu@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: chel-bou <chel-bou@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 11:14:09 by oumouzgu          #+#    #+#             */
-/*   Updated: 2026/12/03 12:47:43 by oumouzgu         ###   ########.fr       */
+/*   Updated: 2026/12/03 13:11:01 by chel-bou         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -37,7 +37,7 @@ t_list	*ft_lstnew(int a)
 void ft_lstadd_back(t_list **lst, t_list *new)
 {
 	t_list	*curr;
-	if (!lst)
+	if (!lst || !new)
 		return ;
 	if (!*lst)
 	{
@@ -67,9 +67,9 @@ int ft_lst_szie(t_list *lst)
 t_list *ft_lst_last(t_list *lst)
 {
 	if (!lst)
-	return (NULL);
+		return (NULL);
 	while (lst -> next)
-	lst = lst -> next;
+		lst = lst -> next;
 	return lst;
 }
 void ft_lstadd_front(t_list **lst, t_list *new)
