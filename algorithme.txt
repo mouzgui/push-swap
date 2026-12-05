@@ -14,8 +14,6 @@ stack[a] -> 1-2-3-4-5-6
 stack[b] -> [];
 	1- pb:5
 
-
-
 6 4 5 1 8
 b = []
 sa
@@ -73,70 +71,22 @@ exchange sort
 	i++:
   }
 
-  swap
+
+for each element in stack_a
+	if{curr > next_node}
+		push to b
+	else if (curr < next)
+		swap than push
+
+for each element in stack_b
+	if (curr < next)
+		push to a
+	else if curr > next
+		swap_b + push to -a
 
 
-[6 4 5 1 8]
 
-push {6}
-
-swap [5 4 1 8]
-
-push {5 6}
-
-[4 1 8]
-
-push {4 5 6}
-
-[8 1]
-
-push {8 4 5 6}
-
-[1]
-
-swap {4 8 5 6}
-
-push
-
-[4 1]
-
-swap / rotate
-
-[1 4]
-
-{8 5 6}
-
-swap
-
-{5 8 6}
-
-push
-[5 1 4]
-
-rotate
-
-[1 4 5]
-
-swap
-
-{6 8}
-
-push
-
-{8}
-
-[6 1 4 5]
-
-rotate
-
-[1 4 5 6]
-
-push
-
-{}
-
-[8 1 4 5 6]
-
-rotate
-
-{1 4 5 6 8}
+////////////// functions Guide [validators.c] /////////////
+is_duplicate(): check if there is a duplicate withing numbers
+is_flag(): check if any argument is flag or nothing
+more_than_flag(): capture if is_flag appearing more than once

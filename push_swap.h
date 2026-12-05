@@ -6,7 +6,7 @@
 /*   By: oumouzgu <oumouzgu@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 10:40:04 by oumouzgu          #+#    #+#             */
-/*   Updated: 2026/12/03 18:37:54 by oumouzgu         ###   ########.fr       */
+/*   Updated: 2026/12/05 18:27:56 by oumouzgu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,6 +14,7 @@
 # define PUSH_SWAP_H
 
 # include <stdio.h>
+# include <string.h>
 # include <stdlib.h>
 # include <unistd.h>
 
@@ -39,8 +40,13 @@ t_list				*ft_lstnew(int a);
 void				print_list(t_list *lst);
 int					ft_lst_size(t_list *lst);
 t_list				*ft_lst_last(t_list *lst);
-//
+// libft utils
 int					ft_atoi(char *s);
+int 				ft_strstr(char *buffer, char *to_find);
+size_t				ft_strlen(const char *s);
+void				ft_putstr(char *s);
+
+
 
 float				disorder_calculator(t_list *a);
 

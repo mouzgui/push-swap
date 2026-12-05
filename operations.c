@@ -6,13 +6,13 @@
 /*   By: oumouzgu <oumouzgu@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 12:00:10 by oumouzgu          #+#    #+#             */
-/*   Updated: 2026/12/03 18:37:53 by oumouzgu         ###   ########.fr       */
+/*   Updated: 2026/12/04 14:09:04 by oumouzgu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-void	swap(int *a, int *git push --force-with-lease origin oussamab)
+void	swap(int *a, int *b)
 {
 	int	temp;
 
