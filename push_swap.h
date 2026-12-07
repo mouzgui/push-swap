@@ -6,7 +6,7 @@
 /*   By: oumouzgu <oumouzgu@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 10:40:04 by oumouzgu          #+#    #+#             */
-/*   Updated: 2026/12/05 18:27:56 by oumouzgu         ###   ########.fr       */
+/*   Updated: 2026/12/07 20:24:32 by oumouzgu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -45,8 +45,9 @@ int					ft_atoi(char *s);
 int 				ft_strstr(char *buffer, char *to_find);
 size_t				ft_strlen(const char *s);
 void				ft_putstr(char *s);
-
-
+char				**ft_split(char const *s, char c);
+int					get_tokens(const char *s, char c);
+char				*ft_strdup(const char *s);
 
 float				disorder_calculator(t_list *a);
 

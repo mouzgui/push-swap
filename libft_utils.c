@@ -6,11 +6,35 @@
 /*   By: oumouzgu <oumouzgu@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 11:27:44 by oumouzgu          #+#    #+#             */
-/*   Updated: 2026/12/05 17:52:05 by oumouzgu         ###   ########.fr       */
+/*   Updated: 2026/12/07 20:24:20 by oumouzgu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
+
+char	*ft_strdup(const char *s)
+{
+	size_t	i;
+	size_t	j;
+	char	*dst;
+
+	if (!s)
+		return (NULL);
+	i = 0;
+	j = 0;
+	while (s[i])
+		i++;
+	dst = malloc(i + 1);
+	if (!dst)
+		return (NULL);
+	while (j < i)
+	{
+		dst[j] = s[j];
+		j++;
+	}
+	dst[j] = '\0';
+	return (dst);
+}
 
 int	ft_atoi(char *s)
 {

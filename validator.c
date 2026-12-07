@@ -6,14 +6,11 @@
 /*   By: oumouzgu <oumouzgu@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/05 11:19:46 by oumouzgu          #+#    #+#             */
-/*   Updated: 2026/12/05 18:38:38 by oumouzgu         ###   ########.fr       */
+/*   Updated: 2026/12/07 20:26:19 by oumouzgu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
-
-
-
 
 int is_flag(char *av)
 {
@@ -53,6 +50,66 @@ int multy_flags(char **av)
 	printf("%d",ret);
 	return (ret);
 }
+
+int array_size(char **av)
+{
+	int	i;
+	int	count;
+
+	i = 0;
+	count = 0;
+	while (av[i])
+	{
+		count += get_tokens(av[i], ' ');
+		i++;
+	}
+	return (count);
+}
+
+void print_av(char **av)
+{
+	int	i;
+
+	i = 0;
+	while (av[i])
+	{
+		printf("%s\n",av[i]);
+		i++;
+	}
+}
+
+char **error_handler(char **av)
+{
+	int size;
+	char **arr;
+	char **tmp;
+	int	i;
+	int	k;
+	int	j;
+
+	i = 0;
+	k = 0;
+	j = 0;
+	size = array_size(av);
+	arr = malloc(size + 1);
+	if (!arr)
+		return (NULL);
+	while (av[i])
+	{
+		j = 0;
+		tmp = ft_split(av[i], ' ');
+		while (tmp[j])
+		{
+			arr[k] = ft_strdup(tmp[j]);
+			j++;
+			k++;
+		}
+		i++;
+	}
+	arr[k] = NULL;
+	return arr;
+}
+
 void is_valid(char **av)
 {
 	if (!multy_flags(av))
@@ -60,12 +117,11 @@ void is_valid(char **av)
 	else ft_putstr("Valid\n");
 }
 
-
-
 int main(int ac, char **av)
 {
-	leading_zeroes(av[1]);
-	// multy_flags(av);
-	// is_valid(av);
+	char **final = error_handler(av);
+
+	print_av(final);
+	// error_handler(av);
 	return (0);
 }
