@@ -140,3 +140,23 @@ push
 rotate
 
 {1 4 5 6 8}
+
+
+check input 
+if alpha + digit
+return ERROR
+
+if string without -- 09
+return ERROR
+
+if multiple flags
+return ERROR
+
+if -- but non valid flag
+ERROR
+
+if atoi failed
+ERROR
+
+if dup
+ERROR
