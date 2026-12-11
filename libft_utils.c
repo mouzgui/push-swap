@@ -6,7 +6,7 @@
 /*   By: oumouzgu <oumouzgu@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 11:27:44 by oumouzgu          #+#    #+#             */
-/*   Updated: 2026/12/07 20:24:20 by oumouzgu         ###   ########.fr       */
+/*   Updated: 2026/12/11 10:20:00 by oumouzgu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -101,4 +101,11 @@ void	ft_putstr(char *s)
 		write(2, &s[i], 1);
 		i++;
 	}
+}
+
+int	ft_isdigit(int c)
+{
+	if (c >= '0' && c <= '9')
+		return (1);
+	return (0);
 }
