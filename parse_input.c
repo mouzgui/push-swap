@@ -6,33 +6,36 @@
 /*   By: chel-bou <chel-bou@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/04 11:35:22 by chel-bou          #+#    #+#             */
-/*   Updated: 2026/12/10 18:01:22 by chel-bou         ###   ########.fr       */
+/*   Updated: 2026/12/11 15:45:19 by chel-bou         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-int	is_duplicate(char **argv)
+int	is_duplicate(char **av)
 {
 	int	i;
 	int	j;
 
 	i = 0;
-	while (argv[i])
+	while (av[i])
 	{
-		j = i + 1;
-		while (argv[j])
+		if (!is_flag(av[i]))
 		{
-			if (ft_atoi(argv[i]) == ft_atoi(argv[j]))
-				return (1);
-			j++;
+			j = i + 1;
+			while (av[j])
+			{
+				if (!is_flag(av[j]) && ft_atoi(av[i]) == ft_atoi(av[j]))
+					return (1);
+				j++;
+			}
 		}
 		i++;
 	}
 	return (0);
 }
 
-int	valid_flag(char *arg)
+int	is_flag(char *arg)
 {
 	if (!arg)
 		return (-1);
@@ -47,60 +50,91 @@ int	valid_flag(char *arg)
 		else if (ft_strstr(arg, "adaptive") && ft_strlen(arg) == 10)
 			return (4);
 		else
-			return (0);
+			return (-1);
 	}
-	return (-1);
+	return (0);
 }
-
-int	check_flags(char **argv)
+int	is_int(char *s)
 {
-	int	i;
-	int	count;
-	int	res;
+	long	n;
+	int		sign;
+	int		i;
 
-	i = 1;
-	count = 0;
-	while (argv[i])
+	i = 0;
+	sign = 1;
+	n = 0;
+	while (s[i] == ' ' || (s[i] >= 9 && s[i] <= 13))
+		i++;
+	if (s[i] == '+' || s[i] == '-')
 	{
-		if (valid_flag(argv[i]) != -1)
-		{
-			res = valid_flag(argv[i]);
-			count++;
-		}
-		if (count > 1)
+		if (s[i++] == '-')
+			sign = -1;
+	}
+	while (s[i])
+	{
+		n = n * 10 + (s[i] - '0');
+		if (n * sign > INT_MAX || n * sign < INT_MIN)
 			return (0);
 		i++;
 	}
-	if (count == 0){
-		return (4);
-	}
-	return (res);
+	return (1);
 }
 
-// int	parse_input(int argc, char **argv)
-// {
-// 	int	i;
-// 	int	j;
-
-// 	i = 1;
-// 	while (i < argc)
-// 	{
-// 		if (argv[i][0] == '-' && argv[1][0] == '-')
-// 		{
-// 		}
-// 	}
-// }
-
-int	main(int ac, char **av)
+int	is_number(char *av)
 {
 	int	i;
-	int	d;
 
-	if (check_flags(av)){
-		printf("valid\n");
-		printf("%d", check_flags(av));
+	i = 0;
+	if (av[i] == '+' || av[i] == '-')
+		i++;
+	if (!av[i])
+		return (0);
+	while (av[i])
+	{
+		if (!ft_isdigit(av[i]))
+			return (0);
+		i++;
 	}
-	else
-		printf("error");
+	return (1);
+}
+
+int	parse_arguments(char **av, int *mode)
+{
+	int	i;
+	int	flag;
+	int	flag_count;
+
+	i = 0;
+	flag_count = 0;
+	while (av[i])
+	{
+		flag = is_flag(av[i]);
+		if (flag == -1)
+			return (-1);
+		if (flag > 0)
+		{
+			flag_count++;
+			if (flag_count > 1)
+				return (-1);
+			*mode = flag;
+		}
+		else if (!is_number(av[i]) || !is_int(av[i]))
+			return (-1);
+		i++;
+	}
+	if (flag_count == 0)
+		*mode = 4;
 	return (0);
+}
+int main(int ac, char **av)
+{
+    char **final;
+    int mode;
+
+    final = array_maker(av);
+	if (parse_arguments(final, &mode) == -1 || is_duplicate(final))
+		printf("error\n");
+	else
+		printf("valid\n");
+    return (0);
 }

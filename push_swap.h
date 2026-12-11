@@ -6,7 +6,7 @@
 /*   By: chel-bou <chel-bou@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 10:40:04 by oumouzgu          #+#    #+#             */
-/*   Updated: 2026/12/04 15:07:34 by chel-bou         ###   ########.fr       */
+/*   Updated: 2026/12/11 15:26:51 by chel-bou         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,6 +16,9 @@
 # include <stdio.h>
 # include <stdlib.h>
 # include <unistd.h>
+
+# define INT_MAX 2147483647
+# define INT_MIN -2147483648
 
 typedef struct s_list
 {
@@ -29,20 +32,36 @@ void				swap_stack(t_list *stack);
 void				ss(t_list *a, t_list *b);
 void				push_stack(t_list **to_push, t_list **receiver);
 void				rotate(t_list **lst);
-void				rotate(t_list **lst);
 void				reverse_rotate(t_list **lst);
 
-//
+// list utils
 void				ft_lstadd_back(t_list **lst, t_list *new);
 void				ft_lstadd_front(t_list **lst, t_list *new);
 t_list				*ft_lstnew(int a);
 void				print_list(t_list *lst);
 int					ft_lst_size(t_list *lst);
 t_list				*ft_lst_last(t_list *lst);
-//
+
+// libft utils
 int					ft_atoi(char *s);
 size_t				ft_strlen(const char *s);
 int					ft_strstr(char *big, char *little);
+int					ft_isdigit(int c);
+int					word_count(char const *s, char c);
+char				**ft_split(char const *s, char c);
+
+// parsing
+int					is_flag(char *s);
+int					is_number(char *av);
+int					is_int(char *s);
+int					parse_arguments(char **av, int *mode);
+int					is_duplicate(char **av);
+int					has_empty_arg(char **av);
+
+// token array
+int					array_size(char **av);
+char				**array_maker(char **av);
+void				split_cleaner(char **av);
 
 float				disorder_calculator(t_list *a);
 
