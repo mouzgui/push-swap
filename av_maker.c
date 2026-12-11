@@ -6,7 +6,7 @@
 /*   By: oumouzgu <oumouzgu@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/10 11:52:19 by oumouzgu          #+#    #+#             */
-/*   Updated: 2026/12/10 17:28:12 by oumouzgu         ###   ########.fr       */
+/*   Updated: 2026/12/11 14:18:22 by oumouzgu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -62,7 +62,7 @@ char	**array_maker(char **av)
 	i = 1;
 	j = 0;
 	k = 0;
-	tab = malloc(sizeof(char *) * array_size(av) + 1);
+	tab = malloc(sizeof(char *) * (array_size(av) + 1));
 	if (!tab)
 		return (NULL);
 	while (av[i])

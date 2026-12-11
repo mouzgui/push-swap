@@ -6,7 +6,7 @@
 /*   By: oumouzgu <oumouzgu@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/05 11:19:46 by oumouzgu          #+#    #+#             */
-/*   Updated: 2026/12/11 11:17:00 by oumouzgu         ###   ########.fr       */
+/*   Updated: 2026/12/11 16:18:37 by oumouzgu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,7 +24,8 @@ int is_flag(char *av)
 			return (3);
 		else if (ft_strstr(av, "--adaptive") && ft_strlen(av) == 10)
 			return (4);
-		else return (-1);
+		else 
+			return (-1);
 	}
 	return (0);
 }
@@ -46,13 +47,40 @@ int is_number(char *av)
 	return (1);
 }
 
+int is_int(char *s)
+{
+	int		i;
+	int		sign;
+	long	res;
+
+	sign = 1;
+	i = 0;
+	res = 0;
+	while (s[i] && ((s[i] >= 9 && s[i] <= 13) || s[i] == ' '))
+		i++;
+	if (s[i] && (s[i] == '-' || s[i] == '+'))
+	{
+		if (s[i] == '-')
+			sign = -1;
+		i++;
+	}
+	while (s[i])
+	{
+		res = (res * 10) + s[i] - '0';
+		if (res * sign > INT_MAX || res * sign < INT_MIN)
+			return (0);
+		i++;
+	}
+	return (1);
+}	
+
 int parse_argument(char **av, int *mode)
 {
 	int	i;
 	int flag;
 	int flag_count;
 
-	i = 1;
+	i = 0;
 	flag_count = 0;
 	while (av[i])
 	{
@@ -66,13 +94,42 @@ int parse_argument(char **av, int *mode)
 				return (-1);
 			*mode = flag;
 		}
-		else if (!is_number(av[i]))
+		else if (!is_number(av[i]) || !is_int(av[i]))
 			return (-1);
 		i++;
 	}
 	if (flag_count == 0)
 		*mode = 4;
 	return (0);
+}
+
+int is_duplicate(char **av)
+{
+	int	i;
+	int	j;
+
+	i = 0;
+	while (av[i])
+	{
+		if (!is_flag(av[i]))
+		{
+			j = i + 1;
+			while (av[j])
+			{
+				if (!is_flag(av[j]) && ft_atoi(av[i]) == ft_atoi(av[j]))
+					return (1);
+				j++;
+			}
+		}
+		i++;
+	}
+	return (0);
+}
+int ultimate_validator(char **av, int *mode)
+{
+	if (parse_argument(av,mode) == -1 || is_duplicate(av))
+		return (0);
+	return (1);
 }
 
 int main(int ac, char **av)
@@ -83,13 +140,12 @@ int main(int ac, char **av)
 	i = 1;
 	int mode = 0;
 	char **final = array_maker(av);
-	printf("%d\n", parse_argument(final,&mode));
-	printf("%d\n",mode);
-	// if(!validator(final))
-	// 	printf("Error\n");
-	// else
-	// 	printf("valid\n");
-	// // printf("%d",flags_len(final));
+	int flag;
+	flag = ultimate_validator(final,&mode);
+	if (flag == 0)
+		printf("Error\n");
+	else
+		printf("Valid\n");
 	split_cleaner(final);
 	return (0);
 }

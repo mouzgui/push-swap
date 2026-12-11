@@ -6,7 +6,7 @@
 /*   By: oumouzgu <oumouzgu@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 10:40:04 by oumouzgu          #+#    #+#             */
-/*   Updated: 2026/12/11 10:20:12 by oumouzgu         ###   ########.fr       */
+/*   Updated: 2026/12/11 15:59:04 by oumouzgu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,6 +17,14 @@
 # include <string.h>
 # include <stdlib.h>
 # include <unistd.h>
+
+#ifndef INT_MAX
+#define INT_MAX 2147483647
+#endif
+
+#ifndef INT_MIN
+#define INT_MIN -2147483648
+#endif
 
 typedef struct s_list
 {
@@ -53,6 +61,7 @@ int					ft_isdigit(int c);
 //validation utils
 char	**array_maker(char **av);
 void split_cleaner(char **av);
+void print_av(char **av);
 
 float				disorder_calculator(t_list *a);
 
