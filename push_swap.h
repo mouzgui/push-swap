@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   push_swap.h                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: oumouzgu <oumouzgu@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: chel-bou <chel-bou@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 10:40:04 by oumouzgu          #+#    #+#             */
-/*   Updated: 2026/12/11 15:59:04 by oumouzgu         ###   ########.fr       */
+/*   Updated: 2026/12/12 12:31:16 by chel-bou         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -64,5 +64,17 @@ void split_cleaner(char **av);
 void print_av(char **av);
 
 float				disorder_calculator(t_list *a);
+
+void				sa(t_list *a);
+void				sb(t_list *b);
+void				ss(t_list *a, t_list *b);
+void				pa(t_list **a, t_list **b);
+void				pb(t_list **a, t_list **b);
+void				ra(t_list **a);
+void				rb(t_list **b);
+void				rr(t_list **a, t_list **b);
+void				rra(t_list **a);
+void				rrb(t_list **b);
+void				rrr(t_list **a, t_list **b);
 
 #endif
