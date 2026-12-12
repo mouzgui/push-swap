@@ -6,7 +6,7 @@
 /*   By: chel-bou <chel-bou@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 10:40:04 by oumouzgu          #+#    #+#             */
-/*   Updated: 2026/12/11 15:26:51 by chel-bou         ###   ########.fr       */
+/*   Updated: 2026/12/12 12:02:36 by chel-bou         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -29,7 +29,6 @@ typedef struct s_list
 
 // operations utils
 void				swap_stack(t_list *stack);
-void				ss(t_list *a, t_list *b);
 void				push_stack(t_list **to_push, t_list **receiver);
 void				rotate(t_list **lst);
 void				reverse_rotate(t_list **lst);
@@ -64,5 +63,17 @@ char				**array_maker(char **av);
 void				split_cleaner(char **av);
 
 float				disorder_calculator(t_list *a);
+
+void				sa(t_list *a);
+void				sb(t_list *b);
+void				ss(t_list *a, t_list *b);
+void				pa(t_list **a, t_list **b);
+void				pb(t_list **a, t_list **b);
+void				ra(t_list **a);
+void				rb(t_list **b);
+void				rr(t_list **a, t_list **b);
+void				rra(t_list **a);
+void				rrb(t_list **b);
+void				rrr(t_list **a, t_list **b);
 
 #endif
