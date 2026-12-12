@@ -6,7 +6,7 @@
 /*   By: chel-bou <chel-bou@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 10:40:04 by oumouzgu          #+#    #+#             */
-/*   Updated: 2026/12/12 12:02:36 by chel-bou         ###   ########.fr       */
+/*   Updated: 2026/12/12 16:48:26 by chel-bou         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -63,6 +63,7 @@ char				**array_maker(char **av);
 void				split_cleaner(char **av);
 
 float				disorder_calculator(t_list *a);
+t_list				*fill_stack_a(char **av);
 
 void				sa(t_list *a);
 void				sb(t_list *b);
@@ -75,5 +76,7 @@ void				rr(t_list **a, t_list **b);
 void				rra(t_list **a);
 void				rrb(t_list **b);
 void				rrr(t_list **a, t_list **b);
+
+void				selection_sort(t_list **a, t_list **b);
 
 #endif

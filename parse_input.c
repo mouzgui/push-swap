@@ -6,7 +6,7 @@
 /*   By: chel-bou <chel-bou@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/04 11:35:22 by chel-bou          #+#    #+#             */
-/*   Updated: 2026/12/11 15:45:19 by chel-bou         ###   ########.fr       */
+/*   Updated: 2026/12/12 18:32:37 by chel-bou         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -126,15 +126,49 @@ int	parse_arguments(char **av, int *mode)
 		*mode = 4;
 	return (0);
 }
-int main(int ac, char **av)
-{
-    char **final;
-    int mode;
 
-    final = array_maker(av);
-	if (parse_arguments(final, &mode) == -1 || is_duplicate(final))
-		printf("error\n");
-	else
-		printf("valid\n");
-    return (0);
+int ultimate_validator(char **av, int *mode)
+{
+	if (parse_arguments(av,mode) == -1 || is_duplicate(av))
+		return (0);
+	return (1);
 }
+
+t_list *fill_stack_a(char **av)
+{
+	int	i;
+	int mode;
+	t_list *head;
+	t_list *node;
+
+	mode = 0;
+	if (!ultimate_validator(av, &mode))
+	{
+		write(2, "Error\n", 6);
+		return (NULL);
+	}
+	i = 0;
+	head = NULL;
+	while (av[i])
+	{
+		if (is_number(av[i]))
+		{
+			node = ft_lstnew(ft_atoi(av[i]));
+			ft_lstadd_back(&head, node);
+		}
+		i++;
+	}
+	return (head);
+}
+// int main(int ac, char **av)
+// {
+//     char **final;
+//     int mode;
+
+//     final = array_maker(av);
+// 	if (parse_arguments(final, &mode) == -1 || is_duplicate(final))
+// 		printf("error\n");
+// 	else
+// 		printf("valid\n");
+//     return (0);
+// }
