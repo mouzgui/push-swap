@@ -6,7 +6,7 @@
 /*   By: oumouzgu <oumouzgu@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 10:40:04 by oumouzgu          #+#    #+#             */
-/*   Updated: 2026/12/11 15:59:04 by oumouzgu         ###   ########.fr       */
+/*   Updated: 2026/12/12 10:41:32 by oumouzgu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -59,9 +59,9 @@ char				*ft_strdup(const char *s);
 int					ft_isdigit(int c);
 
 //validation utils
-char	**array_maker(char **av);
-void split_cleaner(char **av);
-void print_av(char **av);
+char				**array_maker(char **av);
+void 				split_cleaner(char **av);
+void 				print_av(char **av);
 
 float				disorder_calculator(t_list *a);
 
