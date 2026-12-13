@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   algorithmes.c                                      :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: chel-bou <chel-bou@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: oumouzgu <oumouzgu@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/04 11:35:27 by chel-bou          #+#    #+#             */
-/*   Updated: 2026/12/12 18:30:54 by chel-bou         ###   ########.fr       */
+/*   Updated: 2026/12/12 18:54:24 by oumouzgu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -41,15 +41,9 @@ void	selection_sort(t_list **a, t_list **b)
 	int	size;
 	int	min_index;
 
-    // pb(a, b);
 	size = ft_lst_size(*a);
 	while (size > 0)
 	{
-        if (size == 1){
-            pb(a, b);
-            
-            break;
-        }
 		min_index = get_min_index(*a);
 		if (min_index >= size / 2)
 		{
@@ -64,7 +58,6 @@ void	selection_sort(t_list **a, t_list **b)
         pb(a, b);
         size--;
 	}
-    // printf("hello");
     while (*b)
         pa(a, b);
 }

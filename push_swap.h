@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   push_swap.h                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: chel-bou <chel-bou@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: oumouzgu <oumouzgu@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 10:40:04 by oumouzgu          #+#    #+#             */
-/*   Updated: 2026/12/12 12:31:16 by chel-bou         ###   ########.fr       */
+/*   Updated: 2026/12/12 14:53:33 by oumouzgu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -62,6 +62,7 @@ int					ft_isdigit(int c);
 char	**array_maker(char **av);
 void split_cleaner(char **av);
 void print_av(char **av);
+t_list *fill_stack_a(char **av);
 
 float				disorder_calculator(t_list *a);
 

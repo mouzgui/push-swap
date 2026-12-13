@@ -6,7 +6,7 @@
 /*   By: oumouzgu <oumouzgu@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 11:14:09 by oumouzgu          #+#    #+#             */
-/*   Updated: 2026/12/03 18:37:48 by oumouzgu         ###   ########.fr       */
+/*   Updated: 2026/12/12 15:32:17 by oumouzgu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -60,9 +60,7 @@ int	ft_lst_size(t_list *lst)
 		count++;
 		lst = lst->next;
 	}
-	if (count > 1)
-		return (1);
-	return (0);
+	return (count);
 }
 t_list	*ft_lst_last(t_list *lst)
 {
@@ -72,11 +70,12 @@ t_list	*ft_lst_last(t_list *lst)
 		lst = lst->next;
 	return (lst);
 }
+
 void	ft_lstadd_front(t_list **lst, t_list *new)
 {
 	if (!lst || !new)
 		return ;
 	new->next = *lst;
-	(*lst) = new;
 	(*lst)->prev = new;
+	(*lst) = new;
 }
