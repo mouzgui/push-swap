@@ -6,7 +6,11 @@
 /*   By: oumouzgu <oumouzgu@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/10 11:52:19 by oumouzgu          #+#    #+#             */
+<<<<<<< HEAD
 /*   Updated: 2026/12/12 12:03:39 by oumouzgu         ###   ########.fr       */
+=======
+/*   Updated: 2026/12/12 15:28:10 by oumouzgu         ###   ########.fr       */
+>>>>>>> origin/main
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -60,7 +64,6 @@ char	**array_maker(char **av)
 	char	**tmp;
 
 	i = 1;
-	j = 0;
 	k = 0;
 	tab = malloc(sizeof(char *) * (array_size(av) + 1));
 	if (!tab)
@@ -69,6 +72,12 @@ char	**array_maker(char **av)
 	{
 		j = 0;
 		tmp = ft_split(av[i], ' ');
+		if (!tmp)
+		{
+			tab[k] = NULL;
+			split_cleaner(tab);
+			return (NULL);
+		}
 		while (tmp[j])
 			tab[k++] = tmp[j++];
 		free(tmp);

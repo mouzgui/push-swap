@@ -6,7 +6,11 @@
 /*   By: oumouzgu <oumouzgu@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/05 11:19:46 by oumouzgu          #+#    #+#             */
+<<<<<<< HEAD
 /*   Updated: 2026/12/12 13:52:32 by oumouzgu         ###   ########.fr       */
+=======
+/*   Updated: 2026/12/12 14:53:09 by oumouzgu         ###   ########.fr       */
+>>>>>>> origin/main
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -132,6 +136,7 @@ int ultimate_validator(char **av, int *mode)
 	return (1);
 }
 t_list *fill_stack_a(char **av)
+<<<<<<< HEAD
 {
 	int	i;
 	int mode;
@@ -177,3 +182,48 @@ int main(int ac, char **av)
 	split_cleaner(final);
 	return (0);
 }
+=======
+{
+	int	i;
+	int mode;
+	t_list *head;
+	t_list *node;
+
+	mode = 0;
+	if (!ultimate_validator(av, &mode))
+	{
+		ft_putstr("Error\n");
+		return (NULL);
+	}
+	i = 0;
+	head = NULL;
+	while (av[i])
+	{
+		if (is_number(av[i]))
+		{
+			node = ft_lstnew(ft_atoi(av[i]));
+			ft_lstadd_back(&head, node);
+		}
+		i++;
+	}
+	return (head);
+}
+
+// int main(int ac, char **av)
+// {
+// 	int	i;
+// 	(void) ac;
+
+// 	i = 1;
+// 	int mode = 0;
+// 	char **final = array_maker(av);
+// 	int flag;
+// 	flag = ultimate_validator(final,&mode);
+// 	if (flag == 0)
+// 		printf("Error\n");
+// 	else
+// 		printf("Valid\n");
+// 	split_cleaner(final);
+// 	return (0);
+// }
+>>>>>>> origin/main

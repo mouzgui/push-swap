@@ -6,7 +6,11 @@
 /*   By: oumouzgu <oumouzgu@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 10:40:04 by oumouzgu          #+#    #+#             */
+<<<<<<< HEAD
 /*   Updated: 2026/12/12 10:41:32 by oumouzgu         ###   ########.fr       */
+=======
+/*   Updated: 2026/12/12 14:53:33 by oumouzgu         ###   ########.fr       */
+>>>>>>> origin/main
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -59,10 +63,29 @@ char				*ft_strdup(const char *s);
 int					ft_isdigit(int c);
 
 //validation utils
+<<<<<<< HEAD
 char				**array_maker(char **av);
 void 				split_cleaner(char **av);
 void 				print_av(char **av);
+=======
+char	**array_maker(char **av);
+void split_cleaner(char **av);
+void print_av(char **av);
+t_list *fill_stack_a(char **av);
+>>>>>>> origin/main
 
 float				disorder_calculator(t_list *a);
+
+void				sa(t_list *a);
+void				sb(t_list *b);
+void				ss(t_list *a, t_list *b);
+void				pa(t_list **a, t_list **b);
+void				pb(t_list **a, t_list **b);
+void				ra(t_list **a);
+void				rb(t_list **b);
+void				rr(t_list **a, t_list **b);
+void				rra(t_list **a);
+void				rrb(t_list **b);
+void				rrr(t_list **a, t_list **b);
 
 #endif
