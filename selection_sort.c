@@ -1,34 +1,21 @@
-/* ************************************************************************** */
-/*                                                                            */
-/*                                                        :::      ::::::::   */
-/*   selection_sort.c                                   :+:      :+:    :+:   */
-/*                                                    +:+ +:+         +:+     */
-/*   By: oumouzgu <oumouzgu@student.1337.ma>        +#+  +:+       +#+        */
-/*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/12/12 13:55:50 by oumouzgu          #+#    #+#             */
-/*   Updated: 2026/12/12 18:46:40 by oumouzgu         ###   ########.fr       */
-/*                                                                            */
-/* ************************************************************************** */
-
 #include "push_swap.h"
 
-int get_min_index(t_list *lst)
+int get_min_index(t_list *a)
 {
-	int	index;
-	int min;
 	int	i;
+	int min;
+	int index;
 
-	index = 0;
 	i = 0;
-	min = lst -> content;
-	while (lst)
+	min = a -> content;
+	while (a)
 	{
-		if (lst -> content < min)
+		if (min > a -> content)
 		{
-			index = i;
-			min = lst -> content;
+			min = a -> content;
+			index = i;	
 		}
-		lst = lst -> next;
+		a = a -> next;
 		i++;
 	}
 	return (index);
@@ -36,11 +23,18 @@ int get_min_index(t_list *lst)
 void selection_sort(t_list **a, t_list **b)
 {
 	int	size;
-	int min_index;
+	int	min_index;
 
+	if (!a || !b)
+		return ;
 	size = ft_lst_size(*a);
 	while (size > 0)
 	{
+		if (size == 1)
+		{
+			pb(a, b);
+			break;
+		}
 		min_index = get_min_index(*a);
 		if (min_index >= size / 2)
 		{
@@ -59,21 +53,22 @@ void selection_sort(t_list **a, t_list **b)
 		pa(a, b);
 }
 
-
 int main(int ac, char **av)
 {
+	(void)ac;
+	t_list *a;
 	t_list *b;
-	t_list *lst;
-	(void) ac;
+	char **tmp;
 
+	tmp = array_maker(av);
 	b = NULL;
-	char **final = array_maker(av);
-	lst = fill_stack_a(final);
+	a = fill_stack_a(tmp);
+	if (!a)
+		return (0);
+	selection_sort(&a,&b);
+	// print_list(a);
+	// print_list(b);
 
-	selection_sort(&lst, &b);
-
-	print_list(lst);
-
-	split_cleaner(final);
+	split_cleaner(tmp);
 	return (0);
 }

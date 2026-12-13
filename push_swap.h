@@ -6,11 +6,7 @@
 /*   By: oumouzgu <oumouzgu@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 10:40:04 by oumouzgu          #+#    #+#             */
-<<<<<<< HEAD
-/*   Updated: 2026/12/12 10:41:32 by oumouzgu         ###   ########.fr       */
-=======
-/*   Updated: 2026/12/12 14:53:33 by oumouzgu         ###   ########.fr       */
->>>>>>> origin/main
+/*   Updated: 2026/12/13 10:56:27 by oumouzgu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,6 +17,7 @@
 # include <string.h>
 # include <stdlib.h>
 # include <unistd.h>
+#include <stddef.h>
 
 #ifndef INT_MAX
 #define INT_MAX 2147483647
@@ -63,17 +60,13 @@ char				*ft_strdup(const char *s);
 int					ft_isdigit(int c);
 
 //validation utils
-<<<<<<< HEAD
 char				**array_maker(char **av);
 void 				split_cleaner(char **av);
 void 				print_av(char **av);
-=======
-char	**array_maker(char **av);
-void split_cleaner(char **av);
-void print_av(char **av);
-t_list *fill_stack_a(char **av);
->>>>>>> origin/main
-
+int 				is_number(char *av);
+int 				is_duplicate(char **av);
+int 				parse_argument(char **av, int *mode);
+//discorder fun
 float				disorder_calculator(t_list *a);
 
 void				sa(t_list *a);
@@ -87,5 +80,8 @@ void				rr(t_list **a, t_list **b);
 void				rra(t_list **a);
 void				rrb(t_list **b);
 void				rrr(t_list **a, t_list **b);
+
+//stack utils
+t_list *fill_stack_a(char **av);
 
 #endif

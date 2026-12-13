@@ -6,7 +6,7 @@
 /*   By: oumouzgu <oumouzgu@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 11:14:09 by oumouzgu          #+#    #+#             */
-/*   Updated: 2026/12/12 15:32:17 by oumouzgu         ###   ########.fr       */
+/*   Updated: 2026/12/13 15:52:13 by oumouzgu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -70,12 +70,19 @@ t_list	*ft_lst_last(t_list *lst)
 		lst = lst->next;
 	return (lst);
 }
-
 void	ft_lstadd_front(t_list **lst, t_list *new)
 {
 	if (!lst || !new)
 		return ;
-	new->next = *lst;
+	if (!*lst)
+	{
+		*lst = new;
+		(*lst) -> prev = NULL;
+		(*lst) -> next = NULL;
+		return ;
+	}
+	new -> next = *lst;
 	(*lst)->prev = new;
 	(*lst) = new;
+	(*lst) -> prev = NULL;
 }
