@@ -6,7 +6,7 @@
 /*   By: chel-bou <chel-bou@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 11:14:09 by oumouzgu          #+#    #+#             */
-/*   Updated: 2026/12/12 17:00:36 by chel-bou         ###   ########.fr       */
+/*   Updated: 2026/12/14 11:14:55 by chel-bou         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -74,7 +74,15 @@ void	ft_lstadd_front(t_list **lst, t_list *new)
 {
 	if (!lst || !new)
 		return ;
+	if (!*lst)
+	{
+		*lst = new;
+		(*lst)->next = NULL;
+		(*lst)->prev = NULL;
+		return ;
+	}
 	new->next = *lst;
-	(*lst) = new;
 	(*lst)->prev = new;
+	(*lst) = new;
+	(*lst)->prev = NULL;
 }

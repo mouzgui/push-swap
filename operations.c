@@ -6,7 +6,7 @@
 /*   By: chel-bou <chel-bou@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 12:00:10 by oumouzgu          #+#    #+#             */
-/*   Updated: 2026/12/12 18:09:13 by chel-bou         ###   ########.fr       */
+/*   Updated: 2026/12/14 11:21:30 by chel-bou         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -41,11 +41,16 @@ void	push_stack(t_list **to_push, t_list **receiver)
 	if (!to_push || !*to_push)
 		return ;
 	tmp = *to_push;
-	next_node = tmp->next;
-	*to_push = next_node;
-	if (*to_push)
+	if ((*to_push)->next)
+	{
+		next_node = tmp->next;
+		*to_push = next_node;
 		(*to_push)->prev = NULL;
+		ft_lstadd_front(receiver, tmp);
+		return ;
+	}
 	ft_lstadd_front(receiver, tmp);
+	*to_push = NULL;
 }
 
 void	rotate(t_list **lst)

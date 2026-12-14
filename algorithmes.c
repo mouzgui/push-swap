@@ -6,7 +6,7 @@
 /*   By: chel-bou <chel-bou@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/04 11:35:27 by chel-bou          #+#    #+#             */
-/*   Updated: 2026/12/12 18:30:54 by chel-bou         ###   ########.fr       */
+/*   Updated: 2026/12/14 11:26:39 by chel-bou         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -41,15 +41,11 @@ void	selection_sort(t_list **a, t_list **b)
 	int	size;
 	int	min_index;
 
-    // pb(a, b);
+	if (!a || !b)
+		return ;
 	size = ft_lst_size(*a);
-	while (size > 0)
+	while (size > 1)
 	{
-        if (size == 1){
-            pb(a, b);
-            
-            break;
-        }
 		min_index = get_min_index(*a);
 		if (min_index >= size / 2)
 		{
@@ -64,7 +60,6 @@ void	selection_sort(t_list **a, t_list **b)
         pb(a, b);
         size--;
 	}
-    // printf("hello");
     while (*b)
         pa(a, b);
 }
@@ -84,7 +79,7 @@ int main(int ac, char **av)
     
 	// print_list(a);
     selection_sort(&a, &b);
-	print_list(a);
+	// print_list(a);
 	// discorder = disorder_calculator(lst);
 	
 	// printf("dscorder: %.2f\n",discorder);
