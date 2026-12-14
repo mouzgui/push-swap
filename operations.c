@@ -6,7 +6,7 @@
 /*   By: oumouzgu <oumouzgu@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 12:00:10 by oumouzgu          #+#    #+#             */
-/*   Updated: 2026/12/13 15:52:18 by oumouzgu         ###   ########.fr       */
+/*   Updated: 2026/12/13 16:27:26 by oumouzgu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -36,18 +36,18 @@ void	swap_stack(t_list *stack)
 void	push_stack(t_list **to_push, t_list **receiver)
 {
 	t_list *tmp;
-	t_list	*next_node;
+	t_list *next_node;
 
-	if (!*to_push || !to_push)
-		return;
+	if (!to_push || !*to_push)
+		return ;
 	tmp = *to_push;
 	if ((*to_push) -> next)
 	{
-		next_node = (*to_push) -> next;
-		*to_push = next_node;
+		next_node = tmp -> next;
+		(*to_push) = next_node;
 		(*to_push) -> prev = NULL;
 		ft_lstadd_front(receiver, tmp);
-		return;
+		return ;
 	}
 	ft_lstadd_front(receiver, tmp);
 	*to_push = NULL;

@@ -6,7 +6,7 @@
 /*   By: oumouzgu <oumouzgu@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/10 11:52:19 by oumouzgu          #+#    #+#             */
-/*   Updated: 2026/12/13 10:46:07 by oumouzgu         ###   ########.fr       */
+/*   Updated: 2026/12/13 16:47:51 by oumouzgu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -42,6 +42,8 @@ void split_cleaner(char **av)
 {
 	int	i;
 
+	if (!av)
+		return ;
 	i = 0;
 	while (i < array_size(av))
 	{

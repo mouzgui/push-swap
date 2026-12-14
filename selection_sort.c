@@ -28,13 +28,8 @@ void selection_sort(t_list **a, t_list **b)
 	if (!a || !b)
 		return ;
 	size = ft_lst_size(*a);
-	while (size > 0)
+	while (size > 1)
 	{
-		if (size == 1)
-		{
-			pb(a, b);
-			break;
-		}
 		min_index = get_min_index(*a);
 		if (min_index >= size / 2)
 		{
@@ -65,7 +60,9 @@ int main(int ac, char **av)
 	a = fill_stack_a(tmp);
 	if (!a)
 		return (0);
+	// printf("Disorder: %.2f\n", disorder_calculator(a));
 	selection_sort(&a,&b);
+	// printf("%d", )
 	// print_list(a);
 	// print_list(b);
 
