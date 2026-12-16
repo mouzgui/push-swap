@@ -1,32 +1,17 @@
-#include "push_swap.h"
-
+// #include "push_swap.h"
 // int	main(int ac, char **av)
 // {
-// 	(void) ac;
+// 	(void)ac;
+// 	t_list *a;
 // 	t_list *b;
-// 	t_list *node;
-// 	int i;
+// 	char **tmp;
 
+// 	tmp = array_maker(av);
 // 	b = NULL;
-// 	i = 1;
-// 	while (av[i])
-// 	{
-// 		node = ft_lstnew(ft_atoi(av[i]));
-// 		ft_lstadd_back(&b, node);
-// 		i++;
-// 	}
+// 	a = fill_stack_a(tmp);
+// 	if (!a)
+// 		return (0);
 
-// 	double disorder = disorder_calculator(b);
-// 	printf("%f\n", disorder);
-// 	// print_list(b);
-// 	// printf("\n");
-// 	// reverse_rotate(&b);
-// 	// print_list(b);
-
-
-
+// 	chunk_sort(&a, &b);
 // 	return (0);
 // }
-
-
-

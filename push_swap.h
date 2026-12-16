@@ -6,7 +6,7 @@
 /*   By: chel-bou <chel-bou@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 10:40:04 by oumouzgu          #+#    #+#             */
-/*   Updated: 2026/12/14 14:22:53 by chel-bou         ###   ########.fr       */
+/*   Updated: 2026/12/16 11:11:57 by chel-bou         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -79,5 +79,6 @@ void				rrb(t_list **b);
 void				rrr(t_list **a, t_list **b);
 
 void				selection_sort(t_list **a, t_list **b);
+void				push_max_to_a(t_list **a, t_list **b);
 
 #endif

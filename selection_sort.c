@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   algorithmes.c                                      :+:      :+:    :+:   */
+/*   selection_sort.c                                   :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: chel-bou <chel-bou@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/04 11:35:27 by chel-bou          #+#    #+#             */
-/*   Updated: 2026/12/14 11:26:39 by chel-bou         ###   ########.fr       */
+/*   Updated: 2026/12/15 19:39:08 by chel-bou         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -64,34 +64,34 @@ void	selection_sort(t_list **a, t_list **b)
         pa(a, b);
 }
 
-int main(int ac, char **av)
-{
-	// float discorder;
-	t_list *a;
-    t_list *b;
-	(void) ac;
+// int main(int ac, char **av)
+// {
+// 	// float discorder;
+// 	t_list *a;
+//     t_list *b;
+// 	(void) ac;
 
-	// int mode = 0;
-    b = NULL;
-	char **final = array_maker(av);
-	a = fill_stack_a(final);
+// 	// int mode = 0;
+//     b = NULL;
+// 	char **final = array_maker(av);
+// 	a = fill_stack_a(final);
 
     
-	// print_list(a);
-    selection_sort(&a, &b);
-	// print_list(a);
-	// discorder = disorder_calculator(lst);
+// 	// print_list(a);
+//     selection_sort(&a, &b);
+// 	// print_list(a);
+// 	// discorder = disorder_calculator(lst);
 	
-	// printf("dscorder: %.2f\n",discorder);
-	// print_list(a);
+// 	// printf("dscorder: %.2f\n",discorder);
+// 	// print_list(a);
 
-	// selection_sort(&a, &b);
+// 	// selection_sort(&a, &b);
 
-    // print_list(b);
+//     // print_list(b);
 	
 	
 
 
-	// split_cleaner(final);
-	return (0);
-}
+// 	// split_cleaner(final);
+// 	return (0);
+// }
