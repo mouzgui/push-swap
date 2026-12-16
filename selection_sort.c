@@ -48,24 +48,25 @@ void selection_sort(t_list **a, t_list **b)
 		pa(a, b);
 }
 
-int main(int ac, char **av)
-{
-	(void)ac;
-	t_list *a;
-	t_list *b;
-	char **tmp;
+// int main(int ac, char **av)
+// {
+// 	(void)ac;
+// 	t_list *a;
+// 	t_list *b;
+// 	char **tmp;
 
-	tmp = array_maker(av);
-	b = NULL;
-	a = fill_stack_a(tmp);
-	if (!a)
-		return (0);
-	// printf("Disorder: %.2f\n", disorder_calculator(a));
-	selection_sort(&a,&b);
-	// printf("%d", )
-	// print_list(a);
-	// print_list(b);
+// 	tmp = array_maker(av);
+// 	b = NULL;
+// 	a = fill_stack_a(tmp);
+// 	if (!a)
+// 		return (0);
+// 	// printf("Disorder: %.2f\n", disorder_calculator(a));
+// 	selection_sort(&a,&b);
+// 	// printf("%d", )
+// 	// print_list(a);
+// 	// print_list(b);
 
-	split_cleaner(tmp);
-	return (0);
-}
+// 	split_cleaner(tmp);
+// 	return (0);
+// }
+

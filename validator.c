@@ -6,7 +6,7 @@
 /*   By: oumouzgu <oumouzgu@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/05 11:19:46 by oumouzgu          #+#    #+#             */
-/*   Updated: 2026/12/13 10:54:39 by oumouzgu         ###   ########.fr       */
+/*   Updated: 2026/12/15 11:05:16 by oumouzgu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,23 +28,6 @@ int is_flag(char *av)
 			return (-1);
 	}
 	return (0);
-}
-int is_number(char *av)
-{
-	int i;
-
-	i = 0;
-	if (av[i] == '-' || av[i] == '+')
-		i++;
-	if (!av[i])
-		return (0);
-	while (av[i])
-	{
-		if (!ft_isdigit(av[i]))
-			return (0);
-		i++;
-	}
-	return (1);
 }
 
 int is_int(char *s)
@@ -72,7 +55,29 @@ int is_int(char *s)
 		i++;
 	}
 	return (1);
-}	
+}
+
+int is_number(char *av)
+{
+	int i;
+
+	i = 0;
+	if (av[i] == '-' || av[i] == '+')
+		i++;
+	if (!av[i])
+		return (0);
+	while (av[i])
+	{
+		if (!ft_isdigit(av[i]))
+			return (0);
+		i++;
+	}
+	if (!is_int(av))
+		return 0;
+	return (1);
+}
+
+	
 
 int parse_argument(char **av, int *mode)
 {
@@ -94,7 +99,7 @@ int parse_argument(char **av, int *mode)
 				return (-1);
 			*mode = flag;
 		}
-		else if (!is_number(av[i]) || !is_int(av[i]))
+		else if (!is_number(av[i]))
 			return (-1);
 		i++;
 	}
@@ -125,6 +130,3 @@ int is_duplicate(char **av)
 	}
 	return (0);
 }
-
-
-

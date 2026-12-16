@@ -6,7 +6,7 @@
 /*   By: oumouzgu <oumouzgu@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 10:40:04 by oumouzgu          #+#    #+#             */
-/*   Updated: 2026/12/13 10:56:27 by oumouzgu         ###   ########.fr       */
+/*   Updated: 2026/12/15 11:06:47 by oumouzgu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -30,6 +30,7 @@
 typedef struct s_list
 {
 	int				content;
+	int				rank;
 	struct s_list	*next;
 	struct s_list	*prev;
 }					t_list;

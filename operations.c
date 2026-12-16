@@ -6,7 +6,7 @@
 /*   By: oumouzgu <oumouzgu@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 12:00:10 by oumouzgu          #+#    #+#             */
-/*   Updated: 2026/12/13 16:27:26 by oumouzgu         ###   ########.fr       */
+/*   Updated: 2026/12/15 15:29:51 by oumouzgu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -58,7 +58,7 @@ void	rotate(t_list **lst)
 	t_list	*tmp;
 	t_list	*second;
 
-	if (!lst || !*lst)
+	if (!lst || !*lst || !((*lst) -> next))
 		return ;
 	tmp = *lst;
 	second = (*lst)->next;
@@ -73,7 +73,7 @@ void	reverse_rotate(t_list **lst)
 	t_list	*last;
 	t_list	*prev_node;
 
-	if (!lst || !*lst)
+	if (!lst || !*lst || !((*lst) -> next))
 		return ;
 	last = ft_lst_last(*lst);
 	prev_node = last->prev;

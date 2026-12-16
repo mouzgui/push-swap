@@ -6,7 +6,7 @@
 /*   By: oumouzgu <oumouzgu@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 11:14:09 by oumouzgu          #+#    #+#             */
-/*   Updated: 2026/12/13 19:29:29 by oumouzgu         ###   ########.fr       */
+/*   Updated: 2026/12/15 11:06:50 by oumouzgu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,6 +19,7 @@ void	print_list(t_list *lst)
 		printf("%d ", lst->content);
 		lst = lst->next;
 	}
+	printf("\n");
 }
 
 t_list	*ft_lstnew(int a)
