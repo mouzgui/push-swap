@@ -6,7 +6,7 @@
 /*   By: chel-bou <chel-bou@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/04 11:35:22 by chel-bou          #+#    #+#             */
-/*   Updated: 2026/12/12 18:32:37 by chel-bou         ###   ########.fr       */
+/*   Updated: 2026/12/16 17:31:55 by chel-bou         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -127,19 +127,19 @@ int	parse_arguments(char **av, int *mode)
 	return (0);
 }
 
-int ultimate_validator(char **av, int *mode)
+int	ultimate_validator(char **av, int *mode)
 {
-	if (parse_arguments(av,mode) == -1 || is_duplicate(av))
+	if (parse_arguments(av, mode) == -1 || is_duplicate(av))
 		return (0);
 	return (1);
 }
 
-t_list *fill_stack_a(char **av)
+t_list	*fill_stack_a(char **av)
 {
-	int	i;
-	int mode;
-	t_list *head;
-	t_list *node;
+	int		i;
+	int		mode;
+	t_list	*head;
+	t_list	*node;
 
 	mode = 0;
 	if (!ultimate_validator(av, &mode))
@@ -160,6 +160,12 @@ t_list *fill_stack_a(char **av)
 	}
 	return (head);
 }
+
+// void	algo_selector(t_list **a, t_list **b, int mode)
+// {
+// 	if (mode == 1)
+// 		selection_sort()
+// }
 // int main(int ac, char **av)
 // {
 //     char **final;
