@@ -6,7 +6,7 @@
 /*   By: oumouzgu <oumouzgu@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 11:14:09 by oumouzgu          #+#    #+#             */
-/*   Updated: 2026/12/15 11:06:50 by oumouzgu         ###   ########.fr       */
+/*   Updated: 2026/12/17 14:18:37 by oumouzgu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,7 +16,16 @@ void	print_list(t_list *lst)
 {
 	while (lst)
 	{
-		printf("%d ", lst->content);
+		printf("%d\n",lst->content);
+		lst = lst->next;
+	}
+	printf("\n");
+}
+void	print_ranks(t_list *lst)
+{
+	while (lst)
+	{
+		printf("%d\n",lst->rank);
 		lst = lst->next;
 	}
 	printf("\n");

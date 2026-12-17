@@ -6,7 +6,7 @@
 /*   By: oumouzgu <oumouzgu@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 10:40:04 by oumouzgu          #+#    #+#             */
-/*   Updated: 2026/12/15 11:06:47 by oumouzgu         ###   ########.fr       */
+/*   Updated: 2026/12/17 14:18:55 by oumouzgu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -26,6 +26,13 @@
 #ifndef INT_MIN
 #define INT_MIN -2147483648
 #endif
+
+typedef struct s_chunk
+{
+	int min;
+	int max;
+	int size;
+}	t_chunk;
 
 typedef struct s_list
 {
@@ -83,6 +90,9 @@ void				rrb(t_list **b);
 void				rrr(t_list **a, t_list **b);
 
 //stack utils
-t_list *fill_stack_a(char **av);
+t_list 				*fill_stack_a(char **av);
+void 				get_rank(t_list *a);
 
+
+void				print_ranks(t_list *lst);
 #endif

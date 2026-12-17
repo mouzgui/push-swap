@@ -1,134 +1,122 @@
-/* ************************************************************************** */
-/*                                                                            */
-/*                                                        :::      ::::::::   */
-/*   chunk_sort.c                                       :+:      :+:    :+:   */
-/*                                                    +:+ +:+         +:+     */
-/*   By: oumouzgu <oumouzgu@student.1337.ma>        +#+  +:+       +#+        */
-/*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/12/14 13:52:29 by oumouzgu          #+#    #+#             */
-/*   Updated: 2026/12/16 09:51:56 by oumouzgu         ###   ########.fr       */
-/*                                                                            */
-/* ************************************************************************** */
-
 #include "push_swap.h"
 
-int square(int n)
+int square(int size)
 {
 	int	i;
 
-	i = 1;
-	while (i * i <= n)
+	i = 0;
+	while (i * i <= size)
 		i++;
-	return (i - 1);
+	return (i);
 }
 
 void get_rank(t_list *a)
 {
-	t_list *i;
-	t_list *j;
-	int index;
+	t_list	*i;
+	t_list	*j;
+	int		count;
 
 	i = a;
 	j = a;
-	index = 0;
+	count = 0;
 	while (i)
 	{
-		index = 0;
+		count = 0;
 		j = a;
 		while (j)
 		{
 			if (i->content > j->content)
-				index++;
+				count++;
 			j = j -> next;
 		}
-		i -> rank = index;
+		i->rank = count;
 		i = i -> next;
 	}
 }
-int get_max_index(t_list *b, int chunk_size)
+int get_max_index(t_list *b)
 {
-	int	max_index;
 	int	i;
-	int	index;
+	int index;
+	int max;
 
-	if (!b)
-		return (0);
 	i = 0;
-	index = b->rank;
-	max_index = 0;
-	while (i < chunk_size && b)
+	index = 0;
+	max = b-> content; 
+	while (b)
 	{
-		if (index < b->rank)
+		if (b->content > max)
 		{
-			index = b->rank;
-			max_index = i;
+			max = b-> content;
+			index = i;
 		}
-		b = b->next;
 		i++;
+		b = b -> next;
 	}
-	return (max_index);
+	return (index);
 }
 
-void shufl_stack_b(t_list **a, t_list **b, int chunk_size)
+void push_chunk(t_list **a, t_list **b,t_chunk c, int *tmp)
 {
 	int	i;
-	int max_index;
 
 	i = 0;
-	max_index = get_max_index(*b,chunk_size);
-	while(i < max_index)
+	while (i < c.size)
 	{
-		rb(b);
+		if ((*a)->rank >= c.min && (*a)->rank <= c.max)
+		{
+			(*tmp)--;
+			pb(a, b);
+		}
+		else
+			ra(a);
 		i++;
 	}
-	pa(a,b);
-	i = 0;
-	while (i < max_index)
+}
+
+void fromB_toA(t_list **a, t_list **b)
+{	
+	int max_index;
+	int	size;
+
+	size = ft_lst_size(*b);
+	max_index = get_max_index(*b);
+	if (max_index >= size / 2)
 	{
-		rrb(b);
-		i++;
+		while (max_index++ < size)
+			rrb(b);
 	}
+	else
+	{
+		while (max_index-- > 0)
+			rb(b);
+	}
+	pa(a, b);
 }
 
 void chunk_sort(t_list **a, t_list **b)
 {
-	int	min;
-	int	max;
-	int	i;
-	int tmp;
-	int size;
 	int chunks;
-	int chunks_size;
+	int chunk_size;
 	int chunk_count;
+	int tmp;
+	t_chunk c;
 
-	get_rank(*a);
-	i = 0;
-	size = ft_lst_size(*a);
-	tmp = size;
-	chunks = square(size);
-	chunks_size = size / chunks;
 	chunk_count = 0;
-	while (chunk_count <= chunks)
+	get_rank(*a);
+	c.size = ft_lst_size(*a);
+	chunks = square(c.size);
+	chunk_size = c.size / chunks;
+	tmp = c.size;
+	while (chunk_count < chunks)
 	{
-		i = 0;
-		min = chunk_count * chunks_size;
-		max = min + chunks_size - 1;
-		size = tmp;
-		while (i < size)
-		{
-			if ((*a)->rank >= min && (*a)->rank <= max)
-			{
-				pb(a,b);
-				tmp--;
-			}
-			else
-				ra(a);
-			i++;
-		}
+		c.min = chunk_count * chunk_size;
+		c.max = c.min + chunk_size - 1;
+		c.size = tmp;
+		push_chunk(a, b, c, &tmp);
 		chunk_count++;
 	}
 	while (*b)
-		shufl_stack_b(a,b,chunks_size);
+		fromB_toA(a, b);
 }
 
 int main(int ac, char **av)
@@ -136,17 +124,86 @@ int main(int ac, char **av)
 	(void)ac;
 	t_list *a;
 	t_list *b;
-	char **arr;
 
 	b = NULL;
-	arr = array_maker(av);
-	a = fill_stack_a(arr);
+	char **final = array_maker(av);
+	a = fill_stack_a(final);
+	// get_rank(a);
 	chunk_sort(&a, &b);
-	print_list(a);
-	// printf("\n");
-	// print_list(b);
+	// printf("%d",get_max_index(a));
+	// print_list(a);
 
-	// split_cleaner(arr);
-	// printf("%d\n",square(67));
+	// split_cleaner(final);
+
 	return (0);
 }
+
+// int main()
+// {
+
+// 	1 = 001
+// 	2 = 010
+// 	3 = 011
+// 	4 = 100
+// 	5 = 101
+// 	6 = 110
+// 	7 = 111
+	
+	
+
+
+
+// 	//1-treate the first bit in the ranks
+// 	while (j < size)
+// 	{
+// 		x = head->rank & 1;
+// 		//if first bit equals == 1
+// 		//ROTATE(a)
+// 		if (x != 0)
+// 			ra(a);
+// 		// else roatate
+// 		else
+// 			pb(a,b);
+// 		j++;
+// 	}
+
+// 	// 2- after pushing to b
+// 	// for each node if there is no element push back to a
+// 	while (b)
+// 	{
+// 		pa(a,b);
+// 		b = b-> next;
+// 	}
+// 	// 3- for each element in a
+// 	while (j < size)
+// 	{
+// 		x = ((head->rank >> 1) & 1)
+// 		// IF THE SEOCND BIT IS NOT 0 RA
+// 		if (x != 0)
+// 			ra(a);
+// 			// ELSE IF ITS's == 0
+// 			// PUSH IT TO B
+// 		else
+// 			pb(a,b);
+// 		j++;
+// 	}
+// 	//push to a all element again
+// 	push_a()
+// 	shifting is based on how many digits in
+
+
+
+// 	int i = 1;
+// 	int x;
+// 	while (i <= 7)
+// 	{
+// 		x = i;
+// 		if (((x >> 1) & 1) == 0)
+// 			printf("%d: Will be pushed\n",i);
+// 		i++;
+// 	}
+// 	return (0);
+// }
+
+
+

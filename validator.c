@@ -6,7 +6,7 @@
 /*   By: oumouzgu <oumouzgu@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/05 11:19:46 by oumouzgu          #+#    #+#             */
-/*   Updated: 2026/12/15 11:05:16 by oumouzgu         ###   ########.fr       */
+/*   Updated: 2026/12/16 16:36:38 by oumouzgu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -76,8 +76,6 @@ int is_number(char *av)
 		return 0;
 	return (1);
 }
-
-	
 
 int parse_argument(char **av, int *mode)
 {
