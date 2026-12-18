@@ -6,7 +6,7 @@
 /*   By: chel-bou <chel-bou@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/04 11:35:22 by chel-bou          #+#    #+#             */
-/*   Updated: 2026/12/16 17:31:55 by chel-bou         ###   ########.fr       */
+/*   Updated: 2026/12/18 10:41:41 by chel-bou         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -134,15 +134,15 @@ int	ultimate_validator(char **av, int *mode)
 	return (1);
 }
 
-t_list	*fill_stack_a(char **av)
+t_list	*fill_stack_a(char **av, int *mode)
 {
 	int		i;
-	int		mode;
+	// int		mode;
 	t_list	*head;
 	t_list	*node;
 
-	mode = 0;
-	if (!ultimate_validator(av, &mode))
+	// mode = 0;
+	if (!ultimate_validator(av, mode))
 	{
 		write(2, "Error\n", 6);
 		return (NULL);
@@ -161,11 +161,28 @@ t_list	*fill_stack_a(char **av)
 	return (head);
 }
 
-// void	algo_selector(t_list **a, t_list **b, int mode)
-// {
-// 	if (mode == 1)
-// 		selection_sort()
-// }
+void	algo_selector(t_list **a, t_list **b, int mode)
+{
+	float disorder;
+	
+	if (mode == 1)
+		selection_sort(a, b);
+	else if (mode == 2)
+		chunk_sort(a, b);
+	else if (mode == 3)
+		radix_sort(a, b);
+	else if (mode == 4)
+	{
+		disorder = disorder_calculator(*a);
+		// printf("disorder = %f\n", disorder);
+		if (disorder > 0.5)
+			radix_sort(a, b);
+		else if (disorder >= 0.2 && disorder <= 0.5)
+			chunk_sort(a, b);
+		else if (disorder < 0.2)
+			selection_sort(a, b);
+	}
+}
 // int main(int ac, char **av)
 // {
 //     char **final;

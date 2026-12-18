@@ -6,7 +6,7 @@
 /*   By: chel-bou <chel-bou@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/17 14:06:25 by chel-bou          #+#    #+#             */
-/*   Updated: 2026/12/17 15:40:25 by chel-bou         ###   ########.fr       */
+/*   Updated: 2026/12/18 10:36:57 by chel-bou         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -32,8 +32,6 @@ void	push_0_to_b(t_list **a, t_list **b)
 		i++;
 	}
     count++;
-	while (*b)
-		pa(a, b);
 }
 int	count_digits(int size)
 {
@@ -62,6 +60,8 @@ void	radix_sort(t_list **a, t_list **b)
 	while (i < bits)
 	{
         push_0_to_b(a, b);
+		while (*b)
+			pa(a, b);
         i++;
 	}
 }

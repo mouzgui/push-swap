@@ -6,7 +6,7 @@
 /*   By: chel-bou <chel-bou@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/04 11:35:27 by chel-bou          #+#    #+#             */
-/*   Updated: 2026/12/15 19:39:08 by chel-bou         ###   ########.fr       */
+/*   Updated: 2026/12/18 10:36:45 by chel-bou         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -36,6 +36,17 @@ int	get_min_index(t_list *lst)
 	return (index);
 }
 
+int	is_sorted(t_list *lst)
+{
+	while (lst && lst->next)
+	{
+		if (lst->content > lst->next->content)
+			return (0);
+		lst = lst->next;
+	}
+	return (1);
+}
+
 void	selection_sort(t_list **a, t_list **b)
 {
 	int	size;
@@ -44,24 +55,24 @@ void	selection_sort(t_list **a, t_list **b)
 	if (!a || !b)
 		return ;
 	size = ft_lst_size(*a);
-	while (size > 1)
+	while (size > 1 && !is_sorted(*a))
 	{
 		min_index = get_min_index(*a);
 		if (min_index >= size / 2)
 		{
 			while (min_index++ < size)
 				rra(a);
-        }
+		}
 		else
 		{
-            while (min_index-- > 0)
-                ra(a);
+			while (min_index-- > 0)
+				ra(a);
 		}
-        pb(a, b);
-        size--;
+		pb(a, b);
+		size--;
 	}
-    while (*b)
-        pa(a, b);
+	while (*b)
+		pa(a, b);
 }
 
 // int main(int ac, char **av)
@@ -76,21 +87,17 @@ void	selection_sort(t_list **a, t_list **b)
 // 	char **final = array_maker(av);
 // 	a = fill_stack_a(final);
 
-    
 // 	// print_list(a);
 //     selection_sort(&a, &b);
 // 	// print_list(a);
 // 	// discorder = disorder_calculator(lst);
-	
+
 // 	// printf("dscorder: %.2f\n",discorder);
 // 	// print_list(a);
 
 // 	// selection_sort(&a, &b);
 
 //     // print_list(b);
-	
-	
-
 
 // 	// split_cleaner(final);
 // 	return (0);

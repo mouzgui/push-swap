@@ -6,7 +6,7 @@
 /*   By: chel-bou <chel-bou@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/14 14:22:21 by chel-bou          #+#    #+#             */
-/*   Updated: 2026/12/17 15:40:32 by chel-bou         ###   ########.fr       */
+/*   Updated: 2026/12/18 10:37:02 by chel-bou         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -136,19 +136,19 @@ void	chunk_sort(t_list **a, t_list **b)
 	// print_list(*a);
 }
 
-int	main(int ac, char **av)
-{
-	(void)ac;
-	t_list *a;
-	t_list *b;
-	char **tmp;
+// int	main(int ac, char **av)
+// {
+// 	(void)ac;
+// 	t_list *a;
+// 	t_list *b;
+// 	char **tmp;
 
-	tmp = array_maker(av);
-	b = NULL;
-	a = fill_stack_a(tmp);
-	if (!a)
-		return (0);
+// 	tmp = array_maker(av);
+// 	b = NULL;
+// 	a = fill_stack_a(tmp);
+// 	if (!a)
+// 		return (0);
 
-	chunk_sort(&a, &b);
-	return (0);
-}
+// 	chunk_sort(&a, &b);
+// 	return (0);
+// }
