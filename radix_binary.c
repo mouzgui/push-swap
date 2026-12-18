@@ -6,12 +6,11 @@
 /*   By: oumouzgu <oumouzgu@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/17 12:14:32 by oumouzgu          #+#    #+#             */
-/*   Updated: 2026/12/17 15:41:35 by oumouzgu         ###   ########.fr       */
+/*   Updated: 2026/12/17 18:38:58 by oumouzgu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
-
 
 void shufl_stacks(t_list **a, t_list **b)
 {

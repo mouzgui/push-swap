@@ -6,7 +6,7 @@
 /*   By: oumouzgu <oumouzgu@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/13 10:50:29 by oumouzgu          #+#    #+#             */
-/*   Updated: 2026/12/17 15:46:45 by oumouzgu         ###   ########.fr       */
+/*   Updated: 2026/12/17 19:24:08 by oumouzgu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,15 +19,14 @@ int ultimate_validator(char **av, int *mode)
 	return (1);
 }
 
-t_list *fill_stack_a(char **av)
+t_list *fill_stack_a(char **av, int *mode)
 {
 	int	i;
-	int mode;
 	t_list *head;
 	t_list *node;
 
-	mode = 0;
-	if (!ultimate_validator(av, &mode))
+	*mode = 0;
+	if (!ultimate_validator(av, mode))
 	{
 		ft_putstr("Error\n");
 		return (NULL);

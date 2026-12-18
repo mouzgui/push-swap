@@ -119,91 +119,21 @@ void chunk_sort(t_list **a, t_list **b)
 		fromB_toA(a, b);
 }
 
-int main(int ac, char **av)
-{
-	(void)ac;
-	t_list *a;
-	t_list *b;
-
-	b = NULL;
-	char **final = array_maker(av);
-	a = fill_stack_a(final);
-	// get_rank(a);
-	chunk_sort(&a, &b);
-	// printf("%d",get_max_index(a));
-	// print_list(a);
-
-	// split_cleaner(final);
-
-	return (0);
-}
-
-// int main()
+// int main(int ac, char **av)
 // {
+// 	(void)ac;
+// 	t_list *a;
+// 	t_list *b;
 
-// 	1 = 001
-// 	2 = 010
-// 	3 = 011
-// 	4 = 100
-// 	5 = 101
-// 	6 = 110
-// 	7 = 111
-	
-	
+// 	b = NULL;
+// 	char **final = array_maker(av);
+// 	a = fill_stack_a(final);
+// 	// get_rank(a);
+// 	chunk_sort(&a, &b);
+// 	// printf("%d",get_max_index(a));
+// 	// print_list(a);
 
+// 	// split_cleaner(final);
 
-
-// 	//1-treate the first bit in the ranks
-// 	while (j < size)
-// 	{
-// 		x = head->rank & 1;
-// 		//if first bit equals == 1
-// 		//ROTATE(a)
-// 		if (x != 0)
-// 			ra(a);
-// 		// else roatate
-// 		else
-// 			pb(a,b);
-// 		j++;
-// 	}
-
-// 	// 2- after pushing to b
-// 	// for each node if there is no element push back to a
-// 	while (b)
-// 	{
-// 		pa(a,b);
-// 		b = b-> next;
-// 	}
-// 	// 3- for each element in a
-// 	while (j < size)
-// 	{
-// 		x = ((head->rank >> 1) & 1)
-// 		// IF THE SEOCND BIT IS NOT 0 RA
-// 		if (x != 0)
-// 			ra(a);
-// 			// ELSE IF ITS's == 0
-// 			// PUSH IT TO B
-// 		else
-// 			pb(a,b);
-// 		j++;
-// 	}
-// 	//push to a all element again
-// 	push_a()
-// 	shifting is based on how many digits in
-
-
-
-// 	int i = 1;
-// 	int x;
-// 	while (i <= 7)
-// 	{
-// 		x = i;
-// 		if (((x >> 1) & 1) == 0)
-// 			printf("%d: Will be pushed\n",i);
-// 		i++;
-// 	}
 // 	return (0);
 // }
-
-
-
