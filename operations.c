@@ -3,14 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   operations.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: oumouzgu <oumouzgu@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: chel-bou <chel-bou@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 12:00:10 by oumouzgu          #+#    #+#             */
-<<<<<<< HEAD
-/*   Updated: 2026/12/12 18:41:23 by oumouzgu         ###   ########.fr       */
-=======
-/*   Updated: 2026/12/14 11:21:30 by chel-bou         ###   ########.fr       */
->>>>>>> charaf
+/*   Updated: 2026/12/19 11:14:01 by chel-bou         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -97,7 +93,6 @@ void	rrr(t_list **a, t_list **b)
 	reverse_rotate(a);
 	reverse_rotate(b);
 	write(1, "rrr\n", 4);
-<<<<<<< HEAD
 }
 
 void	ra(t_list **a)
@@ -151,8 +146,6 @@ void	rrb(t_list **b)
 {
 	reverse_rotate(b);
 	write(1, "rrb\n", 4);
-=======
->>>>>>> charaf
 }
 
 void	ra(t_list **a)

@@ -3,14 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   list_utils.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: oumouzgu <oumouzgu@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: chel-bou <chel-bou@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 11:14:09 by oumouzgu          #+#    #+#             */
-<<<<<<< HEAD
-/*   Updated: 2026/12/12 15:32:17 by oumouzgu         ###   ########.fr       */
-=======
-/*   Updated: 2026/12/14 11:14:55 by chel-bou         ###   ########.fr       */
->>>>>>> charaf
+/*   Updated: 2026/12/19 11:12:44 by chel-bou         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -89,8 +85,4 @@ void	ft_lstadd_front(t_list **lst, t_list *new)
 	new->next = *lst;
 	(*lst)->prev = new;
 	(*lst) = new;
-<<<<<<< HEAD
-=======
-	(*lst)->prev = NULL;
->>>>>>> charaf
 }

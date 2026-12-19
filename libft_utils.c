@@ -3,20 +3,15 @@
 /*                                                        :::      ::::::::   */
 /*   libft_utils.c                                      :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: oumouzgu <oumouzgu@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: chel-bou <chel-bou@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 11:27:44 by oumouzgu          #+#    #+#             */
-<<<<<<< HEAD
-/*   Updated: 2026/12/11 10:20:00 by oumouzgu         ###   ########.fr       */
-=======
-/*   Updated: 2026/12/04 13:45:28 by chel-bou         ###   ########.fr       */
->>>>>>> charaf
+/*   Updated: 2026/12/19 11:13:51 by chel-bou         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-<<<<<<< HEAD
 char	*ft_strdup(const char *s)
 {
 	size_t	i;
@@ -39,16 +34,6 @@ char	*ft_strdup(const char *s)
 	}
 	dst[j] = '\0';
 	return (dst);
-=======
-size_t	ft_strlen(const char *s)
-{
-	size_t	i;
-
-	i = 0;
-	while (s[i])
-		i++;
-	return (i);
->>>>>>> charaf
 }
 
 int	ft_atoi(char *s)
@@ -75,7 +60,6 @@ int	ft_atoi(char *s)
 	}
 	return (res * sign);
 }
-<<<<<<< HEAD
 int ft_strstr(char *buffer, char *to_find)
 {
 	int	i;
@@ -91,30 +75,12 @@ int ft_strstr(char *buffer, char *to_find)
 		while (to_find[j] && to_find[j] == buffer[j + i])
 			j++;
 		if (to_find[j] == '\0')
-=======
-
-int	ft_strstr(char *big, char *little)
-{
-	size_t	i;
-	size_t	j;
-
-	if (*little == '\0')
-		return (0);
-	i = 0;
-	while (big[i])
-	{
-		j = 0;
-		while (big[i + j] == little[j] && little[j])
-			j++;
-		if (little[j] == '\0')
->>>>>>> charaf
 			return (1);
 		i++;
 	}
 	return (0);
 }
 
-<<<<<<< HEAD
 size_t	ft_strlen(const char *s)
 {
 	size_t	i;
@@ -143,9 +109,3 @@ int	ft_isdigit(int c)
 		return (1);
 	return (0);
 }
-=======
-int	ft_isdigit(int c)
-{
-	return (c >= '0' && c <= '9');
-}
->>>>>>> charaf
