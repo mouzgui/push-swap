@@ -6,7 +6,7 @@
 /*   By: chel-bou <chel-bou@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/04 11:35:22 by chel-bou          #+#    #+#             */
-/*   Updated: 2026/12/18 10:41:41 by chel-bou         ###   ########.fr       */
+/*   Updated: 2026/12/18 15:00:04 by chel-bou         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -174,13 +174,13 @@ void	algo_selector(t_list **a, t_list **b, int mode)
 	else if (mode == 4)
 	{
 		disorder = disorder_calculator(*a);
-		// printf("disorder = %f\n", disorder);
-		if (disorder > 0.5)
+		if (disorder >= 0.5)
 			radix_sort(a, b);
-		else if (disorder >= 0.2 && disorder <= 0.5)
+		else if (disorder >= 0.2 && disorder < 0.5)
 			chunk_sort(a, b);
 		else if (disorder < 0.2)
 			selection_sort(a, b);
+		// printf("disorder = %f\n", disorder);
 	}
 }
 // int main(int ac, char **av)
@@ -195,3 +195,4 @@ void	algo_selector(t_list **a, t_list **b, int mode)
 // 		printf("valid\n");
 //     return (0);
 // }
+
