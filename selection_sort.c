@@ -1,3 +1,15 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   selection_sort.c                                   :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: oumouzgu <oumouzgu@student.1337.ma>        +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/12/19 17:35:34 by oumouzgu          #+#    #+#             */
+/*   Updated: 2026/12/19 17:36:15 by oumouzgu         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "push_swap.h"
 
 int get_min_index(t_list *a)
@@ -20,7 +32,7 @@ int get_min_index(t_list *a)
 	}
 	return (index);
 }
-void selection_sort(t_list **a, t_list **b)
+void	selection_sort(t_list **a, t_list **b)
 {
 	int	size;
 	int	min_index;
@@ -37,10 +49,8 @@ void selection_sort(t_list **a, t_list **b)
 				rra(a);
 		}
 		else
-		{
 			while (min_index-- > 0)
 				ra(a);
-		}
 		pb(a, b);
 		size--;
 	}

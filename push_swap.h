@@ -6,7 +6,7 @@
 /*   By: oumouzgu <oumouzgu@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 10:40:04 by oumouzgu          #+#    #+#             */
-/*   Updated: 2026/12/17 19:24:40 by oumouzgu         ###   ########.fr       */
+/*   Updated: 2026/12/19 16:51:48 by oumouzgu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,13 +27,6 @@
 #define INT_MIN -2147483648
 #endif
 
-typedef struct s_chunk
-{
-	int min;
-	int max;
-	int size;
-}	t_chunk;
-
 typedef struct s_list
 {
 	int				content;
@@ -41,6 +34,21 @@ typedef struct s_list
 	struct s_list	*next;
 	struct s_list	*prev;
 }					t_list;
+
+typedef struct s_bench
+{
+	void (*disorder)(t_list *);
+	void (*strategy) (t_list *, int *);
+	int	total_ops;
+
+}				t_bench;
+
+typedef struct s_chunk
+{
+	int min;
+	int max;
+	int size;
+}	t_chunk;
 
 // operations utils
 void				swap_stack(t_list *stack);
@@ -77,6 +85,10 @@ int 				parse_argument(char **av, int *mode);
 //discorder fun
 float				disorder_calculator(t_list *a);
 
+//libft_utils
+void				ft_putnbr_fd(int n, int fd);
+void				ft_putstr_fd(char *s, int fd);
+
 void				sa(t_list *a);
 void				sb(t_list *b);
 void				ss(t_list *a, t_list *b);
@@ -103,4 +115,14 @@ void 				radix_sort(t_list **a, t_list **b);
 
 void				print_ranks(t_list *lst);
 int					is_flag(char *av);
+
+
+void pick_algo(int *mode, t_list **a, t_list **b);
 #endif
+
+// 0.787921
+
+// 78.7921 - 78
+
+
+// 78.78
