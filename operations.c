@@ -6,7 +6,7 @@
 /*   By: oumouzgu <oumouzgu@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 12:00:10 by oumouzgu          #+#    #+#             */
-/*   Updated: 2026/12/20 12:12:21 by oumouzgu         ###   ########.fr       */
+/*   Updated: 2026/12/20 12:18:56 by oumouzgu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -81,24 +81,30 @@ void	reverse_rotate(t_list **lst)
 	ft_lstadd_front(lst, last);
 }
 
-void	rr(t_list **a, t_list **b)
+void	rr(t_list **a, t_list **b, t_bench *bench)
 {
 	rotate(a);
 	rotate(b);
+	if (bench)
+		bench->total++;
 	write(1, "rr\n", 3);
 }
 
-void	rrr(t_list **a, t_list **b)
+void	rrr(t_list **a, t_list **b, t_bench *bench)
 {
 	reverse_rotate(a);
 	reverse_rotate(b);
+	if (bench)
+		bench->total++;
 	write(1, "rrr\n", 4);
 }
 
-void	ra(t_list **a)
+void	ra(t_list **a, t_bench *bench)
 {
 	rotate(a);
 	write(1, "ra\n", 3);
+		if (bench)
+			bench->total++;
 }
 void	rb(t_list **b)
 {

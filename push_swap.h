@@ -6,7 +6,7 @@
 /*   By: oumouzgu <oumouzgu@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 10:40:04 by oumouzgu          #+#    #+#             */
-/*   Updated: 2026/12/20 12:12:54 by oumouzgu         ###   ########.fr       */
+/*   Updated: 2026/12/20 12:13:44 by oumouzgu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -121,7 +121,7 @@ void 				get_rank(t_list *a);
 
 
 // selection sort funs
-void 				selection_sort(t_list **a, t_list **b, t_bench *bench);
+void 				selection_sort(t_list **a, t_list **b);
 // chunk_sort funs
 void 				chunk_sort(t_list **a, t_list **b);
 // radix_sort funs
@@ -131,5 +131,5 @@ void				print_ranks(t_list *lst);
 int					is_flag(char *av);
 
 
-void pick_algo(int *mode, t_list **a, t_list **b, t_bench *bench);
+void pick_algo(int *mode, t_list **a, t_list **b);
 #endif
