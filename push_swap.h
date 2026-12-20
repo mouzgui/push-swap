@@ -6,7 +6,7 @@
 /*   By: oumouzgu <oumouzgu@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 10:40:04 by oumouzgu          #+#    #+#             */
-/*   Updated: 2026/12/19 16:51:48 by oumouzgu         ###   ########.fr       */
+/*   Updated: 2026/12/20 12:12:54 by oumouzgu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -35,12 +35,26 @@ typedef struct s_list
 	struct s_list	*prev;
 }					t_list;
 
+typedef struct s_ops
+{
+	int	sa;
+	int	sb;
+	int ss;
+	int	pa;
+	int	pb;
+	int	ra;
+	int	rb;
+	int	rr;
+	int	rra;
+	int	rrb;
+	int	rrr;
+}			t_ops;
+
 typedef struct s_bench
 {
 	void (*disorder)(t_list *);
 	void (*strategy) (t_list *, int *);
-	int	total_ops;
-
+	int	total;
 }				t_bench;
 
 typedef struct s_chunk
@@ -107,7 +121,7 @@ void 				get_rank(t_list *a);
 
 
 // selection sort funs
-void 				selection_sort(t_list **a, t_list **b);
+void 				selection_sort(t_list **a, t_list **b, t_bench *bench);
 // chunk_sort funs
 void 				chunk_sort(t_list **a, t_list **b);
 // radix_sort funs
@@ -117,12 +131,5 @@ void				print_ranks(t_list *lst);
 int					is_flag(char *av);
 
 
-void pick_algo(int *mode, t_list **a, t_list **b);
+void pick_algo(int *mode, t_list **a, t_list **b, t_bench *bench);
 #endif
-
-// 0.787921
-
-// 78.7921 - 78
-
-
-// 78.78
