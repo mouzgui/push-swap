@@ -6,7 +6,7 @@
 /*   By: oumouzgu <oumouzgu@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 11:27:44 by oumouzgu          #+#    #+#             */
-/*   Updated: 2026/12/15 11:06:53 by oumouzgu         ###   ########.fr       */
+/*   Updated: 2026/12/21 16:43:49 by oumouzgu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -89,18 +89,6 @@ size_t	ft_strlen(const char *s)
 	while (s[i])
 		i++;
 	return (i);
-}
-
-void	ft_putstr(char *s)
-{
-	unsigned int	i;
-
-	i = 0;
-	while (s[i])
-	{
-		write(2, &s[i], 1);
-		i++;
-	}
 }
 
 int	ft_isdigit(int c)

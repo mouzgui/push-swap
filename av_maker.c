@@ -6,7 +6,7 @@
 /*   By: oumouzgu <oumouzgu@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/10 11:52:19 by oumouzgu          #+#    #+#             */
-/*   Updated: 2026/12/16 17:31:58 by oumouzgu         ###   ########.fr       */
+/*   Updated: 2026/12/21 17:33:28 by oumouzgu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -68,6 +68,8 @@ char	**array_maker(char **av)
 	while (av[i])
 	{
 		j = 0;
+		if (av[i][0] == '\0')
+			return (NULL);
 		tmp = ft_split(av[i], ' ');
 		if (!tmp)
 		{

@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   validator.c                                        :+:      :+:    :+:   */
+/*   input_validator.c                                  :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: oumouzgu <oumouzgu@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/05 11:19:46 by oumouzgu          #+#    #+#             */
-/*   Updated: 2026/12/21 14:19:27 by oumouzgu         ###   ########.fr       */
+/*   Updated: 2026/12/21 17:46:25 by oumouzgu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -94,11 +94,13 @@ int validate_bench(char **av)
 		{
 			bench_count++;
 			if (bench_count > 1)
-				return (0);
+				return (-1);
 		}
 		i++;
 	}
-	return (1);
+	if (bench_count == 1)
+		return (1);
+	return (0);
 }
 
 int parse_argument(char **av, int *mode)
@@ -127,28 +129,5 @@ int parse_argument(char **av, int *mode)
 	}
 	if (flag_count == 0)
 		*mode = 4;
-	return (0);
-}
-
-int is_duplicate(char **av)
-{
-	int	i;
-	int	j;
-
-	i = 0;
-	while (av[i])
-	{
-		if (!is_flag(av[i]))
-		{
-			j = i + 1;
-			while (av[j])
-			{
-				if (!is_flag(av[j]) && ft_atoi(av[i]) == ft_atoi(av[j]))
-					return (1);
-				j++;
-			}
-		}
-		i++;
-	}
 	return (0);
 }

@@ -6,7 +6,7 @@
 /*   By: oumouzgu <oumouzgu@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/17 18:41:25 by oumouzgu          #+#    #+#             */
-/*   Updated: 2026/12/21 09:33:48 by oumouzgu         ###   ########.fr       */
+/*   Updated: 2026/12/21 16:56:30 by oumouzgu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -31,7 +31,7 @@ void pick_algo(int *mode, t_list **a, t_list **b, t_bench *bench)
 			chunk_sort(a, b, bench);
 		else 
 			radix_sort(a, b, bench);
-	}	
+	}
 }
 
 // int main(int ac, char **av)
