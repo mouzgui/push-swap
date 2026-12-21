@@ -1,3 +1,15 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   chunk_sort.c                                       :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: oumouzgu <oumouzgu@student.1337.ma>        +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/12/20 17:31:18 by oumouzgu          #+#    #+#             */
+/*   Updated: 2026/12/20 17:35:50 by oumouzgu         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "push_swap.h"
 
 int square(int size)
@@ -55,7 +67,7 @@ int get_max_index(t_list *b)
 	return (index);
 }
 
-void push_chunk(t_list **a, t_list **b,t_chunk c, int *tmp)
+void push_chunk(t_list **a, t_list **b,t_chunk c,int *tmp, t_bench *bench)
 {
 	int	i;
 
@@ -65,15 +77,15 @@ void push_chunk(t_list **a, t_list **b,t_chunk c, int *tmp)
 		if ((*a)->rank >= c.min && (*a)->rank <= c.max)
 		{
 			(*tmp)--;
-			pb(a, b);
+			pb(a, b, bench);
 		}
 		else
-			ra(a);
+			ra(a, bench);
 		i++;
 	}
 }
 
-void fromB_toA(t_list **a, t_list **b)
+void fromB_toA(t_list **a, t_list **b, t_bench *bench)
 {	
 	int max_index;
 	int	size;
@@ -83,17 +95,17 @@ void fromB_toA(t_list **a, t_list **b)
 	if (max_index >= size / 2)
 	{
 		while (max_index++ < size)
-			rrb(b);
+			rrb(b, bench);
 	}
 	else
 	{
 		while (max_index-- > 0)
-			rb(b);
+			rb(b, bench);
 	}
-	pa(a, b);
+	pa(a, b, bench);
 }
 
-void chunk_sort(t_list **a, t_list **b)
+void chunk_sort(t_list **a, t_list **b, t_bench *bench)
 {
 	int chunks;
 	int chunk_size;
@@ -112,11 +124,11 @@ void chunk_sort(t_list **a, t_list **b)
 		c.min = chunk_count * chunk_size;
 		c.max = c.min + chunk_size - 1;
 		c.size = tmp;
-		push_chunk(a, b, c, &tmp);
+		push_chunk(a, b, c, &tmp, bench);
 		chunk_count++;
 	}
 	while (*b)
-		fromB_toA(a, b);
+		fromB_toA(a, b, bench);
 }
 
 // int main(int ac, char **av)

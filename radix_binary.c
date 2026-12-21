@@ -6,13 +6,13 @@
 /*   By: oumouzgu <oumouzgu@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/17 12:14:32 by oumouzgu          #+#    #+#             */
-/*   Updated: 2026/12/17 18:38:58 by oumouzgu         ###   ########.fr       */
+/*   Updated: 2026/12/20 17:32:32 by oumouzgu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-void shufl_stacks(t_list **a, t_list **b)
+void shufl_stacks(t_list **a, t_list **b, t_bench *bench)
 {
 	int 	i;
 	int 	bit;
@@ -26,14 +26,14 @@ void shufl_stacks(t_list **a, t_list **b)
 	{
 		bit = (((*a)->rank >> count) & 1);
 		if (bit != 0)
-			ra(a);
+			ra(a, bench);
 		else
-			pb(a, b);
+			pb(a, b, bench);
 		i++;
 	}
 	count++;
 	while (*b)
-		pa(a, b);
+		pa(a, b, bench);
 }
 
 int count_digit(int size)
@@ -49,7 +49,7 @@ int count_digit(int size)
 	return (res);
 }
 
-void radix_sort(t_list **a, t_list **b)
+void radix_sort(t_list **a, t_list **b, t_bench *bench)
 {
 	int	i;
 	int bits;
@@ -60,21 +60,10 @@ void radix_sort(t_list **a, t_list **b)
 	bits = count_digit(size);
 	while(i < bits)
 	{
-		shufl_stacks(a, b);
+		shufl_stacks(a, b, bench);
 		i++;
 	}
 }
-
-// rank n
-
-// 3   5	011
-// 5   7	101
-// 1   2 	001
-
-// 2   3	010  
-// 4   6	100   
-// 0   1 	000   
-// 6   8 	110
 
 
 // int main(int ac, char **av)
@@ -83,16 +72,13 @@ void radix_sort(t_list **a, t_list **b)
 // 	t_list *a;
 // 	t_list *b;
 // 	char **parsed;
-
 // 	parsed = array_maker(av);
 // 	b = NULL;
 // 	a = fill_stack_a(parsed);
-	
 // 	// shufl_stacks(&a,&b);
 // 	radix_sort(&a, &b);
 // 	// print_list(a);
 // 	// get_rank(a);
 // 	// print_ranks(a);
-	
 // 	return (0);
 // }

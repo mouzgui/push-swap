@@ -6,7 +6,7 @@
 /*   By: oumouzgu <oumouzgu@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/19 17:35:34 by oumouzgu          #+#    #+#             */
-/*   Updated: 2026/12/20 12:16:06 by oumouzgu         ###   ########.fr       */
+/*   Updated: 2026/12/21 09:45:42 by oumouzgu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -32,7 +32,7 @@ int get_min_index(t_list *a)
 	}
 	return (index);
 }
-void	selection_sort(t_list **a, t_list **b)
+void	selection_sort(t_list **a, t_list **b, t_bench *bench)
 {
 	int	size;
 	int	min_index;
@@ -46,16 +46,16 @@ void	selection_sort(t_list **a, t_list **b)
 		if (min_index >= size / 2)
 		{
 			while (min_index++ < size)
-				rra(a);
+				rra(a, bench);
 		}
 		else
 			while (min_index-- > 0)
-				ra(a);
-		pb(a, b);
+				ra(a, bench);
+		pb(a, b, bench);
 		size--;
 	}
 	while (*b)
-		pa(a, b);
+		pa(a, b, bench);
 }
 
 // int main(int ac, char **av)
