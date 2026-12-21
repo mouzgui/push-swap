@@ -9,7 +9,7 @@ SRCS = av_maker.c \
 	libft_utils.c \
 	list_utils.c \
 	operations.c \
-	parse_input.c \
+	validator.c \
 	selection_sort.c \
 	chunk_sort.c \
 	radix_sort.c \

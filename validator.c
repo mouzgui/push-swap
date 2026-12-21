@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   validator.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: oumouzgu <oumouzgu@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: chel-bou <chel-bou@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/05 11:19:46 by oumouzgu          #+#    #+#             */
-/*   Updated: 2026/12/12 14:53:09 by oumouzgu         ###   ########.fr       */
+/*   Updated: 2026/12/21 15:32:24 by chel-bou         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -131,15 +131,14 @@ int ultimate_validator(char **av, int *mode)
 		return (0);
 	return (1);
 }
-t_list *fill_stack_a(char **av)
+t_list *fill_stack_a(char **av, int *mode)
 {
 	int	i;
-	int mode;
 	t_list *head;
 	t_list *node;
 
-	mode = 0;
-	if (!ultimate_validator(av, &mode))
+	*mode = 0;
+	if (!ultimate_validator(av, mode))
 	{
 		ft_putstr("Error\n");
 		return (NULL);

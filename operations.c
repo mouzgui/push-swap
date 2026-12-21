@@ -6,7 +6,7 @@
 /*   By: chel-bou <chel-bou@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 12:00:10 by oumouzgu          #+#    #+#             */
-/*   Updated: 2026/12/19 11:14:01 by chel-bou         ###   ########.fr       */
+/*   Updated: 2026/12/21 15:34:49 by chel-bou         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -95,17 +95,6 @@ void	rrr(t_list **a, t_list **b)
 	write(1, "rrr\n", 4);
 }
 
-void	ra(t_list **a)
-{
-	rotate(a);
-	write(1, "ra\n", 3);
-}
-void	rb(t_list **b)
-{
-	rotate(b);
-	write(1, "rb\n", 3);
-}
-
 void	sa(t_list *a)
 {
 	swap_stack(a);
@@ -157,46 +146,4 @@ void	rb(t_list **b)
 {
 	rotate(b);
 	write(1, "rb\n", 3);
-}
-
-void	sa(t_list *a)
-{
-	swap_stack(a);
-	write(1, "sa\n", 3);
-}
-
-void	sb(t_list *b)
-{
-	swap_stack(b);
-	write(1, "sb\n", 3);
-}
-
-void	ss(t_list *a, t_list *b)
-{
-	swap_stack(a);
-	swap_stack(b);
-	write(1, "ss\n", 3);
-}
-
-void	pa(t_list **a, t_list **b)
-{
-	push_stack(b, a);
-	write(1, "pa\n", 3);
-}
-void	pb(t_list **a, t_list **b)
-{
-	push_stack(a, b);
-	write(1, "pb\n", 3);
-}
-
-void	rra(t_list **a)
-{
-	reverse_rotate(a);
-	write(1, "rra\n", 4);
-}
-
-void	rrb(t_list **b)
-{
-	reverse_rotate(b);
-	write(1, "rrb\n", 4);
 }
