@@ -6,7 +6,7 @@
 /*   By: oumouzgu <oumouzgu@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/05 11:19:46 by oumouzgu          #+#    #+#             */
-/*   Updated: 2026/12/17 19:08:29 by oumouzgu         ###   ########.fr       */
+/*   Updated: 2026/12/21 14:19:27 by oumouzgu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,6 +24,8 @@ int is_flag(char *av)
 			return (3);
 		else if (ft_strstr(av, "--adaptive") && ft_strlen(av) == 10)
 			return (4);
+		else if (ft_strstr(av, "--bench") && ft_strlen(av) == 7)
+			return (-2);
 		else 
 			return (-1);
 	}
@@ -77,6 +79,28 @@ int is_number(char *av)
 	return (1);
 }
 
+int validate_bench(char **av)
+{
+	int i;
+	int flag;
+	int bench_count;
+
+	i = 0;
+	bench_count = 0;
+	while (av[i])
+	{
+		flag = is_flag(av[i]);
+		if (flag == -2)
+		{
+			bench_count++;
+			if (bench_count > 1)
+				return (0);
+		}
+		i++;
+	}
+	return (1);
+}
+
 int parse_argument(char **av, int *mode)
 {
 	int	i;
@@ -97,7 +121,7 @@ int parse_argument(char **av, int *mode)
 				return (-1);
 			*mode = flag;
 		}
-		else if (!is_number(av[i]))
+		else if (!is_number(av[i]) && flag != -2)
 			return (-1);
 		i++;
 	}

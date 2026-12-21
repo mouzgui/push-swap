@@ -6,7 +6,7 @@
 /*   By: oumouzgu <oumouzgu@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 10:40:04 by oumouzgu          #+#    #+#             */
-/*   Updated: 2026/12/20 17:36:42 by oumouzgu         ###   ########.fr       */
+/*   Updated: 2026/12/21 14:21:02 by oumouzgu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -128,6 +128,10 @@ void 				radix_sort(t_list **a, t_list **b, t_bench *bench);
 
 void				print_ranks(t_list *lst);
 int					is_flag(char *av);
+
+
+//bench validating
+int 					validate_bench(char **av);
 
 
 void pick_algo(int *mode, t_list **a, t_list **b, t_bench *bench);

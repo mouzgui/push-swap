@@ -6,7 +6,7 @@
 /*   By: oumouzgu <oumouzgu@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/13 10:50:29 by oumouzgu          #+#    #+#             */
-/*   Updated: 2026/12/17 19:24:08 by oumouzgu         ###   ########.fr       */
+/*   Updated: 2026/12/21 14:20:16 by oumouzgu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,7 +14,7 @@
 
 int ultimate_validator(char **av, int *mode)
 {
-	if (parse_argument(av,mode) == -1 || is_duplicate(av))
+	if (parse_argument(av,mode) == -1 || is_duplicate(av) || !validate_bench(av))
 		return (0);
 	return (1);
 }

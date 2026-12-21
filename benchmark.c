@@ -6,7 +6,7 @@
 /*   By: oumouzgu <oumouzgu@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/18 10:01:42 by oumouzgu          #+#    #+#             */
-/*   Updated: 2026/12/21 09:43:05 by oumouzgu         ###   ########.fr       */
+/*   Updated: 2026/12/21 14:21:08 by oumouzgu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -33,9 +33,8 @@ void disorder_displayer(float disorder)
 		write(1,"%\n",2);
 	}
 }
-void strategy_adaptive(t_list *a ,int *mode, float disorder)
+void strategy_adaptive(int *mode, float *disorder)
 {
-	disorder = disorder_calculator(a);
 	if (*mode == 1)
 		ft_putstr_fd("[bench] strategy:  Simple / O(n2)\n",1);
 	else if (*mode == 2)
@@ -45,9 +44,9 @@ void strategy_adaptive(t_list *a ,int *mode, float disorder)
 	else if (*mode == 4)
 	{	
 		ft_putstr_fd("[bench] strategy:  Adaptive / ",1);
-		if (disorder >= 0 && disorder < 0.2)
+		if (*disorder >= 0 && *disorder < 0.2)
 			ft_putstr_fd("O(n2)\n",1);
-		else if (disorder >= 0.2 && disorder < 0.5)
+		else if (*disorder >= 0.2 && *disorder < 0.5)
 			ft_putstr_fd("O(n√n)\n",1);
 		else 
 			ft_putstr_fd("O(n log n)\n",1);
@@ -82,10 +81,10 @@ void display_ops(t_bench bench)
 	ft_putnbr_fd(bench.ops.rrr,1);
 	write(1,"\n",1);
 }
-void bench_displayer(t_list *a, t_bench bench, int *mode, float disorder)
+void bench_displayer(t_bench bench, int *mode, float disorder)
 {
 	disorder_displayer(disorder);
-	strategy_adaptive(a, mode, disorder);
+	strategy_adaptive(mode, &disorder);
 	display_ops(bench);
 }
 
@@ -108,11 +107,9 @@ int main(int ac, char **av)
 	// disorder = disorder_displayer(a);
 	// disorder_displayer(a);
 	pick_algo(&mode, &a, &b, &bench);
-	bench_displayer(a, bench, &mode, disorder);
+	//isbench
+		bench_displayer(bench, &mode, disorder);
 	
 	// printf("%.2f",disorder_calculator(a));
-
-
-
 	return (0);
 }
