@@ -6,7 +6,7 @@
 /*   By: chel-bou <chel-bou@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 10:40:04 by oumouzgu          #+#    #+#             */
-/*   Updated: 2026/12/21 15:33:35 by chel-bou         ###   ########.fr       */
+/*   Updated: 2026/12/21 15:43:28 by chel-bou         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -65,6 +65,7 @@ void				print_av(char **av);
 float				disorder_calculator(t_list *a);
 t_list				*fill_stack_a(char **av, int *mode);
 void				algo_selector(t_list **a, t_list **b, int mode);
+
 
 void				selection_sort(t_list **a, t_list **b);
 void				chunk_sort(t_list **a, t_list **b);

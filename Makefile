@@ -13,6 +13,7 @@ SRCS = av_maker.c \
 	selection_sort.c \
 	chunk_sort.c \
 	radix_sort.c \
+	algo_selector.c \
 	main.c
 
 OBJS = ${SRCS:.c=.o}
