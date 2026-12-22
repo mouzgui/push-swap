@@ -6,12 +6,11 @@
 /*   By: oumouzgu <oumouzgu@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 14:44:07 by chel-bou          #+#    #+#             */
-/*   Updated: 2026/12/20 19:06:43 by oumouzgu         ###   ########.fr       */
+/*   Updated: 2026/12/22 15:39:07 by oumouzgu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
-
 
 float	disorder_calculator(t_list *a)
 {

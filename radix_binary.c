@@ -6,11 +6,35 @@
 /*   By: oumouzgu <oumouzgu@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/17 12:14:32 by oumouzgu          #+#    #+#             */
-/*   Updated: 2026/12/20 17:32:32 by oumouzgu         ###   ########.fr       */
+/*   Updated: 2026/12/22 15:53:41 by oumouzgu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
+
+void get_rank(t_list *a)
+{
+	t_list	*i;
+	t_list	*j;
+	int		count;
+
+	i = a;
+	j = a;
+	count = 0;
+	while (i)
+	{
+		count = 0;
+		j = a;
+		while (j)
+		{
+			if (i->content > j->content)
+				count++;
+			j = j -> next;
+		}
+		i->rank = count;
+		i = i -> next;
+	}
+}
 
 void shufl_stacks(t_list **a, t_list **b, t_bench *bench)
 {
@@ -64,21 +88,3 @@ void radix_sort(t_list **a, t_list **b, t_bench *bench)
 		i++;
 	}
 }
-
-
-// int main(int ac, char **av)
-// {
-// 	(void) ac;
-// 	t_list *a;
-// 	t_list *b;
-// 	char **parsed;
-// 	parsed = array_maker(av);
-// 	b = NULL;
-// 	a = fill_stack_a(parsed);
-// 	// shufl_stacks(&a,&b);
-// 	radix_sort(&a, &b);
-// 	// print_list(a);
-// 	// get_rank(a);
-// 	// print_ranks(a);
-// 	return (0);
-// }

@@ -6,7 +6,7 @@
 /*   By: oumouzgu <oumouzgu@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/18 10:01:42 by oumouzgu          #+#    #+#             */
-/*   Updated: 2026/12/21 16:41:46 by oumouzgu         ###   ########.fr       */
+/*   Updated: 2026/12/22 16:55:07 by oumouzgu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -89,27 +89,26 @@ void bench_displayer(t_bench bench, int *mode, float disorder)
 	display_ops(bench);
 }
 
-// int main(int ac, char **av)
-// {
-// 	(void )ac;
-// 	int mode;
-// 	float disorder;
-// 	char **arr;
-// 	t_bench bench = {0};
-// 	t_list *a;
-// 	t_list *b;
+int validate_bench(char **av)
+{
+	int i;
+	int flag;
+	int bench_count;
 
-// 	b = NULL;
-// 	mode = 0;
-// 	disorder = 0;
-// 	arr = array_maker(av);
-// 	a = fill_stack_a(arr, &mode);
-// 	disorder = disorder_calculator(a);
-// 	// disorder = disorder_displayer(a);
-// 	// disorder_displayer(a);
-// 	pick_algo(&mode, &a, &b, &bench);
-// 	//isbench
-// 	bench_displayer(bench, &mode, disorder);
-// 	// printf("%.2f",disorder_calculator(a));
-// 	return (0);
-// }
+	i = 0;
+	bench_count = 0;
+	while (av[i])
+	{
+		flag = is_flag(av[i]);
+		if (flag == -2)
+		{
+			bench_count++;
+			if (bench_count > 1)
+				return (-1);
+		}
+		i++;
+	}
+	if (bench_count == 1)
+		return (1);
+	return (0);
+}

@@ -6,7 +6,7 @@
 /*   By: oumouzgu <oumouzgu@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/19 12:06:20 by oumouzgu          #+#    #+#             */
-/*   Updated: 2026/12/21 16:43:38 by oumouzgu         ###   ########.fr       */
+/*   Updated: 2026/12/22 15:40:56 by oumouzgu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -52,6 +52,7 @@ void	ft_putnbr_fd(int n, int fd)
 		write(fd, &res[i], 1);
 	}
 }
+
 void	ft_putstr_fd(char *s, int fd)
 {
 	unsigned int	i;

@@ -6,7 +6,7 @@
 /*   By: oumouzgu <oumouzgu@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 12:00:10 by oumouzgu          #+#    #+#             */
-/*   Updated: 2026/12/21 17:54:53 by oumouzgu         ###   ########.fr       */
+/*   Updated: 2026/12/22 15:53:19 by oumouzgu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,9 +25,11 @@ void	swap_stack(t_list *stack)
 {
 	t_list	*curr;
 	t_list	*next_node;
+	int		size;
 
-	if (!stack || !ft_lst_size(stack))
-		return ;
+	size = ft_lst_size(stack);
+	if (size < 2 || !stack)
+		return;
 	curr = stack;
 	next_node = stack->next;
 	swap(&(curr->content), &(next_node->content));

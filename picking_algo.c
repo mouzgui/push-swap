@@ -6,7 +6,7 @@
 /*   By: oumouzgu <oumouzgu@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/17 18:41:25 by oumouzgu          #+#    #+#             */
-/*   Updated: 2026/12/21 16:56:30 by oumouzgu         ###   ########.fr       */
+/*   Updated: 2026/12/22 16:38:42 by oumouzgu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -33,22 +33,3 @@ void pick_algo(int *mode, t_list **a, t_list **b, t_bench *bench)
 			radix_sort(a, b, bench);
 	}
 }
-
-// int main(int ac, char **av)
-// {
-// 	(void )ac;
-// 	int mode;
-// 	char **arr;
-// 	t_list *a;
-// 	t_list *b;
-// 	b = NULL;
-// 	arr = array_maker(av);
-// 	mode = 0;
-// 	a = fill_stack_a(arr, &mode);
-// 	printf("%.2f\n",disorder_calculator(a));
-// 	pick_algo(&mode, &a, &b);
-// 	return (0);
-// }
-// int tmp;
-
-

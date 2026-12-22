@@ -6,13 +6,13 @@
 /*   By: oumouzgu <oumouzgu@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/10 11:52:19 by oumouzgu          #+#    #+#             */
-/*   Updated: 2026/12/21 17:33:28 by oumouzgu         ###   ########.fr       */
+/*   Updated: 2026/12/22 15:34:06 by oumouzgu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-int array_size(char **av)
+static int array_size(char **av)
 {
 	int	i;
 	int	count;
@@ -29,17 +29,6 @@ int array_size(char **av)
 	return (count);
 }
 
-void print_av(char **av)
-{
-	int	i;
-
-	i = 0;
-	while (av[i])
-	{
-		printf("%s\n",av[i]);
-		i++;
-	}
-}
 void split_cleaner(char **av)
 {
 	int	i;
@@ -68,7 +57,7 @@ char	**array_maker(char **av)
 	while (av[i])
 	{
 		j = 0;
-		if (av[i][0] == '\0')
+		if (av[i][0] == '\0' || !is_space(av[i]))
 			return (NULL);
 		tmp = ft_split(av[i], ' ');
 		if (!tmp)

@@ -6,7 +6,7 @@
 /*   By: oumouzgu <oumouzgu@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 10:40:04 by oumouzgu          #+#    #+#             */
-/*   Updated: 2026/12/21 17:49:41 by oumouzgu         ###   ########.fr       */
+/*   Updated: 2026/12/22 16:27:39 by oumouzgu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -117,7 +117,6 @@ void				rrr(t_list **a, t_list **b, t_bench *bench);
 //stack utils
 t_list *fill_stack_a(char **av, int *mode);
 void 				get_rank(t_list *a);
-
 
 // selection sort funs
 void 				selection_sort(t_list **a, t_list **, t_bench *bench);
