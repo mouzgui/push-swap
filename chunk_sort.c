@@ -6,7 +6,7 @@
 /*   By: oumouzgu <oumouzgu@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/20 17:31:18 by oumouzgu          #+#    #+#             */
-/*   Updated: 2026/12/22 16:10:04 by oumouzgu         ###   ########.fr       */
+/*   Updated: 2026/12/23 18:09:25 by oumouzgu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -44,10 +44,9 @@ static int get_max_index(t_list *b)
 	return (index);
 }
 
-static void push_chunk(t_list **a, t_list **b,t_chunk c,int *tmp)
+static void push_chunk(t_list **a, t_list **b,t_chunk c,int *tmp, t_bench bench)
 {
 	int	i;
-	t_bench bench;
 
 	i = 0;
 	while (i < c.size)
@@ -83,7 +82,7 @@ static void fromB_toA(t_list **a, t_list **b, t_bench *bench)
 	pa(a, b, bench);
 }
 
-void chunk_sort(t_list **a, t_list **b, t_bench *bench)
+void chunk_sort(t_list **a, t_list **b, t_bench bench)
 {
 	int chunks;
 	int chunk_size;
@@ -102,7 +101,7 @@ void chunk_sort(t_list **a, t_list **b, t_bench *bench)
 		c.min = chunk_count * chunk_size;
 		c.max = c.min + chunk_size - 1;
 		c.size = tmp;
-		push_chunk(a, b, c, &tmp);
+		push_chunk(a, b, c, &tmp, bench);
 		chunk_count++;
 	}
 	while (*b)

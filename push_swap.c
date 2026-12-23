@@ -6,7 +6,7 @@
 /*   By: oumouzgu <oumouzgu@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/21 14:23:27 by oumouzgu          #+#    #+#             */
-/*   Updated: 2026/12/23 14:26:48 by oumouzgu         ###   ########.fr       */
+/*   Updated: 2026/12/23 17:59:20 by oumouzgu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,19 +19,6 @@ void print_stack(t_list *lst)
 		printf("%d\n",lst -> content);
 		lst = lst -> next;
 	}
-}
-
-int is_sorted(t_list *a, t_list *b)
-{
-	while (a && a -> next)
-	{
-		if (a->content > a->next->content)
-			return (0);
-		a = a -> next;
-	}
-	if (b)
-		return (0);
-	return (1);
 }
 
 int main(int ac, char **av)
@@ -48,15 +35,18 @@ int main(int ac, char **av)
 	b = NULL;
 	args = array_maker(av);
 	a = fill_stack_a(args,&mode);
-	pick_algo(&mode, &a, &b,&bench);
+	if (!a)
+		return (0);
 	disorder = disorder_calculator(a);
-	printf("disorder: %.2f\n",disorder);
-	if (is_sorted(a,b))
+	
+	if (is_sorted(a) && !(b))
 	{
 		bench_displayer(bench, &mode, disorder);
 		return (0);
 	}
-	// pick_algo(&mode, &a, &b,&bench);
+
+	pick_algo(&mode, &a, &b,&bench);
+	
 	if (validate_bench(args) == 1)
 		bench_displayer(bench, &mode, disorder);
 

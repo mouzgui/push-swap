@@ -6,7 +6,7 @@
 /*   By: oumouzgu <oumouzgu@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 10:40:04 by oumouzgu          #+#    #+#             */
-/*   Updated: 2026/12/23 14:03:34 by oumouzgu         ###   ########.fr       */
+/*   Updated: 2026/12/23 17:01:15 by oumouzgu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -85,6 +85,7 @@ size_t				ft_mylen(const char *s);
 char				**ft_split(char const *s, char c);
 int					get_tokens(const char *s, char c);
 int					ft_isdigit(int c);
+int 				is_int(char *s);
 
 //validation utils
 char				**array_maker(char **av);
@@ -131,5 +132,6 @@ int 				validate_bench(char **av);
 void 				bench_displayer(t_bench bench, int *mode, float disorder);
 
 void pick_algo(int *mode, t_list **a, t_list **b, t_bench *bench);
+int is_sorted(t_list *a);
 
 #endif
