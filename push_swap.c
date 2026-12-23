@@ -6,7 +6,7 @@
 /*   By: oumouzgu <oumouzgu@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/21 14:23:27 by oumouzgu          #+#    #+#             */
-/*   Updated: 2026/12/22 17:39:41 by oumouzgu         ###   ########.fr       */
+/*   Updated: 2026/12/23 14:26:48 by oumouzgu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -47,13 +47,16 @@ int main(int ac, char **av)
 	mode = 0;
 	b = NULL;
 	args = array_maker(av);
-	//parse_argument
 	a = fill_stack_a(args,&mode);
-	if (is_sorted(a,b))
-		return (0);
-	disorder = disorder_calculator(a);
-	//call algo needed based on input
 	pick_algo(&mode, &a, &b,&bench);
+	disorder = disorder_calculator(a);
+	printf("disorder: %.2f\n",disorder);
+	if (is_sorted(a,b))
+	{
+		bench_displayer(bench, &mode, disorder);
+		return (0);
+	}
+	// pick_algo(&mode, &a, &b,&bench);
 	if (validate_bench(args) == 1)
 		bench_displayer(bench, &mode, disorder);
 

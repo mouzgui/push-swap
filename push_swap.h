@@ -6,7 +6,7 @@
 /*   By: oumouzgu <oumouzgu@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 10:40:04 by oumouzgu          #+#    #+#             */
-/*   Updated: 2026/12/22 16:27:39 by oumouzgu         ###   ########.fr       */
+/*   Updated: 2026/12/23 14:03:34 by oumouzgu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -81,10 +81,9 @@ t_list				*ft_lst_last(t_list *lst);
 // libft utils
 int					ft_atoi(char *s);
 int 				ft_strstr(char *buffer, char *to_find);
-size_t				ft_strlen(const char *s);
+size_t				ft_mylen(const char *s);
 char				**ft_split(char const *s, char c);
 int					get_tokens(const char *s, char c);
-char				*ft_strdup(const char *s);
 int					ft_isdigit(int c);
 
 //validation utils
@@ -115,7 +114,7 @@ void				rrb(t_list **b, t_bench *bench);
 void				rrr(t_list **a, t_list **b, t_bench *bench);
 
 //stack utils
-t_list *fill_stack_a(char **av, int *mode);
+t_list 				*fill_stack_a(char **av, int *mode);
 void 				get_rank(t_list *a);
 
 // selection sort funs

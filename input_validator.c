@@ -6,7 +6,7 @@
 /*   By: oumouzgu <oumouzgu@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/05 11:19:46 by oumouzgu          #+#    #+#             */
-/*   Updated: 2026/12/22 16:54:46 by oumouzgu         ###   ########.fr       */
+/*   Updated: 2026/12/23 14:02:28 by oumouzgu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,15 +16,15 @@ int is_flag(char *av)
 {
 	if (av[0] == '-' && av[1] == '-')
 	{
-		if (ft_strstr(av, "--simple") && ft_strlen(av) == 8)
+		if (ft_strstr(av, "--simple") && ft_mylen(av) == 8)
 			return (1);
-		else if (ft_strstr(av, "--medium") && ft_strlen(av) == 8)
+		else if (ft_strstr(av, "--medium") && ft_mylen(av) == 8)
 			return (2);
-		else if (ft_strstr(av, "--complex") && ft_strlen(av) == 9)
+		else if (ft_strstr(av, "--complex") && ft_mylen(av) == 9)
 			return (3);
-		else if (ft_strstr(av, "--adaptive") && ft_strlen(av) == 10)
+		else if (ft_strstr(av, "--adaptive") && ft_mylen(av) == 10)
 			return (4);
-		else if (ft_strstr(av, "--bench") && ft_strlen(av) == 7)
+		else if (ft_strstr(av, "--bench") && ft_mylen(av) == 7)
 			return (-2);
 		else 
 			return (-1);

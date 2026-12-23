@@ -6,7 +6,7 @@
 /*   By: oumouzgu <oumouzgu@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 11:27:44 by oumouzgu          #+#    #+#             */
-/*   Updated: 2026/12/22 15:40:39 by oumouzgu         ###   ########.fr       */
+/*   Updated: 2026/12/23 14:02:34 by oumouzgu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -57,7 +57,7 @@ int ft_strstr(char *buffer, char *to_find)
 	return (0);
 }
 
-size_t	ft_strlen(const char *s)
+size_t	ft_mylen(const char *s)
 {
 	size_t	i;
 
