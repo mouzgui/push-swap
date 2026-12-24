@@ -6,15 +6,15 @@
 /*   By: oumouzgu <oumouzgu@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/17 18:41:25 by oumouzgu          #+#    #+#             */
-/*   Updated: 2026/12/22 16:38:42 by oumouzgu         ###   ########.fr       */
+/*   Updated: 2026/12/24 12:45:24 by oumouzgu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-void pick_algo(int *mode, t_list **a, t_list **b, t_bench *bench)
+void	pick_algo(int *mode, t_list **a, t_list **b, t_bench *bench)
 {
-	float 	disorder;
+	float	disorder;
 
 	disorder = disorder_calculator(*a);
 	if (*mode == 1)
@@ -29,7 +29,7 @@ void pick_algo(int *mode, t_list **a, t_list **b, t_bench *bench)
 			selection_sort(a, b, bench);
 		else if (disorder >= 0.2 && disorder < 0.5)
 			chunk_sort(a, b, bench);
-		else 
+		else
 			radix_sort(a, b, bench);
 	}
 }

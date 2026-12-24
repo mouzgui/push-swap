@@ -6,13 +6,13 @@
 /*   By: oumouzgu <oumouzgu@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/21 17:44:33 by oumouzgu          #+#    #+#             */
-/*   Updated: 2026/12/22 15:39:58 by oumouzgu         ###   ########.fr       */
+/*   Updated: 2026/12/24 12:45:37 by oumouzgu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-int is_duplicate(char **av)
+int	is_duplicate(char **av)
 {
 	int	i;
 	int	j;
@@ -35,7 +35,7 @@ int is_duplicate(char **av)
 	return (0);
 }
 
-int is_space(char *av)
+int	is_space(char *av)
 {
 	int	i;
 
@@ -43,6 +43,6 @@ int is_space(char *av)
 	while (av[i] && av[i] == ' ')
 		i++;
 	if (av[i] == '\0')
-		return (0);
-	return (1);
+		return (1);
+	return (0);
 }

@@ -6,7 +6,7 @@
 /*   By: oumouzgu <oumouzgu@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/23 17:23:54 by oumouzgu          #+#    #+#             */
-/*   Updated: 2026/12/23 17:25:03 by oumouzgu         ###   ########.fr       */
+/*   Updated: 2026/12/24 12:47:25 by oumouzgu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,23 +14,24 @@
 
 void	push_stack(t_list **to_push, t_list **receiver)
 {
-	t_list *tmp;
-	t_list *next_node;
+	t_list	*tmp;
+	t_list	*next_node;
 
 	if (!to_push || !*to_push)
 		return ;
 	tmp = *to_push;
-	if ((*to_push) -> next)
+	if ((*to_push)->next)
 	{
-		next_node = tmp -> next;
+		next_node = tmp->next;
 		(*to_push) = next_node;
-		(*to_push) -> prev = NULL;
+		(*to_push)->prev = NULL;
 		ft_lstadd_front(receiver, tmp);
 		return ;
 	}
 	ft_lstadd_front(receiver, tmp);
 	*to_push = NULL;
 }
+
 void	pa(t_list **a, t_list **b, t_bench *bench)
 {
 	push_stack(b, a);
@@ -41,6 +42,7 @@ void	pa(t_list **a, t_list **b, t_bench *bench)
 		bench->ops.pa++;
 	}
 }
+
 void	pb(t_list **a, t_list **b, t_bench *bench)
 {
 	push_stack(a, b);

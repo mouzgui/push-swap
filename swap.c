@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   operations.c                                       :+:      :+:    :+:   */
+/*   swap.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: oumouzgu <oumouzgu@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 12:00:10 by oumouzgu          #+#    #+#             */
-/*   Updated: 2026/12/23 17:27:16 by oumouzgu         ###   ########.fr       */
+/*   Updated: 2026/12/24 12:45:03 by oumouzgu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -29,7 +29,7 @@ void	swap_stack(t_list *stack)
 
 	size = ft_lst_size(stack);
 	if (size < 2 || !stack)
-		return;
+		return ;
 	curr = stack;
 	next_node = stack->next;
 	swap(&(curr->content), &(next_node->content));
@@ -62,7 +62,7 @@ void	ss(t_list *a, t_list *b, t_bench *bench)
 	swap_stack(a);
 	swap_stack(b);
 	write(1, "ss\n", 3);
-	if(bench)
+	if (bench)
 	{
 		bench->total++;
 		bench->ops.sa++;

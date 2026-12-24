@@ -6,13 +6,13 @@
 /*   By: oumouzgu <oumouzgu@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/19 12:06:20 by oumouzgu          #+#    #+#             */
-/*   Updated: 2026/12/22 15:40:56 by oumouzgu         ###   ########.fr       */
+/*   Updated: 2026/12/24 12:45:32 by oumouzgu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-static void	zero_negative(int *n,	int fd)
+static void	zero_negative(int *n, int fd)
 {
 	if (*n == 0)
 	{

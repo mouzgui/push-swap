@@ -6,7 +6,7 @@
 /*   By: oumouzgu <oumouzgu@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/22 18:49:44 by oumouzgu          #+#    #+#             */
-/*   Updated: 2026/12/23 17:30:16 by oumouzgu         ###   ########.fr       */
+/*   Updated: 2026/12/24 12:47:46 by oumouzgu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -56,11 +56,11 @@ static char	*ft_join(char *holder, char *buf)
 	return (res);
 }
 
-static char	*read_line(int fd, char	*holder)
+static char	*read_line(int fd, char *holder)
 {
-	ssize_t		to_read;
-	char		*buf;
-	char		*tmp;
+	ssize_t	to_read;
+	char	*buf;
+	char	*tmp;
 
 	to_read = 1;
 	buf = malloc((size_t)BUFFER_SIZE + 1);
@@ -83,7 +83,7 @@ static char	*read_line(int fd, char	*holder)
 	return (holder);
 }
 
-char	*get_next_line(int	fd)
+char	*get_next_line(int fd)
 {
 	static char	*holder;
 	char		*line;

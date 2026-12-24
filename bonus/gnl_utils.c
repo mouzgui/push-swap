@@ -6,7 +6,7 @@
 /*   By: oumouzgu <oumouzgu@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/22 18:50:16 by oumouzgu          #+#    #+#             */
-/*   Updated: 2026/12/23 17:30:26 by oumouzgu         ###   ########.fr       */
+/*   Updated: 2026/12/24 12:47:47 by oumouzgu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -44,7 +44,7 @@ char	*ft_strdup(char *s)
 	return (res);
 }
 
-char	*get_line(char	*holder)
+char	*get_line(char *holder)
 {
 	int		i;
 	int		j;

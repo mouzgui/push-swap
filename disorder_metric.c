@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   discorder_metric.c                                 :+:      :+:    :+:   */
+/*   disorder_metric.c                                  :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: oumouzgu <oumouzgu@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 14:44:07 by chel-bou          #+#    #+#             */
-/*   Updated: 2026/12/23 14:39:59 by oumouzgu         ###   ########.fr       */
+/*   Updated: 2026/12/24 12:45:42 by oumouzgu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,7 +16,7 @@ float	disorder_calculator(t_list *a)
 {
 	t_list	*i;
 	t_list	*j;
-	int	mistakes;
+	int		mistakes;
 	size_t	total_pairs;
 
 	i = a;
@@ -24,15 +24,15 @@ float	disorder_calculator(t_list *a)
 	total_pairs = 0;
 	while (i)
 	{
-		j = i -> next;
+		j = i->next;
 		while (j)
 		{
 			total_pairs++;
-			if (i -> content > j -> content)
-                mistakes++;
-            j = j -> next;
+			if (i->content > j->content)
+				mistakes++;
+			j = j->next;
 		}
-        i = i -> next;
+		i = i->next;
 	}
-    return ((float)mistakes / (float)total_pairs);
+	return ((float)mistakes / (float)total_pairs);
 }

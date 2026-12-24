@@ -6,7 +6,7 @@
 /*   By: oumouzgu <oumouzgu@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/07 19:30:31 by oumouzgu          #+#    #+#             */
-/*   Updated: 2026/12/22 15:39:19 by oumouzgu         ###   ########.fr       */
+/*   Updated: 2026/12/24 12:45:40 by oumouzgu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -63,10 +63,10 @@ static char	*fill_buffer(int start, int end, const char *s)
 
 static char	**fill_arr(const char *s, char c, char **arr)
 {
-	int		start;
-	int		end;
-	int		j;
-	int		i;
+	int	start;
+	int	end;
+	int	j;
+	int	i;
 
 	j = 0;
 	i = 0;

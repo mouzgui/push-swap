@@ -6,49 +6,55 @@
 /*   By: oumouzgu <oumouzgu@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/21 14:23:27 by oumouzgu          #+#    #+#             */
-/*   Updated: 2026/12/23 17:59:20 by oumouzgu         ###   ########.fr       */
+/*   Updated: 2026/12/24 14:28:19 by oumouzgu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-void print_stack(t_list *lst)
+char	**array_helper(char **av)
 {
-	while(lst)
+	char	**argv;
+
+	argv = array_maker(av);
+	if (!argv)
 	{
-		printf("%d\n",lst -> content);
-		lst = lst -> next;
+		ft_putstr_fd("Error\n", 2);
+		return (NULL);
 	}
+	return (argv);
 }
 
-int main(int ac, char **av)
+int	main(int ac, char **av)
 {
-	(void)ac;
 	t_list	*a;
 	t_list	*b;
-	t_bench bench = {0};
-	char **args;
+	t_bench	bench;
+	char	**args;
 	int		mode;
-	float disorder;
+	float	disorder;
 
+	(void)ac;
+	bzero(&bench, sizeof(t_bench));
 	mode = 0;
 	b = NULL;
 	args = array_maker(av);
-	a = fill_stack_a(args,&mode);
+	if (!args)
+	{
+		ft_putstr_fd("Error\n", 2);
+		return (0);
+	}
+	a = fill_stack_a(args, &mode);
 	if (!a)
 		return (0);
 	disorder = disorder_calculator(a);
-	
-	if (is_sorted(a) && !(b))
+	if (is_sorted(a, b) && validate_bench(args))
 	{
 		bench_displayer(bench, &mode, disorder);
 		return (0);
 	}
-
-	pick_algo(&mode, &a, &b,&bench);
-	
+	pick_algo(&mode, &a, &b, &bench);
 	if (validate_bench(args) == 1)
 		bench_displayer(bench, &mode, disorder);
-
 	return (0);
 }

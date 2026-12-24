@@ -6,13 +6,13 @@
 /*   By: oumouzgu <oumouzgu@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/17 12:14:32 by oumouzgu          #+#    #+#             */
-/*   Updated: 2026/12/22 15:53:41 by oumouzgu         ###   ########.fr       */
+/*   Updated: 2026/12/24 12:45:14 by oumouzgu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-void get_rank(t_list *a)
+void	get_rank(t_list *a)
 {
 	t_list	*i;
 	t_list	*j;
@@ -29,19 +29,19 @@ void get_rank(t_list *a)
 		{
 			if (i->content > j->content)
 				count++;
-			j = j -> next;
+			j = j->next;
 		}
 		i->rank = count;
-		i = i -> next;
+		i = i->next;
 	}
 }
 
-void shufl_stacks(t_list **a, t_list **b, t_bench *bench)
+void	shufl_stacks(t_list **a, t_list **b, t_bench *bench)
 {
-	int 	i;
-	int 	bit;
-	int 	size;
-	static int count;
+	int			i;
+	int			bit;
+	int			size;
+	static int	count;
 
 	get_rank(*a);
 	size = ft_lst_size(*a);
@@ -60,7 +60,7 @@ void shufl_stacks(t_list **a, t_list **b, t_bench *bench)
 		pa(a, b, bench);
 }
 
-int count_digit(int size)
+int	count_digit(int size)
 {
 	int	res;
 
@@ -73,16 +73,16 @@ int count_digit(int size)
 	return (res);
 }
 
-void radix_sort(t_list **a, t_list **b, t_bench *bench)
+void	radix_sort(t_list **a, t_list **b, t_bench *bench)
 {
 	int	i;
-	int bits;
-	int size;
+	int	bits;
+	int	size;
 
 	i = 0;
 	size = ft_lst_size(*a);
 	bits = count_digit(size);
-	while(i < bits)
+	while (i < bits)
 	{
 		shufl_stacks(a, b, bench);
 		i++;

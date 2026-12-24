@@ -6,26 +6,26 @@
 /*   By: oumouzgu <oumouzgu@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 10:40:04 by oumouzgu          #+#    #+#             */
-/*   Updated: 2026/12/23 17:01:15 by oumouzgu         ###   ########.fr       */
+/*   Updated: 2026/12/24 12:46:26 by oumouzgu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #ifndef PUSH_SWAP_H
 # define PUSH_SWAP_H
 
+# include <stddef.h>
 # include <stdio.h>
-# include <string.h>
 # include <stdlib.h>
+# include <string.h>
 # include <unistd.h>
-#include <stddef.h>
 
-#ifndef INT_MAX
-#define INT_MAX 2147483647
-#endif
+# ifndef INT_MAX
+#  define INT_MAX 2147483647
+# endif
 
-#ifndef INT_MIN
-#define INT_MIN -2147483648
-#endif
+# ifndef INT_MIN
+#  define INT_MIN -2147483648
+# endif
 
 typedef struct s_list
 {
@@ -37,31 +37,31 @@ typedef struct s_list
 
 typedef struct s_ops
 {
-	int	sa;
-	int	sb;
-	int ss;
-	int	pa;
-	int	pb;
-	int	ra;
-	int	rb;
-	int	rr;
-	int	rra;
-	int	rrb;
-	int	rrr;
-}			t_ops;
+	int				sa;
+	int				sb;
+	int				ss;
+	int				pa;
+	int				pb;
+	int				ra;
+	int				rb;
+	int				rr;
+	int				rra;
+	int				rrb;
+	int				rrr;
+}					t_ops;
 
 typedef struct s_bench
 {
-	int	total;
-	t_ops	ops;
-}				t_bench;
+	int				total;
+	t_ops			ops;
+}					t_bench;
 
 typedef struct s_chunk
 {
-	int min;
-	int max;
-	int size;
-}	t_chunk;
+	int				min;
+	int				max;
+	int				size;
+}					t_chunk;
 
 // operations utils
 void				swap_stack(t_list *stack);
@@ -80,25 +80,25 @@ int					ft_lst_size(t_list *lst);
 t_list				*ft_lst_last(t_list *lst);
 // libft utils
 int					ft_atoi(char *s);
-int 				ft_strstr(char *buffer, char *to_find);
+int					ft_strstr(char *buffer, char *to_find);
 size_t				ft_mylen(const char *s);
 char				**ft_split(char const *s, char c);
 int					get_tokens(const char *s, char c);
 int					ft_isdigit(int c);
-int 				is_int(char *s);
+int					is_int(char *s);
 
-//validation utils
+// validation utils
 char				**array_maker(char **av);
-void 				split_cleaner(char **av);
-void 				print_av(char **av);
-int 				is_number(char *av);
-int 				is_duplicate(char **av);
-int 				parse_argument(char **av, int *mode);
-int 				is_space(char *av);
-//discorder fun
+void				split_cleaner(char **av);
+void				print_av(char **av);
+int					is_number(char *av);
+int					is_duplicate(char **av);
+int					parse_argument(char **av, int *mode);
+int					is_space(char *av);
+// discorder fun
 float				disorder_calculator(t_list *a);
 
-//libft_utils
+// libft_utils
 void				ft_putnbr_fd(int n, int fd);
 void				ft_putstr_fd(char *s, int fd);
 
@@ -114,24 +114,25 @@ void				rra(t_list **a, t_bench *bench);
 void				rrb(t_list **b, t_bench *bench);
 void				rrr(t_list **a, t_list **b, t_bench *bench);
 
-//stack utils
-t_list 				*fill_stack_a(char **av, int *mode);
-void 				get_rank(t_list *a);
+// stack utils
+t_list				*fill_stack_a(char **av, int *mode);
+void				get_rank(t_list *a);
 
 // selection sort funs
-void 				selection_sort(t_list **a, t_list **, t_bench *bench);
+void				selection_sort(t_list **a, t_list **b, t_bench *bench);
 // chunk_sort funs
-void 				chunk_sort(t_list **a, t_list **b, t_bench *bench);
+void				chunk_sort(t_list **a, t_list **b, t_bench *bench);
 // radix_sort funs
-void 				radix_sort(t_list **a, t_list **b, t_bench *bench);
+void				radix_sort(t_list **a, t_list **b, t_bench *bench);
 
 void				print_ranks(t_list *lst);
 int					is_flag(char *av);
-//bench validating
-int 				validate_bench(char **av);
-void 				bench_displayer(t_bench bench, int *mode, float disorder);
+// bench validating
+int					validate_bench(char **av);
+void				bench_displayer(t_bench bench, int *mode, float disorder);
 
-void pick_algo(int *mode, t_list **a, t_list **b, t_bench *bench);
-int is_sorted(t_list *a);
+void				pick_algo(int *mode, t_list **a, t_list **b,
+						t_bench *bench);
+int					is_sorted(t_list *a, t_list *b);
 
 #endif

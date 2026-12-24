@@ -6,32 +6,33 @@
 /*   By: oumouzgu <oumouzgu@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/19 17:35:34 by oumouzgu          #+#    #+#             */
-/*   Updated: 2026/12/21 16:56:26 by oumouzgu         ###   ########.fr       */
+/*   Updated: 2026/12/24 12:46:52 by oumouzgu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-int get_min_index(t_list *a)
+int	get_min_index(t_list *a)
 {
 	int	i;
-	int min;
-	int index;
+	int	min;
+	int	index;
 
 	i = 0;
-	min = a -> content;
+	min = a->content;
 	while (a)
 	{
-		if (min > a -> content)
+		if (min > a->content)
 		{
-			min = a -> content;
-			index = i;	
+			min = a->content;
+			index = i;
 		}
-		a = a -> next;
+		a = a->next;
 		i++;
 	}
 	return (index);
 }
+
 void	selection_sort(t_list **a, t_list **b, t_bench *bench)
 {
 	int	size;
@@ -57,26 +58,3 @@ void	selection_sort(t_list **a, t_list **b, t_bench *bench)
 	while (*b)
 		pa(a, b, bench);
 }
-
-// int main(int ac, char **av)
-// {
-// 	(void)ac;
-// 	t_list *a;
-// 	t_list *b;
-// 	char **tmp;
-
-// 	tmp = array_maker(av);
-// 	b = NULL;
-// 	a = fill_stack_a(tmp);
-// 	if (!a)
-// 		return (0);
-// 	// printf("Disorder: %.2f\n", disorder_calculator(a));
-// 	selection_sort(&a,&b);
-// 	// printf("%d", )
-// 	// print_list(a);
-// 	// print_list(b);
-
-// 	split_cleaner(tmp);
-// 	return (0);
-// }
-

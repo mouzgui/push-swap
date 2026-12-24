@@ -6,13 +6,13 @@
 /*   By: oumouzgu <oumouzgu@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/05 11:19:46 by oumouzgu          #+#    #+#             */
-/*   Updated: 2026/12/23 14:02:28 by oumouzgu         ###   ########.fr       */
+/*   Updated: 2026/12/24 12:45:39 by oumouzgu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-int is_flag(char *av)
+int	is_flag(char *av)
 {
 	if (av[0] == '-' && av[1] == '-')
 	{
@@ -26,13 +26,13 @@ int is_flag(char *av)
 			return (4);
 		else if (ft_strstr(av, "--bench") && ft_mylen(av) == 7)
 			return (-2);
-		else 
+		else
 			return (-1);
 	}
 	return (0);
 }
 
-int is_int(char *s)
+int	is_int(char *s)
 {
 	int		i;
 	int		sign;
@@ -59,9 +59,9 @@ int is_int(char *s)
 	return (1);
 }
 
-int is_number(char *av)
+int	is_number(char *av)
 {
-	int i;
+	int	i;
 
 	i = 0;
 	if (av[i] == '-' || av[i] == '+')
@@ -75,6 +75,6 @@ int is_number(char *av)
 		i++;
 	}
 	if (!is_int(av))
-		return 0;
+		return (0);
 	return (1);
 }

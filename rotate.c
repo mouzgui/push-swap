@@ -6,7 +6,7 @@
 /*   By: oumouzgu <oumouzgu@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/23 17:25:33 by oumouzgu          #+#    #+#             */
-/*   Updated: 2026/12/23 17:26:12 by oumouzgu         ###   ########.fr       */
+/*   Updated: 2026/12/24 12:45:06 by oumouzgu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,7 +17,7 @@ void	rotate(t_list **lst)
 	t_list	*tmp;
 	t_list	*second;
 
-	if (!lst || !*lst || !((*lst) -> next))
+	if (!lst || !*lst || !((*lst)->next))
 		return ;
 	tmp = *lst;
 	second = (*lst)->next;
