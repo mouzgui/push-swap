@@ -6,7 +6,7 @@
 /*   By: oumouzgu <oumouzgu@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/20 17:31:18 by oumouzgu          #+#    #+#             */
-/*   Updated: 2026/12/24 12:44:30 by oumouzgu         ###   ########.fr       */
+/*   Updated: 2026/12/24 16:20:04 by oumouzgu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,7 +22,7 @@ static int	square(int size)
 	return (i);
 }
 
-static int	get_max_index(t_list *b)
+int	get_max_index(t_list *b)
 {
 	int	i;
 	int	index;
@@ -108,5 +108,5 @@ void	chunk_sort(t_list **a, t_list **b, t_bench *bench)
 		chunk_count++;
 	}
 	while (*b)
-		fromB_toA(a, b, bench);
+		from_b_to_a(a, b, bench);
 }

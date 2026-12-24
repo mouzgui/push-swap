@@ -6,7 +6,7 @@
 /*   By: oumouzgu <oumouzgu@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/23 14:40:21 by oumouzgu          #+#    #+#             */
-/*   Updated: 2026/12/24 12:47:48 by oumouzgu         ###   ########.fr       */
+/*   Updated: 2026/12/24 15:01:40 by oumouzgu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,15 +15,15 @@
 
 int	is_op(char *line, t_list **a, t_list **b)
 {
-	if (!strcmp(line, "pa\n"))
+	if (!ft_strcmp(line, "pa\n"))
 		push_stack(b, a);
-	else if (!strcmp(line, "pb\n"))
+	else if (!ft_strcmp(line, "pb\n"))
 		push_stack(a, b);
-	else if (!strcmp(line, "sa\n"))
+	else if (!ft_strcmp(line, "sa\n"))
 		swap_stack(*a);
-	else if (!strcmp(line, "sb\n"))
+	else if (!ft_strcmp(line, "sb\n"))
 		swap_stack(*b);
-	else if (!strcmp(line, "ss\n"))
+	else if (!ft_strcmp(line, "ss\n"))
 	{
 		swap_stack(*a);
 		swap_stack(*b);
@@ -35,20 +35,20 @@ int	is_op(char *line, t_list **a, t_list **b)
 
 int	is_op_2(char *line, t_list **a, t_list **b)
 {
-	if (!strcmp(line, "ra\n"))
+	if (!ft_strcmp(line, "ra\n"))
 		rotate(a);
-	else if (!strcmp(line, "rb\n"))
+	else if (!ft_strcmp(line, "rb\n"))
 		rotate(b);
-	else if (!strcmp(line, "rr\n"))
+	else if (!ft_strcmp(line, "rr\n"))
 	{
 		rotate(a);
 		rotate(b);
 	}
-	else if (!strcmp(line, "rra\n"))
+	else if (!ft_strcmp(line, "rra\n"))
 		reverse_rotate(a);
-	else if (!strcmp(line, "rrb\n"))
+	else if (!ft_strcmp(line, "rrb\n"))
 		reverse_rotate(b);
-	else if (!strcmp(line, "rrr\n"))
+	else if (!ft_strcmp(line, "rrr\n"))
 	{
 		reverse_rotate(a);
 		reverse_rotate(b);

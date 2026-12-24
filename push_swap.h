@@ -6,7 +6,7 @@
 /*   By: oumouzgu <oumouzgu@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 10:40:04 by oumouzgu          #+#    #+#             */
-/*   Updated: 2026/12/24 12:46:26 by oumouzgu         ###   ########.fr       */
+/*   Updated: 2026/12/24 19:10:32 by oumouzgu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -101,6 +101,8 @@ float				disorder_calculator(t_list *a);
 // libft_utils
 void				ft_putnbr_fd(int n, int fd);
 void				ft_putstr_fd(char *s, int fd);
+void				ft_bzero(void *s, size_t n);
+int					ft_strcmp(const char *s1, const char *s2);
 
 void				sa(t_list *a, t_bench *bench);
 void				sb(t_list *b, t_bench *bench);
@@ -120,8 +122,10 @@ void				get_rank(t_list *a);
 
 // selection sort funs
 void				selection_sort(t_list **a, t_list **b, t_bench *bench);
+int					get_min_index(t_list *a);
 // chunk_sort funs
 void				chunk_sort(t_list **a, t_list **b, t_bench *bench);
+int					get_max_index(t_list *b);
 // radix_sort funs
 void				radix_sort(t_list **a, t_list **b, t_bench *bench);
 
