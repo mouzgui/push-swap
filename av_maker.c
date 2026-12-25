@@ -6,13 +6,13 @@
 /*   By: oumouzgu <oumouzgu@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/10 11:52:19 by oumouzgu          #+#    #+#             */
-/*   Updated: 2026/12/24 12:18:04 by oumouzgu         ###   ########.fr       */
+/*   Updated: 2026/12/25 16:44:48 by oumouzgu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-static	int	array_size(char **av)
+int	array_size(char **av)
 {
 	int	i;
 	int	count;
@@ -29,27 +29,7 @@ static	int	array_size(char **av)
 	return (count);
 }
 
-void	split_cleaner(char **av)
-{
-	int	i;
-
-	i = 0;
-	while (i < array_size(av))
-	{
-		free(av[i]);
-		i++;
-	}
-	free(av);
-}
-
-char	**arr_helper(char **tab, int k)
-{
-	tab[k] = NULL;
-	split_cleaner(tab);
-	return (NULL);
-}
-
-static	char	**allocate_tab(char **av)
+static char	**allocate_tab(char **av)
 {
 	int	i;
 
@@ -81,7 +61,7 @@ char	**array_maker(char **av)
 		j = 0;
 		tmp = ft_split(av[i], ' ');
 		if (!tmp)
-			return (arr_helper(tab, k));
+			return (split_cleaner(tab, k));
 		while (tmp[j])
 			tab[k++] = tmp[j++];
 		free(tmp);

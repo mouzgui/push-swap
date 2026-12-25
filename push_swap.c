@@ -6,7 +6,7 @@
 /*   By: oumouzgu <oumouzgu@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/21 14:23:27 by oumouzgu          #+#    #+#             */
-/*   Updated: 2026/12/24 19:28:31 by oumouzgu         ###   ########.fr       */
+/*   Updated: 2026/12/25 16:07:49 by oumouzgu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -46,15 +46,6 @@ void	sort_three(t_list **a, t_bench *bench)
 		rra(a, bench);
 	if ((*a)->rank > (*a)->next->rank)
 		sa(*a, bench);
-}
-
-void	print_list(t_list *a)
-{
-	while (a)
-	{
-		printf("%d\n", a->content);
-		a = a->next;
-	}
 }
 
 void	sort_five(t_list **a, t_list **b, t_bench *bench)
@@ -125,8 +116,13 @@ int	main(int ac, char **av)
 	}
 	a = fill_stack_a(argv, &mode);
 	if (!a)
+	{
+		ft_putstr_fd("Error\n", 2);
+		clear_all(argv);
 		return (0);
+	}
 	run(argv, &a, mode);
-	(void)ac;
+	ft_lstclear(&a);
+	clear_all(argv);
 	return (0);
 }

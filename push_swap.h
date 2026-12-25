@@ -6,7 +6,7 @@
 /*   By: oumouzgu <oumouzgu@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 10:40:04 by oumouzgu          #+#    #+#             */
-/*   Updated: 2026/12/24 19:10:32 by oumouzgu         ###   ########.fr       */
+/*   Updated: 2026/12/25 16:34:04 by oumouzgu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -71,6 +71,7 @@ void				rotate(t_list **lst);
 void				rotate(t_list **lst);
 void				reverse_rotate(t_list **lst);
 
+t_list				*ft_lstclear(t_list **lst);
 //
 void				ft_lstadd_back(t_list **lst, t_list *new);
 void				ft_lstadd_front(t_list **lst, t_list *new);
@@ -78,6 +79,7 @@ t_list				*ft_lstnew(int a);
 void				print_list(t_list *lst);
 int					ft_lst_size(t_list *lst);
 t_list				*ft_lst_last(t_list *lst);
+void				clear_all(char **av);
 // libft utils
 int					ft_atoi(char *s);
 int					ft_strstr(char *buffer, char *to_find);
@@ -87,9 +89,10 @@ int					get_tokens(const char *s, char c);
 int					ft_isdigit(int c);
 int					is_int(char *s);
 
+char				**split_cleaner(char **av, int k);
+
 // validation utils
 char				**array_maker(char **av);
-void				split_cleaner(char **av);
 void				print_av(char **av);
 int					is_number(char *av);
 int					is_duplicate(char **av);
@@ -119,6 +122,8 @@ void				rrr(t_list **a, t_list **b, t_bench *bench);
 // stack utils
 t_list				*fill_stack_a(char **av, int *mode);
 void				get_rank(t_list *a);
+t_list				*ft_lstclear(t_list **lst);
+int					array_size(char **av);
 
 // selection sort funs
 void				selection_sort(t_list **a, t_list **b, t_bench *bench);
@@ -138,5 +143,6 @@ void				bench_displayer(t_bench bench, int *mode, float disorder);
 void				pick_algo(int *mode, t_list **a, t_list **b,
 						t_bench *bench);
 int					is_sorted(t_list *a, t_list *b);
+void				clear_all(char **av);
 
 #endif

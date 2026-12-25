@@ -6,7 +6,7 @@
 /*   By: oumouzgu <oumouzgu@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/13 10:50:29 by oumouzgu          #+#    #+#             */
-/*   Updated: 2026/12/24 15:17:13 by oumouzgu         ###   ########.fr       */
+/*   Updated: 2026/12/25 16:11:49 by oumouzgu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -81,6 +81,8 @@ t_list	*fill_stack_a(char **av, int *mode)
 		if (is_number(av[i]))
 		{
 			node = ft_lstnew(ft_atoi(av[i]));
+			if (!node)
+				return (ft_lstclear(&head));
 			ft_lstadd_back(&head, node);
 		}
 		i++;
