@@ -6,7 +6,7 @@
 /*   By: oumouzgu <oumouzgu@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/19 17:35:34 by oumouzgu          #+#    #+#             */
-/*   Updated: 2026/12/24 19:09:37 by oumouzgu         ###   ########.fr       */
+/*   Updated: 2026/12/26 12:28:33 by oumouzgu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,6 +19,7 @@ int	get_min_index(t_list *a)
 	int	index;
 
 	i = 0;
+	index = 0;
 	min = a->content;
 	while (a)
 	{

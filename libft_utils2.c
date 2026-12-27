@@ -6,7 +6,7 @@
 /*   By: oumouzgu <oumouzgu@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/19 12:06:20 by oumouzgu          #+#    #+#             */
-/*   Updated: 2026/12/24 15:00:27 by oumouzgu         ###   ########.fr       */
+/*   Updated: 2026/12/26 14:33:34 by oumouzgu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -86,11 +86,7 @@ int	ft_strcmp(const char *s1, const char *s2)
 	int	i;
 
 	i = 0;
-	while (s1[i] && s2[i])
-	{
-		if ((unsigned char)s1[i] != (unsigned char)s2[i])
-			return ((unsigned char)s1[i] - (unsigned char)s2[i]);
+	while (s1[i] && s2[i] == s1[i])
 		i++;
-	}
-	return (0);
+	return ((unsigned char )s1[i] - (unsigned char )s2[i]);
 }
