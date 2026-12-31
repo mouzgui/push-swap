@@ -6,7 +6,7 @@
 /*   By: oumouzgu <oumouzgu@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/17 12:14:32 by oumouzgu          #+#    #+#             */
-/*   Updated: 2026/12/31 16:42:31 by oumouzgu         ###   ########.fr       */
+/*   Updated: 2026/12/31 17:10:55 by oumouzgu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -36,12 +36,11 @@ void	get_rank(t_list *a)
 	}
 }
 
-void	shufl_stack_a(t_list **a, t_list **b, t_bench *bench)
+void	shufl_stack_a(t_list **a, t_list **b, t_bench *bench, int count)
 {
-	int			i;
-	int			bit;
-	int			size;
-	static int	count;
+	int	i;
+	int	bit;
+	int	size;
 
 	size = ft_lst_size(*a);
 	i = 0;
@@ -54,7 +53,6 @@ void	shufl_stack_a(t_list **a, t_list **b, t_bench *bench)
 			pb(a, b, bench);
 		i++;
 	}
-	count++;
 }
 
 void	shufl_stack_b(t_list **a, t_list **b, t_bench *bench, int count)
@@ -101,7 +99,7 @@ void	radix_sort(t_list **a, t_list **b, t_bench *bench)
 	bits = count_digit(size);
 	while (i < bits)
 	{
-		shufl_stack_a(a, b, bench);
+		shufl_stack_a(a, b, bench, i);
 		if (i < bits - 1)
 			shufl_stack_b(a, b, bench, i + 1);
 		i++;

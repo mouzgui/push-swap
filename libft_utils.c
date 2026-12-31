@@ -6,7 +6,7 @@
 /*   By: oumouzgu <oumouzgu@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 11:27:44 by oumouzgu          #+#    #+#             */
-/*   Updated: 2026/12/24 12:47:05 by oumouzgu         ###   ########.fr       */
+/*   Updated: 2026/12/31 20:10:33 by oumouzgu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,9 +14,9 @@
 
 int	ft_atoi(char *s)
 {
-	int	i;
-	int	res;
-	int	sign;
+	int		i;
+	long	res;
+	int		sign;
 
 	i = 0;
 	sign = 1;
@@ -34,7 +34,7 @@ int	ft_atoi(char *s)
 		res = (res * 10) + s[i] - '0';
 		i++;
 	}
-	return (res * sign);
+	return (int)(res * sign);
 }
 
 int	ft_strstr(char *buffer, char *to_find)
