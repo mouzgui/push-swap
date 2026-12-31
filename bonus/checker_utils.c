@@ -6,7 +6,7 @@
 /*   By: oumouzgu <oumouzgu@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/23 17:28:59 by oumouzgu          #+#    #+#             */
-/*   Updated: 2026/12/28 10:17:48 by oumouzgu         ###   ########.fr       */
+/*   Updated: 2026/12/31 20:20:16 by oumouzgu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,14 +17,14 @@ int	is_valid(char **av)
 	int	i;
 
 	i = 0;
-	if (is_duplicate(av))
-		return (0);
 	while (av[i])
 	{
 		if (!is_number(av[i]) || !is_int(av[i]))
 			return (0);
 		i++;
 	}
+	if (is_duplicate(av))
+		return (0);
 	return (1);
 }
 

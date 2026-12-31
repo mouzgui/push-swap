@@ -6,7 +6,7 @@
 /*   By: oumouzgu <oumouzgu@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/18 10:01:42 by oumouzgu          #+#    #+#             */
-/*   Updated: 2026/12/31 20:01:07 by oumouzgu         ###   ########.fr       */
+/*   Updated: 2026/12/31 20:26:57 by oumouzgu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,7 +18,7 @@ void	disorder_displayer(float disorder)
 	int	remainder;
 
 	res = disorder * 100;
-	remainder = (int)(disorder * 10000 + 0.5) % 100;
+	remainder = (int)(disorder * 10000) % 100;
 	ft_putstr_fd("[bench] disorder: ", 2);
 	ft_putnbr_fd(res, 2);
 	write(2, ".", 1);
