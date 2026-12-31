@@ -6,7 +6,7 @@
 /*   By: oumouzgu <oumouzgu@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/31 14:44:15 by oumouzgu          #+#    #+#             */
-/*   Updated: 2026/12/31 14:45:56 by oumouzgu         ###   ########.fr       */
+/*   Updated: 2026/12/31 20:45:53 by oumouzgu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,7 +25,7 @@ int	read_to_stash(char **stash, int fd)
 	{
 		bytes_read = read(fd, buffer, BUFFER_SIZE);
 		if (bytes_read <= 0)
-			return (free(buffer), (int)bytes_read);
+			return (free(buffer), (int) bytes_read);
 		buffer[bytes_read] = '\0';
 		new_stash = ft_strjoin(*stash, buffer);
 		if (!new_stash)
@@ -97,13 +97,11 @@ char	*free_stash(char **stash)
 
 char	*get_next_line(int fd)
 {
-	static char *stash;
-	char *line;
-	// size_t		buffer_size;
+	static char	*stash;
+	char		*line;
 
 	if (fd < 0 || BUFFER_SIZE <= 0)
 		return (NULL);
-	// buffer_size = BUFFER_SIZE;
 	if (read_to_stash(&stash, fd) < 0)
 		return (free_stash(&stash));
 	line = extract_line(stash);

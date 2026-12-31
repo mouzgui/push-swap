@@ -6,7 +6,7 @@
 /*   By: oumouzgu <oumouzgu@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/31 14:44:46 by oumouzgu          #+#    #+#             */
-/*   Updated: 2026/12/31 15:53:45 by oumouzgu         ###   ########.fr       */
+/*   Updated: 2026/12/31 20:44:49 by oumouzgu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -26,12 +26,12 @@ char	*ft_strchr(char const *s, int c)
 {
 	while (*s)
 	{
-		if (*s == (char)c)
-			return ((char *)s);
+		if (*s == (char) c)
+			return ((char *) s);
 		s++;
 	}
 	if (c == '\0')
-		return ((char *)s);
+		return ((char *) s);
 	return (NULL);
 }
 
@@ -66,9 +66,9 @@ char	*ft_strjoin(char const *s1, char const *s2)
 
 char	*ft_substr(char const *s, unsigned int start, size_t len)
 {
-	char *sub;
-	size_t s_len;
-	size_t i;
+	size_t	s_len;
+	char	*sub;
+	size_t	i;
 
 	if (!s)
 		return (NULL);

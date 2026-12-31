@@ -6,7 +6,7 @@
 /*   By: oumouzgu <oumouzgu@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/19 17:35:34 by oumouzgu          #+#    #+#             */
-/*   Updated: 2026/12/31 16:42:20 by oumouzgu         ###   ########.fr       */
+/*   Updated: 2026/12/31 20:42:01 by oumouzgu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -45,7 +45,7 @@ void	selection_sort(t_list **a, t_list **b, t_bench *bench)
 		min_sort(a, b, bench);
 		return ;
 	}
-	while (size > 1 && !is_sorted(*a, *b)) // n2 + n + n
+	while (size > 1 && !is_sorted(*a, *b))
 	{
 		min_index = get_min_index(*a);
 		if (min_index >= size / 2)

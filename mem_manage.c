@@ -6,7 +6,7 @@
 /*   By: oumouzgu <oumouzgu@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/25 16:11:22 by oumouzgu          #+#    #+#             */
-/*   Updated: 2026/12/31 13:24:54 by oumouzgu         ###   ########.fr       */
+/*   Updated: 2026/12/31 20:41:45 by oumouzgu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -47,6 +47,7 @@ t_list	*ft_lstclear(t_list **lst)
 	*lst = NULL;
 	return (NULL);
 }
+
 char	**split_cleaner(char **av, int k)
 {
 	while (k > 0)
