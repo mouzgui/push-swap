@@ -6,7 +6,7 @@
 /*   By: oumouzgu <oumouzgu@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/22 18:51:35 by oumouzgu          #+#    #+#             */
-/*   Updated: 2026/12/28 19:46:48 by oumouzgu         ###   ########.fr       */
+/*   Updated: 2026/12/31 16:15:32 by oumouzgu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,9 +21,9 @@
 # endif
 
 char	*get_next_line(int fd);
-char	*get_line(char *holder);
-char	*left_over(char *holder);
-int		ft_strlen(char *s);
-char	*ft_strdup(char *s);
+char	*ft_strjoin(char const *s1, char const *s2);
+size_t	ft_strlen(char const *s);
+char	*ft_strchr(char const *s, int c);
+char	*ft_substr(char const *s, unsigned int start, size_t len);
 
 #endif

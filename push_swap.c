@@ -6,7 +6,7 @@
 /*   By: oumouzgu <oumouzgu@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/21 14:23:27 by oumouzgu          #+#    #+#             */
-/*   Updated: 2026/12/31 12:20:44 by oumouzgu         ###   ########.fr       */
+/*   Updated: 2026/12/31 16:47:54 by oumouzgu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,11 +15,13 @@
 void	pick_algo(int *mode, t_list **a, t_list **b, t_bench *bench)
 {
 	float	disorder;
+	int		size;
 
+	size = ft_lst_size(*a);
 	if (!a || !b)
 		return ;
 	disorder = disorder_calculator(*a);
-	if (*mode == 1)
+	if (*mode == 1 || size <= 5)
 		selection_sort(a, b, bench);
 	else if (*mode == 2)
 		chunk_sort(a, b, bench);
@@ -48,7 +50,7 @@ static void	run(char **av, t_list **a, int mode)
 	if (!is_sorted(*a, b))
 		pick_algo(&mode, a, &b, &bench);
 	if (validate_bench(av))
-		bench_displayer(bench, &mode, disorder);
+		bench_displayer(*a, bench, &mode, disorder);
 }
 
 int	main(int ac, char **av)

@@ -6,7 +6,7 @@
 /*   By: oumouzgu <oumouzgu@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/18 10:01:42 by oumouzgu          #+#    #+#             */
-/*   Updated: 2026/12/30 10:16:42 by oumouzgu         ###   ########.fr       */
+/*   Updated: 2026/12/31 16:47:27 by oumouzgu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,7 +18,7 @@ void	disorder_displayer(float disorder)
 	int	remainder;
 
 	res = disorder * 100;
-	remainder = (int)(disorder * 10000) % 100;
+	remainder = (int)(disorder * 10000 + 0.5) % 100;
 	ft_putstr_fd("[bench] disorder: ", 2);
 	ft_putnbr_fd(res, 2);
 	write(2, ".", 1);
@@ -28,9 +28,12 @@ void	disorder_displayer(float disorder)
 	write(2, "%\n", 2);
 }
 
-void	strategy_adaptive(int *mode, float *disorder)
+void	strategy_adaptive(t_list *a, int *mode, float *disorder)
 {
-	if (*mode == 1)
+	int	size;
+
+	size = ft_lst_size(a);
+	if (*mode == 1 || size <= 5)
 		ft_putstr_fd("[bench] strategy:  Simple / O(n2)\n", 2);
 	else if (*mode == 2)
 		ft_putstr_fd("[bench] strategy:  Medium / O(n√n)\n", 2);
@@ -77,10 +80,10 @@ void	display_ops(t_bench bench)
 	write(2, "\n", 1);
 }
 
-void	bench_displayer(t_bench bench, int *mode, float disorder)
+void	bench_displayer(t_list *a, t_bench bench, int *mode, float disorder)
 {
 	disorder_displayer(disorder);
-	strategy_adaptive(mode, &disorder);
+	strategy_adaptive(a, mode, &disorder);
 	display_ops(bench);
 }
 

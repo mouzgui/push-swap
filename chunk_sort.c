@@ -6,7 +6,7 @@
 /*   By: oumouzgu <oumouzgu@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/20 17:31:18 by oumouzgu          #+#    #+#             */
-/*   Updated: 2026/12/30 19:59:00 by oumouzgu         ###   ########.fr       */
+/*   Updated: 2026/12/31 16:42:28 by oumouzgu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -87,30 +87,22 @@ static void	from_b_to_a(t_list **a, t_list **b, t_bench *bench)
 
 void	chunk_sort(t_list **a, t_list **b, t_bench *bench)
 {
-	int		chunks;
-	int		chunk_size;
-	int		chunk_count;
 	int		tmp;
 	t_chunk	c;
 
 	c.size = ft_lst_size(*a);
-	if (c.size <= 5)
-	{
-		min_sort(a, b, bench);
-		return ;
-	}
-	chunk_count = 0;
+	c.chunk_count = 0;
 	get_rank(*a);
-	chunks = square(c.size);
-	chunk_size = c.size / chunks;
+	c.chunks = square(c.size);
+	c.chunk_size = c.size / c.chunks;
 	tmp = c.size;
 	while (*a)
 	{
-		c.min = chunk_count * chunk_size;
-		c.max = c.min + chunk_size - 1;
+		c.min = c.chunk_count * c.chunk_size;
+		c.max = c.min + c.chunk_size - 1;
 		c.size = tmp;
 		tmp = push_chunk(a, b, c, bench);
-		chunk_count++;
+		c.chunk_count++;
 	}
 	while (*b)
 		from_b_to_a(a, b, bench);

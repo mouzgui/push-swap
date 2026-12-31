@@ -5,16 +5,16 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: oumouzgu <oumouzgu@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/12/22 18:50:16 by oumouzgu          #+#    #+#             */
-/*   Updated: 2026/12/24 12:47:47 by oumouzgu         ###   ########.fr       */
+/*   Created: 2026/12/31 14:44:46 by oumouzgu          #+#    #+#             */
+/*   Updated: 2026/12/31 15:53:45 by oumouzgu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "gnl.h"
 
-int	ft_strlen(char *s)
+size_t	ft_strlen(char const *s)
 {
-	int	i;
+	size_t	i;
 
 	i = 0;
 	while (s[i])
@@ -22,77 +22,70 @@ int	ft_strlen(char *s)
 	return (i);
 }
 
-char	*ft_strdup(char *s)
+char	*ft_strchr(char const *s, int c)
 {
-	int		i;
-	int		j;
-	char	*res;
-
-	i = 0;
-	j = 0;
-	while (s[i])
-		i++;
-	res = malloc(i + 1);
-	if (!res)
-		return (NULL);
-	while (j < i)
+	while (*s)
 	{
-		res[j] = s[j];
-		j++;
+		if (*s == (char)c)
+			return ((char *)s);
+		s++;
 	}
-	res[j] = '\0';
-	return (res);
+	if (c == '\0')
+		return ((char *)s);
+	return (NULL);
 }
 
-char	*get_line(char *holder)
+char	*ft_strjoin(char const *s1, char const *s2)
 {
-	int		i;
-	int		j;
-	char	*line;
+	char	*join;
+	size_t	s1_len;
+	size_t	s2_len;
+	size_t	i;
 
-	j = 0;
-	i = 0;
-	while (holder[i] && holder[i] != '\n')
-		i++;
-	if (holder[i] == '\n')
-		i++;
-	line = malloc(i + 1);
-	if (!line)
+	if (!s1)
+		s1 = "";
+	s1_len = ft_strlen(s1);
+	s2_len = ft_strlen(s2);
+	join = malloc(s1_len + s2_len + 1);
+	if (!join)
 		return (NULL);
-	while (j < i)
+	i = 0;
+	while (i < s1_len)
 	{
-		line[j] = holder[j];
-		j++;
+		join[i] = s1[i];
+		i++;
 	}
-	line[j] = '\0';
-	return (line);
+	while (i < s1_len + s2_len)
+	{
+		join[i] = s2[i - s1_len];
+		i++;
+	}
+	join[i] = '\0';
+	return (join);
 }
 
-char	*left_over(char *holder)
+char	*ft_substr(char const *s, unsigned int start, size_t len)
 {
-	int		i;
-	int		size;
-	int		start;
-	char	*remainder;
+	char *sub;
+	size_t s_len;
+	size_t i;
 
-	i = 0;
-	start = 0;
-	while (holder[i] && holder[i] != '\n')
-		i++;
-	if (holder[i] == '\n')
-		i++;
-	start = i;
-	while (holder[i])
-		i++;
-	size = i - start;
-	if (size == 0)
+	if (!s)
 		return (NULL);
-	remainder = malloc(size + 1);
-	if (!remainder)
+	s_len = ft_strlen(s);
+	if (start >= s_len)
+		len = 0;
+	else if (len > s_len - start)
+		len = s_len - start;
+	sub = malloc(len + 1);
+	if (!sub)
 		return (NULL);
 	i = 0;
-	while (i < size)
-		remainder[i++] = holder[start++];
-	remainder[i] = '\0';
-	return (remainder);
+	while (i < len)
+	{
+		sub[i] = s[start + i];
+		i++;
+	}
+	sub[i] = '\0';
+	return (sub);
 }

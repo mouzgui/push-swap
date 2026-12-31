@@ -6,7 +6,7 @@
 /*   By: oumouzgu <oumouzgu@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/23 14:40:21 by oumouzgu          #+#    #+#             */
-/*   Updated: 2026/12/28 15:20:13 by oumouzgu         ###   ########.fr       */
+/*   Updated: 2026/12/31 14:14:49 by oumouzgu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -75,7 +75,6 @@ void	checker(t_list **a, t_list **b)
 			free(line);
 			return ;
 		}
-		free(line);
 	}
 	if (is_sorted(*a, *b))
 		ft_putstr_fd("OK\n", 1);

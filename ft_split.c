@@ -6,7 +6,7 @@
 /*   By: oumouzgu <oumouzgu@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/07 19:30:31 by oumouzgu          #+#    #+#             */
-/*   Updated: 2026/12/24 12:45:40 by oumouzgu         ###   ########.fr       */
+/*   Updated: 2026/12/31 14:25:38 by oumouzgu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -58,6 +58,11 @@ static char	*fill_buffer(int start, int end, const char *s)
 		start++;
 	}
 	buffer[i] = '\0';
+	if (buffer[0] == 0)
+	{
+		free(buffer);
+		buffer = NULL;
+	}
 	return (buffer);
 }
 

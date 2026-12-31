@@ -6,7 +6,7 @@
 /*   By: oumouzgu <oumouzgu@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/17 12:14:32 by oumouzgu          #+#    #+#             */
-/*   Updated: 2026/12/31 13:18:27 by oumouzgu         ###   ########.fr       */
+/*   Updated: 2026/12/31 16:42:31 by oumouzgu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -57,7 +57,7 @@ void	shufl_stack_a(t_list **a, t_list **b, t_bench *bench)
 	count++;
 }
 
-void	shufl_stack2(t_list **a, t_list **b, t_bench *bench, int count)
+void	shufl_stack_b(t_list **a, t_list **b, t_bench *bench, int count)
 {
 	int	i;
 	int	bit;
@@ -81,9 +81,10 @@ int	count_digit(int size)
 	int	res;
 
 	res = 0;
-	while (res < size)
+	while (size > 0)
 	{
-		res *= 2;
+		size /= 2;
+		res++;
 	}
 	return (res);
 }
@@ -95,11 +96,6 @@ void	radix_sort(t_list **a, t_list **b, t_bench *bench)
 	int	size;
 
 	size = ft_lst_size(*a);
-	if (size <= 5)
-	{
-		min_sort(a, b, bench);
-		return ;
-	}
 	get_rank(*a);
 	i = 0;
 	bits = count_digit(size);
@@ -107,7 +103,7 @@ void	radix_sort(t_list **a, t_list **b, t_bench *bench)
 	{
 		shufl_stack_a(a, b, bench);
 		if (i < bits - 1)
-			shufl_stack2(a, b, bench, i + 1);
+			shufl_stack_b(a, b, bench, i + 1);
 		i++;
 	}
 	while (*b)

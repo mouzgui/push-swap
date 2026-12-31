@@ -6,7 +6,7 @@
 /*   By: oumouzgu <oumouzgu@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/30 18:23:26 by oumouzgu          #+#    #+#             */
-/*   Updated: 2026/12/31 13:15:33 by oumouzgu         ###   ########.fr       */
+/*   Updated: 2026/12/31 16:42:09 by oumouzgu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -35,7 +35,7 @@ void	min_sort(t_list **a, t_list **b, t_bench *bench)
 	while (size > 3)
 	{
 		min_index = get_min_index(*a);
-		if (min_index >= size / 2)
+		if (min_index > size / 2)
 		{
 			while (min_index++ < size)
 				rra(a, bench);

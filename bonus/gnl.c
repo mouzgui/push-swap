@@ -5,108 +5,114 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: oumouzgu <oumouzgu@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/12/22 18:49:44 by oumouzgu          #+#    #+#             */
-/*   Updated: 2026/12/29 20:14:45 by oumouzgu         ###   ########.fr       */
+/*   Created: 2026/12/31 14:44:15 by oumouzgu          #+#    #+#             */
+/*   Updated: 2026/12/31 14:45:56 by oumouzgu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "gnl.h"
 
-static int	is_new_line(char *s)
+int	read_to_stash(char **stash, int fd)
 {
-	int	i;
+	char	*buffer;
+	char	*new_stash;
+	ssize_t	bytes_read;
 
-	i = 0;
-	while (s[i])
+	buffer = malloc(BUFFER_SIZE + 1);
+	if (!buffer)
+		return (-1);
+	while (!*stash || !ft_strchr(*stash, '\n'))
 	{
-		if (s[i] == '\n')
-			return (1);
-		i++;
+		bytes_read = read(fd, buffer, BUFFER_SIZE);
+		if (bytes_read <= 0)
+			return (free(buffer), (int)bytes_read);
+		buffer[bytes_read] = '\0';
+		new_stash = ft_strjoin(*stash, buffer);
+		if (!new_stash)
+			return (free(buffer), -1);
+		free(*stash);
+		*stash = new_stash;
 	}
+	free(buffer);
 	return (0);
 }
 
-static char	*clean_up(char *buf, char **holder)
+char	*extract_line(char *stash)
 {
-	free(buf);
-	free(*holder);
-	*holder = NULL;
-	return (NULL);
-}
+	char	*line;
+	char	*newline;
+	size_t	len;
+	size_t	i;
 
-static char	*ft_join(char *holder, char *buf)
-{
-	int		i;
-	int		j;
-	int		len;
-	char	*res;
-
-	i = 0;
-	j = 0;
-	len = ft_strlen(holder) + ft_strlen(buf);
-	res = malloc(len + 1);
-	if (!res)
+	if (!stash || !*stash)
 		return (NULL);
-	while (holder[j])
-		res[i++] = holder[j++];
-	j = 0;
-	while (buf[j])
-		res[i++] = buf[j++];
-	res[i] = '\0';
-	return (res);
+	newline = ft_strchr(stash, '\n');
+	if (!newline)
+		len = ft_strlen(stash);
+	else
+		len = newline - stash + 1;
+	line = malloc(len + 1);
+	if (!line)
+		return (NULL);
+	i = 0;
+	while (i < len)
+	{
+		line[i] = stash[i];
+		i++;
+	}
+	line[i] = '\0';
+	return (line);
 }
 
-static char	*read_line(int fd, char *holder)
+int	update_stash(char **stash)
 {
-	ssize_t	to_read;
-	char	*buf;
-	char	*tmp;
+	char	*newline;
+	char	*new_stash;
+	size_t	len;
 
-	to_read = 1;
-	buf = malloc((size_t)BUFFER_SIZE + 1);
-	if (!buf)
-		return (clean_up(NULL, &holder));
-	buf[0] = '\0';
-	while (to_read > 0 && !is_new_line(holder))
+	if (!*stash)
+		return (0);
+	newline = ft_strchr(*stash, '\n');
+	if (!newline || !*(newline + 1))
 	{
-		to_read = read(fd, buf, BUFFER_SIZE);
-		if (to_read < 0)
-			return (clean_up(buf, &holder));
-		buf[to_read] = '\0';
-		tmp = ft_join(holder, buf);
-		if (!tmp)
-			return (clean_up(buf, &holder));
-		free(holder);
-		holder = tmp;
+		free(*stash);
+		*stash = NULL;
+		return (0);
 	}
-	free(buf);
-	return (holder);
+	len = ft_strlen(newline + 1);
+	new_stash = ft_substr(*stash, newline - *stash + 1, len);
+	if (!new_stash)
+		return (-1);
+	free(*stash);
+	*stash = new_stash;
+	return (0);
+}
+
+char	*free_stash(char **stash)
+{
+	free(*stash);
+	*stash = NULL;
+	return (NULL);
 }
 
 char	*get_next_line(int fd)
 {
-	static char	*holder;
-	char		*line;
-	char		*tmp;
+	static char *stash;
+	char *line;
+	// size_t		buffer_size;
 
 	if (fd < 0 || BUFFER_SIZE <= 0)
 		return (NULL);
-	if (!holder)
-		holder = ft_strdup("");
-	if (!holder)
-		return (NULL);
-	holder = read_line(fd, holder);
-	if (!holder || holder[0] == '\0')
-	{
-		free(holder);
-		holder = NULL;
-		return (NULL);
-	}
-	line = get_line(holder);
+	// buffer_size = BUFFER_SIZE;
+	if (read_to_stash(&stash, fd) < 0)
+		return (free_stash(&stash));
+	line = extract_line(stash);
 	if (!line)
-		return (clean_up(line, &holder));
-	tmp = left_over(holder);
-	free(holder);
-	holder = tmp;
+		return (free_stash(&stash));
+	if (update_stash(&stash) < 0)
+	{
+		free(line);
+		return (free_stash(&stash));
+	}
 	return (line);
 }

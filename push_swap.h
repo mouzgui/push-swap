@@ -6,7 +6,7 @@
 /*   By: oumouzgu <oumouzgu@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 10:40:04 by oumouzgu          #+#    #+#             */
-/*   Updated: 2026/12/31 13:19:53 by oumouzgu         ###   ########.fr       */
+/*   Updated: 2026/12/31 16:47:39 by oumouzgu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -61,6 +61,9 @@ typedef struct s_chunk
 	int				min;
 	int				max;
 	int				size;
+	int				chunks;
+	int				chunk_count;
+	int				chunk_size;
 }					t_chunk;
 
 // operations utils
@@ -138,7 +141,8 @@ void				print_ranks(t_list *lst);
 int					is_flag(char *av);
 // bench validating
 int					validate_bench(char **av);
-void				bench_displayer(t_bench bench, int *mode, float disorder);
+void				bench_displayer(t_list *a, t_bench bench, int *mode,
+						float disorder);
 
 void				pick_algo(int *mode, t_list **a, t_list **b,
 						t_bench *bench);

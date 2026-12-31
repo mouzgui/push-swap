@@ -25,7 +25,7 @@ def generate(n, percent):
 def disorder(nums):
     n = len(nums)
     bad = sum(nums[i] > nums[j] for i in range(n) for j in range(i + 1, n))
-    return 100 * bad / (n * (n - 1) / 2) if n > 1 else 0.0
+    return bad / (n * (n - 1) / 2) if n > 1 else 0.0
 
 
 if __name__ == "__main__":
@@ -38,4 +38,4 @@ if __name__ == "__main__":
         sys.exit(__doc__)
     nums = generate(n, percent)
     print(*nums)
-    print(f"disorder: {disorder(nums):.2f}%", file=sys.stderr)
+    print(f"disorder: {disorder(nums):.5f}", file=sys.stderr)
