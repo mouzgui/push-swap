@@ -6,7 +6,7 @@
 /*   By: oumouzgu <oumouzgu@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 10:40:04 by oumouzgu          #+#    #+#             */
-/*   Updated: 2026/12/25 16:34:04 by oumouzgu         ###   ########.fr       */
+/*   Updated: 2026/12/31 13:19:53 by oumouzgu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -144,5 +144,7 @@ void				pick_algo(int *mode, t_list **a, t_list **b,
 						t_bench *bench);
 int					is_sorted(t_list *a, t_list *b);
 void				clear_all(char **av);
+
+void				min_sort(t_list **a, t_list **b, t_bench *bench);
 
 #endif

@@ -6,7 +6,7 @@
 /*   By: oumouzgu <oumouzgu@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/18 10:01:42 by oumouzgu          #+#    #+#             */
-/*   Updated: 2026/12/25 15:01:24 by oumouzgu         ###   ########.fr       */
+/*   Updated: 2026/12/30 10:16:42 by oumouzgu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,20 +18,14 @@ void	disorder_displayer(float disorder)
 	int	remainder;
 
 	res = disorder * 100;
-	remainder = (int)(disorder * 10000 + 0.5f) % 100;
-	ft_putstr_fd("[bench] disorder:  ", 2);
+	remainder = (int)(disorder * 10000) % 100;
+	ft_putstr_fd("[bench] disorder: ", 2);
+	ft_putnbr_fd(res, 2);
+	write(2, ".", 1);
 	if (remainder < 10)
-	{
-		ft_putnbr_fd(res, 2);
-		write(2, ".00%\n", 5);
-	}
-	else
-	{
-		ft_putnbr_fd(res, 2);
-		write(2, ".", 1);
-		ft_putnbr_fd(remainder, 2);
-		write(2, "%\n", 2);
-	}
+		write(2, "0", 1);
+	ft_putnbr_fd(remainder, 2);
+	write(2, "%\n", 2);
 }
 
 void	strategy_adaptive(int *mode, float *disorder)

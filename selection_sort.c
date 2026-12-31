@@ -6,7 +6,7 @@
 /*   By: oumouzgu <oumouzgu@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/19 17:35:34 by oumouzgu          #+#    #+#             */
-/*   Updated: 2026/12/26 12:28:33 by oumouzgu         ###   ########.fr       */
+/*   Updated: 2026/12/31 11:44:04 by oumouzgu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -39,10 +39,13 @@ void	selection_sort(t_list **a, t_list **b, t_bench *bench)
 	int	size;
 	int	min_index;
 
-	if (!a || !b)
-		return ;
 	size = ft_lst_size(*a);
-	while (size > 1 && !is_sorted(*a, *b))
+	if (size <= 5)
+	{
+		min_sort(a, b, bench);
+		return ;
+	}
+	while (size > 1 && !is_sorted(*a, *b)) // n2 + n + n
 	{
 		min_index = get_min_index(*a);
 		if (min_index >= size / 2)

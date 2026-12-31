@@ -6,7 +6,7 @@
 /*   By: oumouzgu <oumouzgu@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/21 14:23:27 by oumouzgu          #+#    #+#             */
-/*   Updated: 2026/12/25 16:07:49 by oumouzgu         ###   ########.fr       */
+/*   Updated: 2026/12/31 12:20:44 by oumouzgu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,6 +16,8 @@ void	pick_algo(int *mode, t_list **a, t_list **b, t_bench *bench)
 {
 	float	disorder;
 
+	if (!a || !b)
+		return ;
 	disorder = disorder_calculator(*a);
 	if (*mode == 1)
 		selection_sort(a, b, bench);
@@ -34,68 +36,17 @@ void	pick_algo(int *mode, t_list **a, t_list **b, t_bench *bench)
 	}
 }
 
-void	sort_three(t_list **a, t_bench *bench)
-{
-	int	max_index;
-
-	max_index = get_max_index(*a);
-	get_rank(*a);
-	if (max_index == 0)
-		ra(a, bench);
-	else if (max_index == 1)
-		rra(a, bench);
-	if ((*a)->rank > (*a)->next->rank)
-		sa(*a, bench);
-}
-
-void	sort_five(t_list **a, t_list **b, t_bench *bench)
-{
-	int	min_index;
-	int	size;
-	int	i;
-
-	i = 0;
-	while (i < 2)
-	{
-		size = ft_lst_size(*a);
-		min_index = get_min_index(*a);
-		if (min_index > size / 2)
-		{
-			while (min_index++ < size)
-				rra(a, bench);
-		}
-		else
-			while (min_index-- > 0)
-				ra(a, bench);
-		pb(a, b, bench);
-		i++;
-	}
-	if (!is_sorted(*a, *b))
-		sort_three(a, bench);
-	pa(a, b, bench);
-	pa(a, b, bench);
-}
-
 static void	run(char **av, t_list **a, int mode)
 {
 	t_list	*b;
-	int		size;
 	t_bench	bench;
 	float	disorder;
 
-	size = ft_lst_size(*a);
 	b = NULL;
 	ft_bzero(&bench, sizeof(t_bench));
 	disorder = disorder_calculator(*a);
 	if (!is_sorted(*a, b))
-	{
-		if (size == 3)
-			sort_three(a, &bench);
-		else if (size == 5)
-			sort_five(a, &b, &bench);
-		else
-			pick_algo(&mode, a, &b, &bench);
-	}
+		pick_algo(&mode, a, &b, &bench);
 	if (validate_bench(av))
 		bench_displayer(bench, &mode, disorder);
 }
@@ -117,7 +68,6 @@ int	main(int ac, char **av)
 	a = fill_stack_a(argv, &mode);
 	if (!a)
 	{
-		ft_putstr_fd("Error\n", 2);
 		clear_all(argv);
 		return (0);
 	}

@@ -6,7 +6,7 @@
 /*   By: oumouzgu <oumouzgu@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/22 18:51:35 by oumouzgu          #+#    #+#             */
-/*   Updated: 2026/12/24 12:47:44 by oumouzgu         ###   ########.fr       */
+/*   Updated: 2026/12/28 19:46:48 by oumouzgu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,7 +17,7 @@
 # include <unistd.h>
 
 # ifndef BUFFER_SIZE
-#  define BUFFER_SIZE 6
+#  define BUFFER_SIZE 1
 # endif
 
 char	*get_next_line(int fd);

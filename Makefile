@@ -1,12 +1,12 @@
 NAME= push_swap
 BONUS=checker
 CC= cc 
-CFLAGS= -Wall -Werror -Wextra
+CFLAGS= -Wall -Werror -Wextra -g
 
 SRC = av_maker.c benchmark.c chunk_sort.c disorder_metric.c ft_split.c \
       input_validator.c input_validator2.c libft_utils.c libft_utils2.c \
       list_utils.c swap.c parsing_input.c push_swap.c mem_manage.c \
-      radix_binary.c selection_sort.c push.c rotate.c reverse_rotate.c
+      radix_binary.c selection_sort.c push.c rotate.c reverse_rotate.c min_sort.c
 
 OBJ = $(SRC:.c=.o)
 
@@ -35,6 +35,6 @@ clean:
 fclean: clean
 	rm -f $(NAME) $(BONUS)
 
-re: fclean all bonus
+re: fclean all
 
 .PHONY: all clean fclean re bonus

@@ -6,7 +6,7 @@
 /*   By: oumouzgu <oumouzgu@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/23 14:40:21 by oumouzgu          #+#    #+#             */
-/*   Updated: 2026/12/26 14:50:33 by oumouzgu         ###   ########.fr       */
+/*   Updated: 2026/12/28 15:20:13 by oumouzgu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -69,6 +69,8 @@ void	checker(t_list **a, t_list **b)
 			break ;
 		if (!is_op_2(line, a, b))
 		{
+			if (*b)
+				ft_lstclear(b);
 			ft_putstr_fd("Error\n", 2);
 			free(line);
 			return ;
@@ -78,7 +80,11 @@ void	checker(t_list **a, t_list **b)
 	if (is_sorted(*a, *b))
 		ft_putstr_fd("OK\n", 1);
 	else
+	{
+		if (*b)
+			ft_lstclear(b);
 		ft_putstr_fd("KO\n", 1);
+	}
 }
 
 int	main(int ac, char **av)

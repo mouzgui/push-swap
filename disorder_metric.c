@@ -6,7 +6,7 @@
 /*   By: oumouzgu <oumouzgu@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 14:44:07 by chel-bou          #+#    #+#             */
-/*   Updated: 2026/12/24 12:45:42 by oumouzgu         ###   ########.fr       */
+/*   Updated: 2026/12/30 14:37:10 by oumouzgu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,6 +22,8 @@ float	disorder_calculator(t_list *a)
 	i = a;
 	mistakes = 0;
 	total_pairs = 0;
+	if (!i->next)
+		return (0);
 	while (i)
 	{
 		j = i->next;

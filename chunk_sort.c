@@ -6,7 +6,7 @@
 /*   By: oumouzgu <oumouzgu@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/20 17:31:18 by oumouzgu          #+#    #+#             */
-/*   Updated: 2026/12/24 16:20:04 by oumouzgu         ###   ########.fr       */
+/*   Updated: 2026/12/30 19:59:00 by oumouzgu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -93,9 +93,14 @@ void	chunk_sort(t_list **a, t_list **b, t_bench *bench)
 	int		tmp;
 	t_chunk	c;
 
+	c.size = ft_lst_size(*a);
+	if (c.size <= 5)
+	{
+		min_sort(a, b, bench);
+		return ;
+	}
 	chunk_count = 0;
 	get_rank(*a);
-	c.size = ft_lst_size(*a);
 	chunks = square(c.size);
 	chunk_size = c.size / chunks;
 	tmp = c.size;
