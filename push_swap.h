@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
-/*                                                       :::      ::::::::    */
-/*   push_swap.h                                       :+:      :+:    :+:    */
-/*                                                   +:+ +:+         +:+      */
-/*   By: oumouzgu <oumouzgu@student.1337.ma>       #+#  +:+       +#+         */
-/*                                               +#+#+#+#+#+   +#+            */
-/*   Created: 2026/12/02 10:40:04 by oumouzgu         #+#    #+#              */
-/*   Updated: 2027/01/01 17:35:40 by oumouzgu        ###   ########.fr        */
+/*                                                        :::      ::::::::   */
+/*   push_swap.h                                        :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: oumouzgu <oumouzgu@student.1337.ma>        +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/12/02 10:40:04 by oumouzgu          #+#    #+#             */
+/*   Updated: 2027/01/01 18:00:56 by oumouzgu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -122,7 +122,6 @@ int		get_max_index(t_list *b);
 float	disorder_calculator(t_list *a);
 
 /* Sorting strategies */
-void	pick_algo(int *mode, t_list **a, t_list **b, t_bench *bench);
 void	min_sort(t_list **a, t_list **b, t_bench *bench);
 void	selection_sort(t_list **a, t_list **b, t_bench *bench);
 void	chunk_sort(t_list **a, t_list **b, t_bench *bench);
