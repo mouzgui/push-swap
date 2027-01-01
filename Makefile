@@ -1,7 +1,7 @@
 NAME= push_swap
 BONUS=checker
 CC= cc 
-CFLAGS= -Wall -Werror -Wextra -g
+CFLAGS= -Wall -Werror -Wextra
 
 SRC = av_maker.c benchmark.c chunk_sort.c disorder_metric.c ft_split.c \
       input_validator.c input_validator2.c libft_utils.c libft_utils2.c \
