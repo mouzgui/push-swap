@@ -6,7 +6,7 @@
 /*   By: oumouzgu <oumouzgu@student.1337.ma>       #+#  +:+       +#+         */
 /*                                               +#+#+#+#+#+   +#+            */
 /*   Created: 2026/12/23 17:26:37 by oumouzgu         #+#    #+#              */
-/*   Updated: 2027/01/01 13:57:31 by oumouzgu        ###   ########.fr        */
+/*   Updated: 2027/01/01 17:28:46 by oumouzgu        ###   ########.fr        */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -29,12 +29,9 @@ void	rrr(t_list **a, t_list **b, t_bench *bench)
 {
 	reverse_rotate(a);
 	reverse_rotate(b);
-	if (bench)
-	{
-		bench->total++;
-		bench->ops.rra++;
-		bench->ops.rrb++;
-	}
+	bench->total++;
+	bench->ops.rra++;
+	bench->ops.rrb++;
 	ft_write(1, "rrr\n", 4);
 }
 
@@ -42,20 +39,14 @@ void	rra(t_list **a, t_bench *bench)
 {
 	reverse_rotate(a);
 	ft_write(1, "rra\n", 4);
-	if (bench)
-	{
-		bench->total++;
-		bench->ops.rra++;
-	}
+	bench->total++;
+	bench->ops.rra++;
 }
 
 void	rrb(t_list **b, t_bench *bench)
 {
 	reverse_rotate(b);
 	ft_write(1, "rrb\n", 4);
-	if (bench)
-	{
-		bench->total++;
-		bench->ops.rrb++;
-	}
+	bench->total++;
+	bench->ops.rrb++;
 }

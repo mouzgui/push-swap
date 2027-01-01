@@ -6,13 +6,13 @@
 /*   By: oumouzgu <oumouzgu@student.1337.ma>       #+#  +:+       +#+         */
 /*                                               +#+#+#+#+#+   +#+            */
 /*   Created: 2026/12/18 10:01:42 by oumouzgu         #+#    #+#              */
-/*   Updated: 2027/01/01 15:23:58 by oumouzgu        ###   ########.fr        */
+/*   Updated: 2027/01/01 17:20:32 by oumouzgu        ###   ########.fr        */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-void	disorder_displayer(float disorder)
+static void	disorder_displayer(float disorder)
 {
 	int	res;
 	int	remainder;
@@ -28,7 +28,7 @@ void	disorder_displayer(float disorder)
 	ft_putstr_fd("%\n", 2);
 }
 
-void	strategy_adaptive(int *mode, float *disorder)
+static void	strategy_adaptive(int *mode, float *disorder)
 {
 	if (*mode == 1)
 		ft_putstr_fd("[bench] strategy:  Simple / O(n2)\n", 2);
@@ -48,7 +48,7 @@ void	strategy_adaptive(int *mode, float *disorder)
 	}
 }
 
-void	display_ops(t_bench bench)
+static void	display_ops(t_bench bench)
 {
 	ft_putstr_fd("[bench] total_ops: ", 2);
 	ft_putnbr_fd(bench.total, 2);

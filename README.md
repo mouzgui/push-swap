@@ -147,4 +147,4 @@ Both of us implemented and reviewed parsing, validation, memory management, stac
 
 ### AI use
 
-We used AI to review the existing source against the subject, run small-stack and invalid-input tests, and draft this README. We designed and implemented the project code ourselves.
+We used AI to run small-stack and invalid-input tests, and draft this README. We designed and implemented the project code ourselves.

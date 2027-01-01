@@ -1,18 +1,18 @@
 /* ************************************************************************** */
 /*                                                                            */
-/*                                                        :::      ::::::::   */
-/*   gnl.c                                              :+:      :+:    :+:   */
-/*                                                    +:+ +:+         +:+     */
-/*   By: oumouzgu <oumouzgu@student.1337.ma>        +#+  +:+       +#+        */
-/*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/12/31 14:44:15 by oumouzgu          #+#    #+#             */
-/*   Updated: 2026/12/31 20:45:53 by oumouzgu         ###   ########.fr       */
+/*                                                       :::      ::::::::    */
+/*   gnl.c                                             :+:      :+:    :+:    */
+/*                                                   +:+ +:+         +:+      */
+/*   By: oumouzgu <oumouzgu@student.1337.ma>       #+#  +:+       +#+         */
+/*                                               +#+#+#+#+#+   +#+            */
+/*   Created: 2026/12/31 14:44:15 by oumouzgu         #+#    #+#              */
+/*   Updated: 2027/01/01 17:19:38 by oumouzgu        ###   ########.fr        */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "gnl.h"
 
-int	read_to_stash(char **stash, int fd)
+static int	read_to_stash(char **stash, int fd)
 {
 	char	*buffer;
 	char	*new_stash;
@@ -37,7 +37,7 @@ int	read_to_stash(char **stash, int fd)
 	return (0);
 }
 
-char	*extract_line(char *stash)
+static char	*extract_line(char *stash)
 {
 	char	*line;
 	char	*newline;
@@ -64,7 +64,7 @@ char	*extract_line(char *stash)
 	return (line);
 }
 
-int	update_stash(char **stash)
+static int	update_stash(char **stash)
 {
 	char	*newline;
 	char	*new_stash;
@@ -88,7 +88,7 @@ int	update_stash(char **stash)
 	return (0);
 }
 
-char	*free_stash(char **stash)
+static char	*free_stash(char **stash)
 {
 	free(*stash);
 	*stash = NULL;

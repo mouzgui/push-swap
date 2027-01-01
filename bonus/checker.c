@@ -6,14 +6,13 @@
 /*   By: oumouzgu <oumouzgu@student.1337.ma>       #+#  +:+       +#+         */
 /*                                               +#+#+#+#+#+   +#+            */
 /*   Created: 2026/12/23 14:40:21 by oumouzgu         #+#    #+#              */
-/*   Updated: 2027/01/01 14:49:49 by oumouzgu        ###   ########.fr        */
+/*   Updated: 2027/01/01 17:18:57 by oumouzgu        ###   ########.fr        */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "checker.h"
-#include "string.h"
 
-int	is_op(char *line, t_list **a, t_list **b)
+static int	is_op(char *line, t_list **a, t_list **b)
 {
 	if (!ft_strcmp(line, "pa\n"))
 		push_stack(b, a);
@@ -33,7 +32,7 @@ int	is_op(char *line, t_list **a, t_list **b)
 	return (1);
 }
 
-int	is_op_2(char *line, t_list **a, t_list **b)
+static int	is_op_2(char *line, t_list **a, t_list **b)
 {
 	if (!ft_strcmp(line, "ra\n"))
 		rotate(a);
@@ -58,7 +57,7 @@ int	is_op_2(char *line, t_list **a, t_list **b)
 	return (1);
 }
 
-void	checker(t_list **a, t_list **b)
+static void	checker(t_list **a, t_list **b)
 {
 	char	*line;
 

@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
-/*                                                        :::      ::::::::   */
-/*   disorder_metric.c                                  :+:      :+:    :+:   */
-/*                                                    +:+ +:+         +:+     */
-/*   By: oumouzgu <oumouzgu@student.1337.ma>        +#+  +:+       +#+        */
-/*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/12/03 14:44:07 by chel-bou          #+#    #+#             */
-/*   Updated: 2026/12/30 14:37:10 by oumouzgu         ###   ########.fr       */
+/*                                                       :::      ::::::::    */
+/*   disorder_metric.c                                 :+:      :+:    :+:    */
+/*                                                   +:+ +:+         +:+      */
+/*   By: oumouzgu <oumouzgu@student.1337.ma>       #+#  +:+       +#+         */
+/*                                               +#+#+#+#+#+   +#+            */
+/*   Created: 2026/12/03 14:44:07 by oumouzgu         #+#    #+#              */
+/*   Updated: 2027/01/01 17:21:14 by oumouzgu        ###   ########.fr        */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -36,5 +36,5 @@ float	disorder_calculator(t_list *a)
 		}
 		i = i->next;
 	}
-	return ((float)mistakes / (float)total_pairs);
+	return ((float) mistakes / (float) total_pairs);
 }
