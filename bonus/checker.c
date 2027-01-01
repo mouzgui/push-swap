@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
-/*                                                        :::      ::::::::   */
-/*   checker.c                                          :+:      :+:    :+:   */
-/*                                                    +:+ +:+         +:+     */
-/*   By: oumouzgu <oumouzgu@student.1337.ma>        +#+  +:+       +#+        */
-/*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/12/23 14:40:21 by oumouzgu          #+#    #+#             */
-/*   Updated: 2026/12/31 20:40:55 by oumouzgu         ###   ########.fr       */
+/*                                                       :::      ::::::::    */
+/*   checker.c                                         :+:      :+:    :+:    */
+/*                                                   +:+ +:+         +:+      */
+/*   By: oumouzgu <oumouzgu@student.1337.ma>       #+#  +:+       +#+         */
+/*                                               +#+#+#+#+#+   +#+            */
+/*   Created: 2026/12/23 14:40:21 by oumouzgu         #+#    #+#              */
+/*   Updated: 2027/01/01 14:05:23 by oumouzgu        ###   ########.fr        */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -93,7 +93,7 @@ int	main(int ac, char **av)
 	t_list	*b;
 	char	**argv;
 
-	(void)ac;
+	(void) ac;
 	argv = array_maker(av);
 	b = NULL;
 	if (!argv)
@@ -110,5 +110,5 @@ int	main(int ac, char **av)
 	checker(&a, &b);
 	ft_lstclear(&a);
 	clear_all(argv);
-	return (0);
+	return (write_status(0));
 }

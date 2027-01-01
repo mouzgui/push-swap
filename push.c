@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
-/*                                                        :::      ::::::::   */
-/*   push.c                                             :+:      :+:    :+:   */
-/*                                                    +:+ +:+         +:+     */
-/*   By: oumouzgu <oumouzgu@student.1337.ma>        +#+  +:+       +#+        */
-/*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/12/23 17:23:54 by oumouzgu          #+#    #+#             */
-/*   Updated: 2026/12/24 12:47:25 by oumouzgu         ###   ########.fr       */
+/*                                                       :::      ::::::::    */
+/*   push.c                                            :+:      :+:    :+:    */
+/*                                                   +:+ +:+         +:+      */
+/*   By: oumouzgu <oumouzgu@student.1337.ma>       #+#  +:+       +#+         */
+/*                                               +#+#+#+#+#+   +#+            */
+/*   Created: 2026/12/23 17:23:54 by oumouzgu         #+#    #+#              */
+/*   Updated: 2027/01/01 13:57:15 by oumouzgu        ###   ########.fr        */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -35,7 +35,7 @@ void	push_stack(t_list **to_push, t_list **receiver)
 void	pa(t_list **a, t_list **b, t_bench *bench)
 {
 	push_stack(b, a);
-	write(1, "pa\n", 3);
+	ft_write(1, "pa\n", 3);
 	if (bench)
 	{
 		bench->total++;
@@ -46,7 +46,7 @@ void	pa(t_list **a, t_list **b, t_bench *bench)
 void	pb(t_list **a, t_list **b, t_bench *bench)
 {
 	push_stack(a, b);
-	write(1, "pb\n", 3);
+	ft_write(1, "pb\n", 3);
 	if (bench)
 	{
 		bench->total++;

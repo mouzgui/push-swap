@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
-/*                                                        :::      ::::::::   */
-/*   reverse_rotate.c                                   :+:      :+:    :+:   */
-/*                                                    +:+ +:+         +:+     */
-/*   By: oumouzgu <oumouzgu@student.1337.ma>        +#+  +:+       +#+        */
-/*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/12/23 17:26:37 by oumouzgu          #+#    #+#             */
-/*   Updated: 2026/12/24 12:45:12 by oumouzgu         ###   ########.fr       */
+/*                                                       :::      ::::::::    */
+/*   reverse_rotate.c                                  :+:      :+:    :+:    */
+/*                                                   +:+ +:+         +:+      */
+/*   By: oumouzgu <oumouzgu@student.1337.ma>       #+#  +:+       +#+         */
+/*                                               +#+#+#+#+#+   +#+            */
+/*   Created: 2026/12/23 17:26:37 by oumouzgu         #+#    #+#              */
+/*   Updated: 2027/01/01 13:57:31 by oumouzgu        ###   ########.fr        */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -35,13 +35,13 @@ void	rrr(t_list **a, t_list **b, t_bench *bench)
 		bench->ops.rra++;
 		bench->ops.rrb++;
 	}
-	write(1, "rrr\n", 4);
+	ft_write(1, "rrr\n", 4);
 }
 
 void	rra(t_list **a, t_bench *bench)
 {
 	reverse_rotate(a);
-	write(1, "rra\n", 4);
+	ft_write(1, "rra\n", 4);
 	if (bench)
 	{
 		bench->total++;
@@ -52,7 +52,7 @@ void	rra(t_list **a, t_bench *bench)
 void	rrb(t_list **b, t_bench *bench)
 {
 	reverse_rotate(b);
-	write(1, "rrb\n", 4);
+	ft_write(1, "rrb\n", 4);
 	if (bench)
 	{
 		bench->total++;

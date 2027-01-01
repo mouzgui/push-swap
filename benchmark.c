@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
-/*                                                        :::      ::::::::   */
-/*   benchmark.c                                        :+:      :+:    :+:   */
-/*                                                    +:+ +:+         +:+     */
-/*   By: oumouzgu <oumouzgu@student.1337.ma>        +#+  +:+       +#+        */
-/*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/12/18 10:01:42 by oumouzgu          #+#    #+#             */
-/*   Updated: 2026/12/31 20:40:31 by oumouzgu         ###   ########.fr       */
+/*                                                       :::      ::::::::    */
+/*   benchmark.c                                       :+:      :+:    :+:    */
+/*                                                   +:+ +:+         +:+      */
+/*   By: oumouzgu <oumouzgu@student.1337.ma>       #+#  +:+       +#+         */
+/*                                               +#+#+#+#+#+   +#+            */
+/*   Created: 2026/12/18 10:01:42 by oumouzgu         #+#    #+#              */
+/*   Updated: 2027/01/01 13:56:46 by oumouzgu        ###   ########.fr        */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,11 +21,11 @@ void	disorder_displayer(float disorder)
 	remainder = (int)(disorder * 10000) % 100;
 	ft_putstr_fd("[bench] disorder: ", 2);
 	ft_putnbr_fd(res, 2);
-	write(2, ".", 1);
+	ft_putstr_fd(".", 2);
 	if (remainder < 10)
-		write(2, "0", 1);
+		ft_putstr_fd("0", 2);
 	ft_putnbr_fd(remainder, 2);
-	write(2, "%\n", 2);
+	ft_putstr_fd("%\n", 2);
 }
 
 void	strategy_adaptive(t_list *a, int *mode, float *disorder)
@@ -77,7 +77,7 @@ void	display_ops(t_bench bench)
 	ft_putnbr_fd(bench.ops.rrb, 2);
 	ft_putstr_fd(" rrr:	", 2);
 	ft_putnbr_fd(bench.ops.rrr, 2);
-	write(2, "\n", 1);
+	ft_putstr_fd("\n", 2);
 }
 
 void	bench_displayer(t_list *a, t_bench bench, int *mode, float disorder)

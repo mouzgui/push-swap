@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
-/*                                                        :::      ::::::::   */
-/*   swap.c                                             :+:      :+:    :+:   */
-/*                                                    +:+ +:+         +:+     */
-/*   By: oumouzgu <oumouzgu@student.1337.ma>        +#+  +:+       +#+        */
-/*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/12/02 12:00:10 by oumouzgu          #+#    #+#             */
-/*   Updated: 2026/12/24 12:45:03 by oumouzgu         ###   ########.fr       */
+/*                                                       :::      ::::::::    */
+/*   swap.c                                            :+:      :+:    :+:    */
+/*                                                   +:+ +:+         +:+      */
+/*   By: oumouzgu <oumouzgu@student.1337.ma>       #+#  +:+       +#+         */
+/*                                               +#+#+#+#+#+   +#+            */
+/*   Created: 2026/12/02 12:00:10 by oumouzgu         #+#    #+#              */
+/*   Updated: 2027/01/01 13:57:58 by oumouzgu        ###   ########.fr        */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -43,13 +43,13 @@ void	sa(t_list *a, t_bench *bench)
 		bench->total++;
 		bench->ops.sa++;
 	}
-	write(1, "sa\n", 3);
+	ft_write(1, "sa\n", 3);
 }
 
 void	sb(t_list *b, t_bench *bench)
 {
 	swap_stack(b);
-	write(1, "sb\n", 3);
+	ft_write(1, "sb\n", 3);
 	if (bench)
 	{
 		bench->total++;
@@ -61,7 +61,7 @@ void	ss(t_list *a, t_list *b, t_bench *bench)
 {
 	swap_stack(a);
 	swap_stack(b);
-	write(1, "ss\n", 3);
+	ft_write(1, "ss\n", 3);
 	if (bench)
 	{
 		bench->total++;
