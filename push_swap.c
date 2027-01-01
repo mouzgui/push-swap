@@ -6,7 +6,7 @@
 /*   By: oumouzgu <oumouzgu@student.1337.ma>       #+#  +:+       +#+         */
 /*                                               +#+#+#+#+#+   +#+            */
 /*   Created: 2026/12/21 14:23:27 by oumouzgu         #+#    #+#              */
-/*   Updated: 2027/01/01 14:00:07 by oumouzgu        ###   ########.fr        */
+/*   Updated: 2027/01/01 15:25:20 by oumouzgu        ###   ########.fr        */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -50,7 +50,7 @@ static void	run(char **av, t_list **a, int mode)
 	if (!is_sorted(*a, b))
 		pick_algo(&mode, a, &b, &bench);
 	if (validate_bench(av))
-		bench_displayer(*a, bench, &mode, disorder);
+		bench_displayer(bench, &mode, disorder);
 }
 
 int	main(int ac, char **av)
@@ -76,5 +76,7 @@ int	main(int ac, char **av)
 	run(argv, &a, mode);
 	ft_lstclear(&a);
 	clear_all(argv);
-	return (write_status(0));
+	if (write_status(0))
+		write(2, "Error\n", 6);
+	return (0);
 }

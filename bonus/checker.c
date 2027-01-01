@@ -6,7 +6,7 @@
 /*   By: oumouzgu <oumouzgu@student.1337.ma>       #+#  +:+       +#+         */
 /*                                               +#+#+#+#+#+   +#+            */
 /*   Created: 2026/12/23 14:40:21 by oumouzgu         #+#    #+#              */
-/*   Updated: 2027/01/01 14:05:23 by oumouzgu        ###   ########.fr        */
+/*   Updated: 2027/01/01 14:49:49 by oumouzgu        ###   ########.fr        */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -110,5 +110,7 @@ int	main(int ac, char **av)
 	checker(&a, &b);
 	ft_lstclear(&a);
 	clear_all(argv);
-	return (write_status(0));
+	if (write_status(0))
+		write(2, "Error\n", 6);
+	return (0);
 }

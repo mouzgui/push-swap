@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
-/*                                                        :::      ::::::::   */
-/*   radix_binary.c                                     :+:      :+:    :+:   */
-/*                                                    +:+ +:+         +:+     */
-/*   By: oumouzgu <oumouzgu@student.1337.ma>        +#+  +:+       +#+        */
-/*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/12/17 12:14:32 by oumouzgu          #+#    #+#             */
-/*   Updated: 2026/12/31 17:10:55 by oumouzgu         ###   ########.fr       */
+/*                                                       :::      ::::::::    */
+/*   radix_binary.c                                    :+:      :+:    :+:    */
+/*                                                   +:+ +:+         +:+      */
+/*   By: oumouzgu <oumouzgu@student.1337.ma>       #+#  +:+       +#+         */
+/*                                               +#+#+#+#+#+   +#+            */
+/*   Created: 2026/12/17 12:14:32 by oumouzgu         #+#    #+#              */
+/*   Updated: 2027/01/01 15:25:27 by oumouzgu        ###   ########.fr        */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -97,6 +97,11 @@ void	radix_sort(t_list **a, t_list **b, t_bench *bench)
 	get_rank(*a);
 	i = 0;
 	bits = count_digit(size);
+	if (size <= 5)
+	{
+		min_sort(a, b, bench);
+		return ;
+	}
 	while (i < bits)
 	{
 		shufl_stack_a(a, b, bench, i);

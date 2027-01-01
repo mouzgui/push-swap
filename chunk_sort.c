@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
-/*                                                        :::      ::::::::   */
-/*   chunk_sort.c                                       :+:      :+:    :+:   */
-/*                                                    +:+ +:+         +:+     */
-/*   By: oumouzgu <oumouzgu@student.1337.ma>        +#+  +:+       +#+        */
-/*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/12/20 17:31:18 by oumouzgu          #+#    #+#             */
-/*   Updated: 2026/12/31 16:42:28 by oumouzgu         ###   ########.fr       */
+/*                                                       :::      ::::::::    */
+/*   chunk_sort.c                                      :+:      :+:    :+:    */
+/*                                                   +:+ +:+         +:+      */
+/*   By: oumouzgu <oumouzgu@student.1337.ma>       #+#  +:+       +#+         */
+/*                                               +#+#+#+#+#+   +#+            */
+/*   Created: 2026/12/20 17:31:18 by oumouzgu         #+#    #+#              */
+/*   Updated: 2027/01/01 15:25:11 by oumouzgu        ###   ########.fr        */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -91,6 +91,11 @@ void	chunk_sort(t_list **a, t_list **b, t_bench *bench)
 	t_chunk	c;
 
 	c.size = ft_lst_size(*a);
+	if (c.size <= 5)
+	{
+		min_sort(a, b, bench);
+		return ;
+	}
 	c.chunk_count = 0;
 	get_rank(*a);
 	c.chunks = square(c.size);
