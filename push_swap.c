@@ -1,18 +1,18 @@
 /* ************************************************************************** */
 /*                                                                            */
-/*                                                       :::      ::::::::    */
-/*   push_swap.c                                       :+:      :+:    :+:    */
-/*                                                   +:+ +:+         +:+      */
-/*   By: oumouzgu <oumouzgu@student.1337.ma>       #+#  +:+       +#+         */
-/*                                               +#+#+#+#+#+   +#+            */
-/*   Created: 2026/12/21 14:23:27 by oumouzgu         #+#    #+#              */
-/*   Updated: 2027/01/01 15:25:20 by oumouzgu        ###   ########.fr        */
+/*                                                        :::      ::::::::   */
+/*   push_swap.c                                        :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: oumouzgu <oumouzgu@student.1337.ma>        +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/12/21 14:23:27 by oumouzgu          #+#    #+#             */
+/*   Updated: 2027/01/01 17:58:32 by oumouzgu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-void	pick_algo(int *mode, t_list **a, t_list **b, t_bench *bench)
+static void	pick_algo(int *mode, t_list **a, t_list **b, t_bench *bench)
 {
 	float	disorder;
 	int		size;

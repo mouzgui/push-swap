@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
-/*                                                       :::      ::::::::    */
-/*   radix_binary.c                                    :+:      :+:    :+:    */
-/*                                                   +:+ +:+         +:+      */
-/*   By: oumouzgu <oumouzgu@student.1337.ma>       #+#  +:+       +#+         */
-/*                                               +#+#+#+#+#+   +#+            */
-/*   Created: 2026/12/17 12:14:32 by oumouzgu         #+#    #+#              */
-/*   Updated: 2027/01/01 15:25:27 by oumouzgu        ###   ########.fr        */
+/*                                                        :::      ::::::::   */
+/*   radix_binary.c                                     :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: oumouzgu <oumouzgu@student.1337.ma>        +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/12/17 12:14:32 by oumouzgu          #+#    #+#             */
+/*   Updated: 2027/01/01 17:47:52 by oumouzgu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -36,7 +36,7 @@ void	get_rank(t_list *a)
 	}
 }
 
-void	shufl_stack_a(t_list **a, t_list **b, t_bench *bench, int count)
+static void	shufl_stack_a(t_list **a, t_list **b, t_bench *bench, int count)
 {
 	int	i;
 	int	bit;
@@ -55,7 +55,7 @@ void	shufl_stack_a(t_list **a, t_list **b, t_bench *bench, int count)
 	}
 }
 
-void	shufl_stack_b(t_list **a, t_list **b, t_bench *bench, int count)
+static void	shufl_stack_b(t_list **a, t_list **b, t_bench *bench, int count)
 {
 	int	i;
 	int	bit;
@@ -74,7 +74,7 @@ void	shufl_stack_b(t_list **a, t_list **b, t_bench *bench, int count)
 	}
 }
 
-int	count_digit(int size)
+static	int	count_digit(int size)
 {
 	int	res;
 
