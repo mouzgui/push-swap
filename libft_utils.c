@@ -1,46 +1,22 @@
 /* ************************************************************************** */
 /*                                                                            */
-/*                                                        :::      ::::::::   */
-/*   libft_utils.c                                      :+:      :+:    :+:   */
-/*                                                    +:+ +:+         +:+     */
-/*   By: chel-bou <chel-bou@student.1337.ma>        +#+  +:+       +#+        */
-/*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/12/02 11:27:44 by oumouzgu          #+#    #+#             */
-/*   Updated: 2026/12/19 11:13:51 by chel-bou         ###   ########.fr       */
+/*                                                       :::      ::::::::    */
+/*   libft_utils.c                                     :+:      :+:    :+:    */
+/*                                                   +:+ +:+         +:+      */
+/*   By: oumouzgu <oumouzgu@student.1337.ma>       #+#  +:+       +#+         */
+/*                                               +#+#+#+#+#+   +#+            */
+/*   Created: 2026/12/02 11:27:44 by oumouzgu         #+#    #+#              */
+/*   Updated: 2027/01/01 17:22:38 by oumouzgu        ###   ########.fr        */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-char	*ft_strdup(const char *s)
-{
-	size_t	i;
-	size_t	j;
-	char	*dst;
-
-	if (!s)
-		return (NULL);
-	i = 0;
-	j = 0;
-	while (s[i])
-		i++;
-	dst = malloc(i + 1);
-	if (!dst)
-		return (NULL);
-	while (j < i)
-	{
-		dst[j] = s[j];
-		j++;
-	}
-	dst[j] = '\0';
-	return (dst);
-}
-
 int	ft_atoi(char *s)
 {
-	int i;
-	int res;
-	int sign;
+	int		i;
+	long	res;
+	int		sign;
 
 	i = 0;
 	sign = 1;
@@ -58,9 +34,10 @@ int	ft_atoi(char *s)
 		res = (res * 10) + s[i] - '0';
 		i++;
 	}
-	return (res * sign);
+	return ((int)(res * sign));
 }
-int ft_strstr(char *buffer, char *to_find)
+
+int	ft_strstr(char *buffer, char *to_find)
 {
 	int	i;
 	int	j;
@@ -81,7 +58,7 @@ int ft_strstr(char *buffer, char *to_find)
 	return (0);
 }
 
-size_t	ft_strlen(const char *s)
+size_t	ft_mylen(const char *s)
 {
 	size_t	i;
 
@@ -89,18 +66,6 @@ size_t	ft_strlen(const char *s)
 	while (s[i])
 		i++;
 	return (i);
-}
-
-void	ft_putstr(char *s)
-{
-	unsigned int	i;
-
-	i = 0;
-	while (s[i])
-	{
-		write(2, &s[i], 1);
-		i++;
-	}
 }
 
 int	ft_isdigit(int c)

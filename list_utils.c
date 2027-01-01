@@ -1,25 +1,16 @@
 /* ************************************************************************** */
 /*                                                                            */
-/*                                                        :::      ::::::::   */
-/*   list_utils.c                                       :+:      :+:    :+:   */
-/*                                                    +:+ +:+         +:+     */
-/*   By: chel-bou <chel-bou@student.1337.ma>        +#+  +:+       +#+        */
-/*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/12/02 11:14:09 by oumouzgu          #+#    #+#             */
-/*   Updated: 2026/12/19 11:12:44 by chel-bou         ###   ########.fr       */
+/*                                                       :::      ::::::::    */
+/*   list_utils.c                                      :+:      :+:    :+:    */
+/*                                                   +:+ +:+         +:+      */
+/*   By: oumouzgu <oumouzgu@student.1337.ma>       #+#  +:+       +#+         */
+/*                                               +#+#+#+#+#+   +#+            */
+/*   Created: 2026/12/02 11:14:09 by oumouzgu         #+#    #+#              */
+/*   Updated: 2027/01/01 17:36:43 by oumouzgu        ###   ########.fr        */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
-
-void	print_list(t_list *lst)
-{
-	while (lst)
-	{
-		printf("%d ", lst->content);
-		lst = lst->next;
-	}
-}
 
 t_list	*ft_lstnew(int a)
 {
@@ -62,6 +53,7 @@ int	ft_lst_size(t_list *lst)
 	}
 	return (count);
 }
+
 t_list	*ft_lst_last(t_list *lst)
 {
 	if (!lst)
@@ -78,11 +70,12 @@ void	ft_lstadd_front(t_list **lst, t_list *new)
 	if (!*lst)
 	{
 		*lst = new;
-		(*lst)->next = NULL;
 		(*lst)->prev = NULL;
+		(*lst)->next = NULL;
 		return ;
 	}
 	new->next = *lst;
 	(*lst)->prev = new;
 	(*lst) = new;
+	(*lst)->prev = NULL;
 }

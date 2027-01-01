@@ -3,77 +3,62 @@
 /*                                                        :::      ::::::::   */
 /*   selection_sort.c                                   :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: chel-bou <chel-bou@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: oumouzgu <oumouzgu@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/12/12 13:55:50 by oumouzgu          #+#    #+#             */
-/*   Updated: 2026/12/19 11:14:53 by chel-bou         ###   ########.fr       */
+/*   Created: 2026/12/19 17:35:34 by oumouzgu          #+#    #+#             */
+/*   Updated: 2026/12/31 20:42:01 by oumouzgu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-int get_min_index(t_list *lst)
+int	get_min_index(t_list *a)
 {
-	int	index;
-	int min;
 	int	i;
+	int	min;
+	int	index;
 
-	index = 0;
 	i = 0;
-	min = lst -> content;
-	while (lst)
+	index = 0;
+	min = a->content;
+	while (a)
 	{
-		if (lst -> content < min)
+		if (min > a->content)
 		{
+			min = a->content;
 			index = i;
-			min = lst -> content;
 		}
-		lst = lst -> next;
+		a = a->next;
 		i++;
 	}
 	return (index);
 }
-void selection_sort(t_list **a, t_list **b)
+
+void	selection_sort(t_list **a, t_list **b, t_bench *bench)
 {
 	int	size;
-	int min_index;
+	int	min_index;
 
 	size = ft_lst_size(*a);
-	while (size > 0)
+	if (size <= 5)
+	{
+		min_sort(a, b, bench);
+		return ;
+	}
+	while (size > 1 && !is_sorted(*a, *b))
 	{
 		min_index = get_min_index(*a);
 		if (min_index >= size / 2)
 		{
 			while (min_index++ < size)
-				rra(a);
+				rra(a, bench);
 		}
 		else
-		{
 			while (min_index-- > 0)
-				ra(a);
-		}
-		pb(a, b);
+				ra(a, bench);
+		pb(a, b, bench);
 		size--;
 	}
 	while (*b)
-		pa(a, b);
+		pa(a, b, bench);
 }
-
-
-// int main(int ac, char **av)
-// {
-// 	t_list *b;
-// 	t_list *lst;
-// 	(void) ac;
-
-// 	b = NULL;
-// 	char **final = array_maker(av);
-// 	lst = fill_stack_a(final);
-
-// 	selection_sort(&lst, &b);
-
-// 	print_list(lst);
-
-// 	split_cleaner(final);
-// 	return (0);
-// }

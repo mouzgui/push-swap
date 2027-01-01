@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ft_split.c                                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: chel-bou <chel-bou@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: oumouzgu <oumouzgu@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/07 19:30:31 by oumouzgu          #+#    #+#             */
-/*   Updated: 2026/12/19 11:13:12 by chel-bou         ###   ########.fr       */
+/*   Updated: 2026/12/31 14:25:38 by oumouzgu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -58,15 +58,20 @@ static char	*fill_buffer(int start, int end, const char *s)
 		start++;
 	}
 	buffer[i] = '\0';
+	if (buffer[0] == 0)
+	{
+		free(buffer);
+		buffer = NULL;
+	}
 	return (buffer);
 }
 
 static char	**fill_arr(const char *s, char c, char **arr)
 {
-	int		start;
-	int		end;
-	int		j;
-	int		i;
+	int	start;
+	int	end;
+	int	j;
+	int	i;
 
 	j = 0;
 	i = 0;

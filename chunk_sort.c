@@ -1,67 +1,41 @@
 /* ************************************************************************** */
 /*                                                                            */
-/*                                                        :::      ::::::::   */
-/*   chunk_sort.c                                       :+:      :+:    :+:   */
-/*                                                    +:+ +:+         +:+     */
-/*   By: chel-bou <chel-bou@student.1337.ma>        +#+  +:+       +#+        */
-/*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/12/14 14:22:21 by chel-bou          #+#    #+#             */
-/*   Updated: 2026/12/18 10:37:02 by chel-bou         ###   ########.fr       */
+/*                                                       :::      ::::::::    */
+/*   chunk_sort.c                                      :+:      :+:    :+:    */
+/*                                                   +:+ +:+         +:+      */
+/*   By: oumouzgu <oumouzgu@student.1337.ma>       #+#  +:+       +#+         */
+/*                                               +#+#+#+#+#+   +#+            */
+/*   Created: 2026/12/20 17:31:18 by oumouzgu         #+#    #+#              */
+/*   Updated: 2027/01/01 15:25:11 by oumouzgu        ###   ########.fr        */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-int	ft_sqrt(int n)
+static int	square(int size)
 {
 	int	i;
 
 	i = 0;
-	while (i * i <= n)
+	while (i * i <= size)
 		i++;
 	return (i);
 }
 
-void	get_rank(t_list **a)
+int	get_max_index(t_list *b)
 {
-	t_list	*i;
-	t_list	*j;
-	int		count;
-
-	if (!a || !*a)
-		return ;
-	i = *a;
-	while (i)
-	{
-		j = *a;
-		count = 0;
-		while (j)
-		{
-			if (i->content > j->content)
-				count++;
-			j = j->next;
-		}
-		i->rank = count;
-		i = i->next;
-	}
-}
-
-int	get_max_index(t_list *b, int size)
-{
-	int	max;
-	int	index;
 	int	i;
+	int	index;
+	int	max;
 
-	if (!b)
-		return (-1);
 	i = 0;
 	index = 0;
-	max = b->rank;
-	while (i < size && b)
+	max = b->content;
+	while (b)
 	{
-		if (b->rank > max)
+		if (b->content > max)
 		{
-			max = b->rank;
+			max = b->content;
 			index = i;
 		}
 		i++;
@@ -70,85 +44,71 @@ int	get_max_index(t_list *b, int size)
 	return (index);
 }
 
-void	push_max_to_a(t_list **a, t_list **b)
+static int	push_chunk(t_list **a, t_list **b, t_chunk c, t_bench *bench)
 {
-	int size;
-	int	max_index;
+	int	i;
+	int	tmp;
 
-	if (!b || !*b)
-		return ;
+	i = 0;
+	tmp = c.size;
+	while (i < c.size)
+	{
+		if ((*a)->rank >= c.min && (*a)->rank <= c.max)
+		{
+			tmp--;
+			pb(a, b, bench);
+		}
+		else
+			ra(a, bench);
+		i++;
+	}
+	return (tmp);
+}
+
+static void	from_b_to_a(t_list **a, t_list **b, t_bench *bench)
+{
+	int	max_index;
+	int	size;
+
 	size = ft_lst_size(*b);
-	max_index = get_max_index(*b, size);
+	max_index = get_max_index(*b);
 	if (max_index >= size / 2)
 	{
 		while (max_index++ < size)
-			rrb(b);
-    }
+			rrb(b, bench);
+	}
 	else
 	{
-    	while (max_index-- > 0)
-            rb(b);
+		while (max_index-- > 0)
+			rb(b, bench);
 	}
-	pa(a, b);
+	pa(a, b, bench);
 }
 
-void	push_chunk(t_list **a, t_list **b, int min, int chunk_size)
+void	chunk_sort(t_list **a, t_list **b, t_bench *bench)
 {
-	int	i;
-	int	count;
-	int	size;
+	int		tmp;
+	t_chunk	c;
 
-	i = 0;
-	count = 0;
-	size = ft_lst_size(*a);
-	while (i < size && *a && count < chunk_size)
+	c.size = ft_lst_size(*a);
+	if (c.size <= 5)
 	{
-		if ((*a)->rank >= min && (*a)->rank <= min + chunk_size - 1)
-		{
-			pb(a, b);
-			count++;
-		}
-		else
-			ra(a);
-		i++;
+		min_sort(a, b, bench);
+		return ;
 	}
-}
-
-void	chunk_sort(t_list **a, t_list **b)
-{
-	int size;
-	int	chunk_size;
-	int	chunk_index;
-	int	number_of_chunks;
-
-	get_rank(a);
-	size = ft_lst_size(*a);
-	number_of_chunks = ft_sqrt(size);
-	chunk_size = size / number_of_chunks;
-	chunk_index = 0;
-	while (chunk_index <= number_of_chunks)
+	c.chunk_count = 0;
+	get_rank(*a);
+	c.chunks = square(c.size);
+	c.chunk_size = c.size / c.chunks;
+	tmp = c.size;
+	while (*a)
 	{
-		push_chunk(a, b, chunk_index * chunk_size, chunk_size);
-		chunk_index++;
+		c.min = c.chunk_count * c.chunk_size;
+		c.max = c.min + c.chunk_size - 1;
+		c.size = tmp;
+		tmp = push_chunk(a, b, c, bench);
+		c.chunk_count++;
 	}
 	while (*b)
-		push_max_to_a(a, b);
-	// print_list(*a);
+		from_b_to_a(a, b, bench);
 }
-
-// int	main(int ac, char **av)
-// {
-// 	(void)ac;
-// 	t_list *a;
-// 	t_list *b;
-// 	char **tmp;
-
-// 	tmp = array_maker(av);
-// 	b = NULL;
-// 	a = fill_stack_a(tmp);
-// 	if (!a)
-// 		return (0);
-
-// 	chunk_sort(&a, &b);
-// 	return (0);
-// }

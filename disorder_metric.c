@@ -1,39 +1,40 @@
 /* ************************************************************************** */
 /*                                                                            */
-/*                                                        :::      ::::::::   */
-/*   discorder_metric.c                                 :+:      :+:    :+:   */
-/*                                                    +:+ +:+         +:+     */
-/*   By: oumouzgu <oumouzgu@student.1337.ma>        +#+  +:+       +#+        */
-/*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/12/03 14:44:07 by chel-bou          #+#    #+#             */
-/*   Updated: 2026/12/03 18:37:35 by oumouzgu         ###   ########.fr       */
+/*                                                       :::      ::::::::    */
+/*   disorder_metric.c                                 :+:      :+:    :+:    */
+/*                                                   +:+ +:+         +:+      */
+/*   By: oumouzgu <oumouzgu@student.1337.ma>       #+#  +:+       +#+         */
+/*                                               +#+#+#+#+#+   +#+            */
+/*   Created: 2026/12/03 14:44:07 by oumouzgu         #+#    #+#              */
+/*   Updated: 2027/01/01 17:21:14 by oumouzgu        ###   ########.fr        */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-
 float	disorder_calculator(t_list *a)
 {
 	t_list	*i;
 	t_list	*j;
-	int	mistakes;
+	int		mistakes;
 	size_t	total_pairs;
 
 	i = a;
 	mistakes = 0;
 	total_pairs = 0;
+	if (!i->next)
+		return (0);
 	while (i)
 	{
-		j = i -> next;
+		j = i->next;
 		while (j)
 		{
 			total_pairs++;
-			if (i -> content > j -> content)
-                mistakes++;
-            j = j -> next;
+			if (i->content > j->content)
+				mistakes++;
+			j = j->next;
 		}
-        i = i -> next;
+		i = i->next;
 	}
-    return ((float)mistakes / (float)total_pairs);
+	return ((float) mistakes / (float) total_pairs);
 }

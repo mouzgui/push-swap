@@ -1,22 +1,24 @@
 /* ************************************************************************** */
 /*                                                                            */
-/*                                                        :::      ::::::::   */
-/*   av_maker.c                                         :+:      :+:    :+:   */
-/*                                                    +:+ +:+         +:+     */
-/*   By: chel-bou <chel-bou@student.1337.ma>        +#+  +:+       +#+        */
-/*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/12/10 11:52:19 by oumouzgu          #+#    #+#             */
-/*   Updated: 2026/12/21 15:30:18 by chel-bou         ###   ########.fr       */
+/*                                                       :::      ::::::::    */
+/*   av_maker.c                                        :+:      :+:    :+:    */
+/*                                                   +:+ +:+         +:+      */
+/*   By: oumouzgu <oumouzgu@student.1337.ma>       #+#  +:+       +#+         */
+/*                                               +#+#+#+#+#+   +#+            */
+/*   Created: 2026/12/10 11:52:19 by oumouzgu         #+#    #+#              */
+/*   Updated: 2027/01/01 17:19:47 by oumouzgu        ###   ########.fr        */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-int array_size(char **av)
+int	array_size(char **av)
 {
 	int	i;
 	int	count;
 
+	if (!av)
+		return (0);
 	i = 0;
 	count = 0;
 	while (av[i])
@@ -27,30 +29,20 @@ int array_size(char **av)
 	return (count);
 }
 
-void print_av(char **av)
+static char	**allocate_tab(char **av)
 {
 	int	i;
 
 	i = 0;
 	while (av[i])
 	{
-		printf("%s\n",av[i]);
+		if (av[i][0] == '\0' || is_space(av[i]))
+			return (NULL);
 		i++;
 	}
+	return (malloc(sizeof(char *) * (array_size(av) + 1)));
 }
-void split_cleaner(char **av)
-{
-	int	i;
 
-	i = 0;
-	while (i < array_size(av))
-	{
-		free(av[i]);
-		i++;
-	}
-	free(av);
-	av = NULL;
-}
 char	**array_maker(char **av)
 {
 	int		i;
@@ -61,7 +53,7 @@ char	**array_maker(char **av)
 
 	i = 1;
 	k = 0;
-	tab = malloc(sizeof(char *) * (array_size(av) + 1));
+	tab = allocate_tab(av);
 	if (!tab)
 		return (NULL);
 	while (av[i])
@@ -69,16 +61,12 @@ char	**array_maker(char **av)
 		j = 0;
 		tmp = ft_split(av[i], ' ');
 		if (!tmp)
-		{
-			tab[k] = NULL;
-			split_cleaner(tab);
-			return (NULL);
-		}
+			return (split_cleaner(tab, k));
 		while (tmp[j])
 			tab[k++] = tmp[j++];
 		free(tmp);
 		i++;
 	}
-		tab[k] = NULL;
+	tab[k] = NULL;
 	return (tab);
 }
